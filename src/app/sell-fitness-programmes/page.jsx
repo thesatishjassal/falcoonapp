@@ -6,10 +6,33 @@ import PrgPlanPicker from "../components/PrgPlanPicker";
 import PrgIntakeForm from "../components/PrgIntakeForm";
 import { dmSans, fraunces } from "./fonts";
 
+/* The layout adds " | Falcoon" to `title` through its title template.
+   openGraph and twitter do NOT use the template, so the suffix is added
+   by hand there. metadataBase in the layout makes relative URLs work. */
+const title = "Turn Followers into Booked Client Calls";
+const description =
+  "Landing page, WhatsApp replies and call booking that turn followers into paying clients. For UK online fitness coaches. From £499 one-time.";
+const ogImage = "/assets/images/falcoon_og.png";
+
 export const metadata = {
-  title: "Sell Fitness Programmes Online | Falcoon",
-  description:
-    "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £499 one-time.",
+  title,
+  description,
+  alternates: { canonical: "/sell-fitness-programmes" },
+  openGraph: {
+    title: `${title} | Falcoon`,
+    description,
+    url: "/sell-fitness-programmes",
+    siteName: "Falcoon",
+    type: "website",
+    locale: "en_GB",
+    images: [{ url: ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | Falcoon`,
+    description,
+    images: [ogImage],
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -260,6 +283,35 @@ const TOOLS = [
   "Google Sheets",
 ];
 
+/* Why not do it yourself? Honest, no invented numbers. */
+const DIY = [
+  [
+    "clock",
+    "Hours back",
+    "Connecting a page, WhatsApp, booking, payments and a tracker takes time when it's your first setup. We build and test it for you.",
+  ],
+  [
+    "shield",
+    "Rules handled",
+    "Opt-in messaging, clear monthly terms and an easy way to stop messages are set up from day one.",
+  ],
+  [
+    "refresh",
+    "Nobody to chase",
+    "With Care, fixes and edits are covered when a tool changes.",
+  ],
+  [
+    "lock",
+    "You still own it",
+    "Stripe, your domain and your email stay in your name.",
+  ],
+];
+
+/* Real, permitted testimonials only. While this list is empty, the whole
+   section stays hidden. Format: { quote, name, detail }
+   Example: { quote: "…", name: "Sam, online coach", detail: "Leeds" } */
+const PROOF = [];
+
 const YOUR_STEPS = [
   [
     "form",
@@ -361,6 +413,14 @@ const FAQ = [
     "Yes, in Client System Launch. Messages are charged by Meta at a few pence each, paid by you.",
   ],
   [
+    "Why not just use Calendly, Linktree or a DIY page?",
+    "You can, and some coaches do. We save you the setup time, write the offer, connect payments and WhatsApp, test every path and fix things when tools change. You still own every account.",
+  ],
+  [
+    "Can I see an example first?",
+    "Yes. On your free strategy call we show a working example and map one out for your programme.",
+  ],
+  [
     "Do I need to pay for other tools?",
     "Card or Direct Debit fees on each payment, WhatsApp messages if you use them, and Calendly Standard only if you charge for calls. With Care, everything else is in your one monthly bill.",
   ],
@@ -420,7 +480,8 @@ export default function SellFitnessProgrammesPage() {
               ))}
             </ul>
             <p className="prg-micro">
-              Free strategy call. Done for you from £499 one-time.
+              Free strategy call. Page and call booking from £499. WhatsApp
+              replies and follow-ups from £699. One-time prices.
             </p>
           </div>
           <div className="prg-hv">
@@ -636,6 +697,59 @@ export default function SellFitnessProgrammesPage() {
           </div>
         </div>
       </section>
+
+      {/* WHY NOT DIY */}
+      <section className="prg-sec" id="why" aria-labelledby="prg-diy-h">
+        <div className="prg-c">
+          <Head
+            id="prg-diy-h"
+            label="Why not do it yourself?"
+            title={
+              <>
+                You could. Or save the hours <em>for coaching.</em>
+              </>
+            }
+            lead="DIY tools work. This is for coaches who would rather have it built, tested and looked after."
+          />
+          <ul className="pgv-grid pgv-grid-4">
+            {DIY.map(([icon, t, x]) => (
+              <li className="pgv-tile" key={t}>
+                <span className="pgv-ico">
+                  <Icon name={icon} />
+                </span>
+                <strong>{t}</strong>
+                <p>{x}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* PROOF: shows only when PROOF has real testimonials */}
+      {PROOF.length > 0 && (
+        <section className="prg-sec prg-dk" aria-labelledby="prg-proof-h">
+          <div className="prg-c">
+            <Head
+              id="prg-proof-h"
+              label="Coaches using it"
+              title={
+                <>
+                  Real coaches, <em>real results.</em>
+                </>
+              }
+            />
+            <ul className="pgv-grid pgv-grid-4">
+              {PROOF.map((p) => (
+                <li className="pgv-tile pgv-tile-dk" key={p.name}>
+                  <p className="pgv-quote">&ldquo;{p.quote}&rdquo;</p>
+                  <strong>{p.name}</strong>
+                  <p>{p.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* 04 INCLUDED */}
       <section

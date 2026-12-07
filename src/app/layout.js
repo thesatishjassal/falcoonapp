@@ -15,23 +15,29 @@ import "./styles/sections.css";
 import "./styles/showcase.css";
 import "./styles/integrations.css";
 
-const URL_BASE = "https://falcoon.in";
+// IMPORTANT: use the host your site redirects TO. Open falcoon.in in a browser:
+// if the address bar changes to www.falcoon.in, keep the "www" version below;
+// if it stays on falcoon.in, remove "www". Canonical URLs and social previews
+// are built from this value, so it must match the live address.
+const URL_BASE = "https://www.falcoon.in";
 const OG_IMAGE = `${URL_BASE}/assets/images/falcoon_og.png`;
 
 // Title <= 60 chars, description <= 155 chars so Google doesn't truncate.
-const TITLE = "Fitness Websites & Funnels for UK Personal Trainers | Falcoon";
+// Homepage wording is broad because the homepage covers all three products.
+const TITLE = "Client Systems for UK Fitness Coaches | Falcoon";
 const DESCRIPTION =
-  "Done-for-you websites, funnels and booking for UK personal trainers and online coaches. Get clients booked and paid. Fixed price, no hidden fees.";
+  "Done-for-you landing pages, stores and booking for UK personal trainers and online coaches. Get clients booked and paid. Fixed prices, no hidden fees.";
 
 export const metadata = {
   metadataBase: new URL(URL_BASE),
 
-  // `default` is for the homepage only; inner pages use the template.
+  // `default` is for the homepage only; inner pages use the template, so
+  // inner page titles must NOT include "| Falcoon" themselves.
   title: { default: TITLE, template: "%s | Falcoon" },
   description: DESCRIPTION,
 
   // Google ignores the keywords tag. Kept for Bing/other crawlers and as a
-  // single source of truth. The real work is in page copy (see playbook).
+  // single source of truth. The real work is in page copy.
   keywords: [
     // Solution-aware (core money terms)
     "personal trainer website UK",
@@ -59,7 +65,6 @@ export const metadata = {
     // Commercial / price anxiety
     "personal trainer website cost UK",
     "fixed price fitness website UK",
-    "fitness website no monthly fees",
     "affordable website for online coach UK",
     // Comparison / alternatives
     "best website builder for personal trainers UK",
@@ -69,8 +74,6 @@ export const metadata = {
     // Adjacent audiences
     "nutrition coach website UK",
     "gym studio owner website UK",
-    "counsellor website UK",
-    "therapist booking website UK",
     "Falcoon",
   ],
 
@@ -84,6 +87,10 @@ export const metadata = {
   // NOTE: no root-level canonical. Child pages that don't set their own
   // would wrongly inherit "/" as canonical. Set alternates on app/page.js:
   //   alternates: { canonical: "/", languages: { "en-GB": "/" } }
+  //
+  // NOTE: a child page's own `openGraph` REPLACES the object below (it does
+  // not merge). Every page needs its own openGraph with title, description,
+  // url and images, or it will show the homepage preview.
 
   robots: {
     index: true,
@@ -117,14 +124,13 @@ export const metadata = {
     url: URL_BASE,
     siteName: "Falcoon",
     title: TITLE,
-    description:
-      "Websites, funnels and automation for UK personal trainers, coaches and counsellors. Fixed price, no hidden fees.",
+    description: DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Falcoon: fitness websites and funnels for UK personal trainers and coaches",
+        alt: "Falcoon: client systems for UK personal trainers and online fitness coaches",
       },
     ],
   },
@@ -132,8 +138,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description:
-      "Websites, funnels and automation for UK personal trainers and coaches.",
+    description: DESCRIPTION,
     images: [OG_IMAGE],
     site: "@falcoon_in",
     creator: "@falcoon_in",
@@ -150,6 +155,9 @@ export const viewport = {
 };
 
 // JSON-LD. Only include facts that are visible on the site (Google policy).
+// The old "£249" Offer was removed because it contradicted the prices shown
+// on /sell-fitness-programmes (£499 / £699). Add an Offer back only when
+// /about and /pricing agree with it.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -161,7 +169,7 @@ const jsonLd = {
       logo: `${URL_BASE}/assets/images/falcoon_logo.png`,
       image: OG_IMAGE,
       description:
-        "Falcoon builds websites, sales funnels, booking and payment systems for UK personal trainers, online coaches and counsellors.",
+        "Falcoon builds landing pages, stores, booking, payment and WhatsApp follow-up systems for UK personal trainers and online fitness coaches.",
       email: "hello@falcoon.in",
       // Placeholder phone removed: an invalid number can cause rich-result errors.
       // Add `telephone` only when you have a real, monitored number.
@@ -182,11 +190,8 @@ const jsonLd = {
         "Fitness business automation",
         "Lead generation",
       ],
-      // Add real profiles: each one strengthens entity recognition.
-      sameAs: [
-        // "https://www.linkedin.com/company/falcoon",
-        // "https://www.instagram.com/falcoon_in",
-      ],
+      // Add LinkedIn / Instagram here when those profiles exist.
+      sameAs: ["https://x.com/falcoon_in"],
     },
     {
       "@type": "WebSite",
@@ -199,32 +204,25 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id": `${URL_BASE}/#service`,
-      serviceType: "Fitness website and funnel development",
+      serviceType: "Fitness website and client system development",
       provider: { "@id": `${URL_BASE}/#organization` },
       areaServed: { "@type": "Country", name: "United Kingdom" },
       audience: {
         "@type": "Audience",
         audienceType:
-          "Personal trainers, online coaches, studio owners, counsellors",
+          "Personal trainers, online fitness coaches, nutrition coaches",
       },
       description:
-        "Done-for-you funnels for selling fitness programmes, products and consultations, with fixed pricing and no hidden fees.",
-      // Matches the "£249 fixed funnel build" shown on /about. Keep in sync.
-      offers: {
-        "@type": "Offer",
-        price: "249",
-        priceCurrency: "GBP",
-        description: "Fixed-price funnel build, no hidden fees",
-      },
+        "Done-for-you client systems, stores and booking for UK fitness coaches, with fixed pricing and no hidden fees.",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Falcoon funnels",
+        name: "Falcoon client systems",
         itemListElement: [
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Sell fitness programmes funnel",
+              name: "Sell fitness programmes: client system",
               url: `${URL_BASE}/sell-fitness-programmes`,
             },
           },
@@ -232,7 +230,7 @@ const jsonLd = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Sell fitness products funnel",
+              name: "Sell fitness products: online store",
               url: `${URL_BASE}/sell-fitness-products`,
             },
           },
@@ -240,7 +238,7 @@ const jsonLd = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Sell consultations funnel",
+              name: "Sell consultations: booking and payment",
               url: `${URL_BASE}/sell-consultations`,
             },
           },

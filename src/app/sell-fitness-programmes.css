@@ -3409,4 +3409,21 @@
   background: #faf5ea;
   font-size: 14.5px;
   line-height: 1.5;
+} /* Extra rules for the Sell Fitness Programmes page.
+   Import AFTER sell-fitness-programmes.css (page.jsx already does).
+   Save as app/sell-fitness-programmes-extra.css */
+
+/* Small gold labels on light sections: darker gold so they stay readable.
+   Dark sections and the hero keep the lighter gold. */
+.prg-page .prg-sec:not(.prg-dk) .prg-label,
+.prg-page .prg-cta .prg-label {
+  color: var(--pgv-gold-d, #7a5c24);
+}
+
+/* Testimonial text inside the dark proof tiles */
+.prg-page .pgv-quote {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+  color: #fff;
 }
