@@ -1,93 +1,130 @@
+import { BRAND, esc, header, button, wrapper } from "./emailBase.js";
+
 export function getCustomerTemplate({ firstName }) {
-  return `
-  <div style="margin:0;padding:0;background-color:#f6f7fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    
-    <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
+  const name = esc(firstName);
+
+  const steps = [
+    [
+      "1",
+      "We review your message",
+      "Our team looks at your goals and current website.",
+    ],
+    [
+      "2",
+      "We reply within 24 hours",
+      "A personal response, not an automated one.",
+    ],
+    [
+      "3",
+      "We map out your next step",
+      "A clear plan, with a free audit if you'd like one.",
+    ],
+  ]
+    .map(
+      ([n, title, desc]) => `
       <tr>
-        <td align="center">
+        <td width="40" valign="top" style="padding:10px 0;">
+          <div style="width:28px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:${BRAND.primary};color:#FFFFFF;font-family:${BRAND.font};font-size:13px;font-weight:700;">${n}</div>
+        </td>
+        <td valign="top" style="padding:10px 0;font-family:${BRAND.font};">
+          <div style="font-size:14px;font-weight:600;color:${BRAND.text};">${title}</div>
+          <div style="font-size:13px;line-height:1.5;color:${BRAND.muted};margin-top:2px;">${desc}</div>
+        </td>
+      </tr>`,
+    )
+    .join("");
 
-          <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;padding:40px 32px;">
-            
-            <!-- Logo / Brand -->
-            <tr>
-              <td style="padding-bottom:24px;text-align:left;">
-                <div style="font-size:18px;font-weight:600;color:#202124;letter-spacing:0.2px;">
-                  <img src="https://d3v0px0pttie1i.cloudfront.net/uploads/branding/logo/8969127b-f40f-4ec1-beef-4e20cdc207b4/d189eed8.png" alt="Falcoon Logo" width="50" style="display:block;">
-                </div>
-              </td>
-            </tr>
+  const body = `
+    ${header("Building systems that grow your business")}
 
-            <!-- Heading -->
-            <tr>
-              <td style="padding-bottom:16px;">
-                <h1 style="margin:0;font-size:22px;font-weight:600;color:#202124;">
-                  Hi ${firstName},
-                </h1>
-              </td>
-            </tr>
+    <!-- Greeting -->
+    <tr>
+      <td style="padding:40px 40px 8px 40px;font-family:${BRAND.font};">
+        <div style="font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:${BRAND.primary};">
+          Message received
+        </div>
+        <h1 style="margin:10px 0 0 0;font-size:28px;line-height:1.25;font-weight:700;color:${BRAND.text};">
+          Hi ${name}, thanks for reaching out.
+        </h1>
+      </td>
+    </tr>
 
-            <!-- Body -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <p style="margin:0;font-size:14px;line-height:1.7;color:#5f6368;">
-                  Thanks for reaching out. We've received your message and our team will get back to you within the next 24 hours.
-                </p>
-              </td>
-            </tr>
+    <tr>
+      <td style="padding:12px 40px 28px 40px;font-family:${BRAND.font};">
+        <p style="margin:0;font-size:15px;line-height:1.7;color:${BRAND.muted};">
+          We've received your message and our team will get back to you
+          <strong style="color:${BRAND.text};">within the next 24 hours</strong>.
+        </p>
+      </td>
+    </tr>
 
-            <!-- CTA -->
-            <tr>
-              <td style="padding-bottom:32px;">
-                <a href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
-                  style="display:inline-block;padding:12px 20px;background:#530A4E;color:#ffffff;
-                  text-decoration:none;border-radius:8px;font-size:14px;font-weight:500;">
-                  Book Free Website Audit
-                </a>
-              </td>
-            </tr>
+    <!-- What happens next -->
+    <tr>
+      <td style="padding:0 40px 32px 40px;">
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+               bgcolor="${BRAND.tint}" style="background:${BRAND.tint};border-radius:12px;">
+          <tr>
+            <td style="padding:20px 24px;">
+              <div style="font-family:${BRAND.font};font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:${BRAND.soft};padding-bottom:6px;">
+                What happens next
+              </div>
+              <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+                ${steps}
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
 
-            <!-- Secondary Text -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <p style="margin:0;font-size:13px;line-height:1.6;color:#5f6368;">
-                  Need a quicker response? Simply reply to this email or reach out via WhatsApp.
-                </p>
-              </td>
-            </tr>
+    <!-- CTA -->
+    <tr>
+      <td style="padding:0 40px 12px 40px;font-family:${BRAND.font};">
+        <p style="margin:0 0 16px 0;font-size:14px;color:${BRAND.muted};">
+          Want to get a head start? Book your free audit now.
+        </p>
+        ${button(BRAND.calendly, "Book Free Website Audit &rarr;")}
+      </td>
+    </tr>
 
-            <!-- Divider -->
-            <tr>
-              <td style="padding:24px 0 16px 0;">
-                <div style="height:1px;background:#eaecef;"></div>
-              </td>
-            </tr>
+    <!-- Secondary -->
+    <tr>
+      <td style="padding:20px 40px 36px 40px;font-family:${BRAND.font};">
+        <p style="margin:0;font-size:13px;line-height:1.6;color:${BRAND.muted};">
+          Need a quicker response? Simply reply to this email or message us on
+          <a href="${BRAND.whatsapp}" style="color:${BRAND.primary};font-weight:600;text-decoration:none;">WhatsApp</a>.
+        </p>
+      </td>
+    </tr>
 
-            <!-- Footer -->
-            <tr>
-              <td>
-                <p style="margin:0;font-size:12px;color:#9aa0a6;line-height:1.5;">
-                  — Falcoon Team <br/>
-                  Building systems that grow your business.
-                </p>
-              </td>
-            </tr>
+    <!-- Signature -->
+    <tr>
+      <td style="padding:0 40px;">
+        <div style="height:1px;line-height:1px;font-size:0;background:${BRAND.line};">&nbsp;</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:24px 40px 36px 40px;font-family:${BRAND.font};">
+        <div style="font-size:14px;font-weight:600;color:${BRAND.text};">The Falcoon Team</div>
+        <div style="font-size:12px;line-height:1.5;color:${BRAND.soft};margin-top:2px;">
+          Building systems that grow your business.
+        </div>
+      </td>
+    </tr>`;
 
-          </table>
-
-          <!-- Footer Outside -->
-          <table width="560" cellpadding="0" cellspacing="0" style="margin-top:16px;">
-            <tr>
-              <td style="text-align:center;">
-                <p style="font-size:11px;color:#9aa0a6;margin:0;">
-                  © ${new Date().getFullYear()} Falcoon. All rights reserved.
-                </p>
-              </td>
-            </tr>
-          </table>
-
+  const footer = `
+    <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;max-width:600px;margin-top:20px;">
+      <tr>
+        <td align="center" style="font-family:${BRAND.font};font-size:11px;line-height:1.6;color:${BRAND.soft};">
+          &copy; ${new Date().getFullYear()} ${BRAND.name}. All rights reserved.<br/>
+          You're receiving this because you contacted us through our website.
         </td>
       </tr>
-    </table>
-  </div>
-  `;
+    </table>`;
+
+  return wrapper({
+    preheader: `Hi ${name}, we've got your message and will reply within 24 hours.`,
+    body,
+    footer,
+  });
 }
