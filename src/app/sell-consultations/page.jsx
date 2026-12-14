@@ -1,18 +1,53 @@
 import "../sell-consultations.css";
+import "./scn-visuals.css";
+import "./sales.css";
 import ScnMotion from "../components/ScnMotion";
-import ScnBudgetCalc, { ScnCtaPair } from "../components/ScnBudgetCalc";
-import ScnIntakeForm from "../components/ScnIntakeForm";
+import SvMotion from "./SvMotion";
+import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import { dmSans, fraunces } from "./fonts";
 
+const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
+const META_DESC =
+  "Clients book, pay and get their video link on their own. A done-for-you booking funnel for UK counsellors, therapists and coaches. Start from £0 upfront.";
+
 export const metadata = {
-  title: "Sell Paid Consultations Online | Falcoon",
-  description:
-    "A done-for-you booking funnel for UK counsellors, therapists and coaches. Clients book and pay before the session. We build, host and run it. No tech skills needed.",
+  title: { absolute: META_TITLE },
+  description: META_DESC,
+  keywords: null,
+  alternates: { canonical: "https://www.falcoon.in/sell-consultations" },
+  openGraph: {
+    title: "Get paid before the session | Falcoon for UK therapists",
+    description: META_DESC,
+    url: "https://www.falcoon.in/sell-consultations",
+    siteName: "Falcoon",
+    locale: "en_GB",
+    type: "website",
+    // Next.js replaces the whole openGraph object, so add your og:image here:
+    // images: [{ url: "/og/sell-consultations.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Get paid before the session | Falcoon for UK therapists",
+    description: META_DESC,
+  },
 };
 
 /* ------------------------------------------------------------------ */
-/* Icons: one tiny inline set, no dependency. Decorative, so hidden    */
-/* from screen readers; every icon sits next to visible text.          */
+/* THE TWO ACTIONS                                                     */
+/* Book a call: your free audit call.                                  */
+/* Buy now: hero buttons scroll to pricing; each plan's button opens   */
+/* its Stripe Payment Link. Until a link is added, it opens the call   */
+/* booking page instead, so no button is ever dead.                    */
+/* ------------------------------------------------------------------ */
+const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+const BUY_LINKS = {
+  spread: "", // Stripe Payment Link: £0 setup + £99/month
+  care: "", //   Stripe Payment Link: £499 + £49/month
+  launch: "", // Stripe Payment Link: £699 one-time
+};
+
+/* ------------------------------------------------------------------ */
+/* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
 /* ------------------------------------------------------------------ */
 const ICONS = {
   calendar: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>),
@@ -20,234 +55,231 @@ const ICONS = {
   video: (<><rect x="2.5" y="6" width="13" height="12" rx="2" /><path d="M15.5 10.5l6-3.5v10l-6-3.5z" /></>),
   bell: (<><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z" /><path d="M10 21h4" /></>),
   chat: <path d="M4 5h16v11H9l-5 4z" />,
-  mail: (<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>),
   globe: (<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" /></>),
   layout: (<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M9 9v11" /></>),
   table: (<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16" /></>),
   zap: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
   shield: (<><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>),
-  server: (<><rect x="3" y="4" width="18" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /><path d="M7 7.5h.01M7 16.5h.01" /></>),
-  play: (<><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>),
-  form: (<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></>),
-  phone: (<><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></>),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   x: <path d="M6 6l12 12M18 6L6 18" />,
   lock: (<><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>),
   user: (<><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>),
+  users: (<><circle cx="9" cy="8" r="4" /><path d="M2 21c1-4 4-6 7-6s6 2 7 6" /><path d="M16 4a4 4 0 010 8M22 21c-.6-2.6-2-4.4-4-5.3" /></>),
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />,
-  refresh: (<><path d="M20 11a8 8 0 10-2.3 5.7" /><path d="M20 4v7h-7" /></>),
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   key: (<><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3" /></>),
   sos: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5h.01" /></>),
+  clock: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+  moon: <path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z" />,
+  star: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />,
+  coin: (<><circle cx="12" cy="12" r="9" /><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2" /></>),
+  leaf: (<><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" /><path d="M5 19l8-8" /></>),
+  seed: (<><path d="M12 21v-8" /><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2-5-6-5 0 4 2 5 6 5z" /></>),
+  briefcase: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" /></>),
+  laptop: (<><rect x="4" y="5" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></>),
+  phone: (<><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></>),
+  form: (<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></>),
+  rocket: (<><path d="M5 15c-1 1.5-1 4-1 5 1 0 3.5 0 5-1" /><path d="M9 15l-2-2c2-6 6-10 13-10 0 7-4 11-10 13z" /><circle cx="14.5" cy="9.5" r="1.5" /></>),
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
 };
 
 function Icon({ name, size = 22 }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {ICONS[name]}
     </svg>
   );
 }
 
+/* The two buttons, used in the hero, the offer and the final section. */
+function CtaPair({ dark = false, center = false, buyHref = "#pricing", buyLabel = "Buy now" }) {
+  return (
+    <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
+      <a className="sp-btn sp-btn--buy" href={buyHref}>
+        <Icon name="card" size={18} /> {buyLabel} <span className="sp-btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+        <Icon name="phone" size={18} /> Book a free call
+      </a>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
-/* Content: edit prices and copy here, not in the markup.              */
-/* Source of truth: Pricing & Packages, Running Costs and Onboarding   */
-/* docs (prices checked 16 Nov 2026).                                  */
+/* Content: edit copy and prices here, not in the markup.              */
 /* ------------------------------------------------------------------ */
 
 const TRUST = [
-  ["card", "Paid into your own Stripe"],
-  ["key", "No tech skills or API keys"],
+  ["card", "Money goes to your Stripe"],
+  ["key", "No tech skills needed"],
   ["lock", "No client notes stored"],
 ];
 
-const PAINS = [
-  "Endless messages about price and availability",
-  "Unpaid sessions and no-shows",
-  "Sending meeting links by hand",
-  "Double-booked diaries",
+/* Quick value strip under the hero */
+const AT_A_GLANCE = [
+  ["coin", "Paid upfront", "Every session, before it starts"],
+  ["moon", "Open 24/7", "Clients book whenever they're ready"],
+  ["bell", "Auto reminders", "Email and WhatsApp, sent for you"],
+  ["shield", "You own it all", "Stripe, domain and email in your name"],
 ];
 
-/* One client, one booking, start to finish. */
-const STORY = [
-  ["layout", "Finds you", "She lands on your page", "It explains, in your voice, who you help, how sessions work and the price."],
-  ["calendar", "Picks a time", "She chooses a slot", "From your real availability. No messages back and forth."],
-  ["card", "Pays", "She pays at booking", "Card, Apple Pay or Google Pay. The slot is only confirmed once it's paid."],
-  ["mail", "Gets confirmed", "Her link arrives instantly", "Email and WhatsApp confirmation with the video link and calendar invite."],
-  ["bell", "Gets reminded", "Reminders go out for you", "24 hours and 2 hours before, with a reschedule link. Fewer no-shows."],
-  ["refresh", "Comes back", "She books her next session", "A thank-you with a one-click link to book again, plus your package offer."],
+/* THE VALUE: what changes for the practitioner, and how it helps */
+const VALUE = [
+  ["coin", "Get paid for every session", "Clients pay when they book, so the money is in your Stripe before you say hello. No awkward invoices, no chasing, no lost fees.", "Paid before the session"],
+  ["clock", "Get your evenings back", "No more “are you free Tuesday?” messages, copying video links or texting reminders. Your page answers, books and reminds for you.", "Admin on autopilot"],
+  ["bell", "Fewer empty chairs", "Reminders go out 24 hours and 2 hours before, by email and WhatsApp, with a one-tap link. People who've paid and been reminded are far more likely to turn up.", "Reminders that work"],
+  ["moon", "Bookings while you sleep", "People often reach out late at night, when they finally feel ready. Your page lets them book there and then, instead of waiting for your reply.", "Open 24/7"],
+  ["star", "Look established from day one", "Your own domain, a calm, professional page and a practice email build trust before the first session, even if you've only just qualified.", "hello@yourpractice.co.uk"],
+  ["shield", "Private by design", "Booking and payment only. No clinical notes, discreet reminders, crisis signposting and a UK GDPR data agreement included.", "Built for counselling"],
+];
+
+/* Admin they stop doing (struck through) vs what runs on its own */
+const CHORES = [
+  ["Replying to “How much is a session?”", "Your page shows your fee and what's included"],
+  ["Checking your diary for a free slot", "Clients see your real availability"],
+  ["Sending bank details and chasing payment", "They pay by card, Apple Pay or Google Pay"],
+  ["Copying Zoom or Meet links into messages", "The link is sent the moment they book"],
+  ["Texting reminders the night before", "Email and WhatsApp reminders go out on their own"],
+  ["Losing your fee to a no-show", "You've been paid before the session starts"],
+];
+
+const WHO = [
+  ["seed", "Newly qualified counsellors", "Start private practice looking established, without having to learn websites or payments."],
+  ["briefcase", "Busy private practices", "Stop losing hours to admin and fees to no-shows, and free up time for more clients."],
+  ["laptop", "Online therapists and coaches", "Take paid sessions from anywhere in the UK, on Google Meet or Zoom."],
+];
+
+const PROCESS = [
+  ["card", "Buy now or book a call", "Pick your plan online, or talk it through with us on a free 20-minute call first."],
+  ["form", "Fill in one short form", "About 10 minutes: your details, prices and policies. We set up everything else."],
+  ["rocket", "Approve your preview and go live", "You see the full funnel first. Two rounds of changes are included before launch."],
 ];
 
 const INCLUDED = [
-  ["globe", "Domain & email", "Your own web address and a professional email, like hello@yourpractice.co.uk."],
-  ["layout", "Landing page", "Written and designed for you, with prices, FAQs and a privacy notice."],
-  ["calendar", "Online booking", "Live availability, session types and buffers between sessions."],
-  ["card", "Payment at booking", "Stripe checkout. Money goes straight to your account."],
-  ["video", "Video links", "A Google Meet or Zoom link created for every booking."],
-  ["bell", "Reminders", "Email and WhatsApp, 24 hours and 2 hours before."],
-  ["zap", "Automations", "Cancellations, no-shows, rebooking nudges and a weekly report."],
-  ["table", "Client tracker", "A simple sheet of every client, booking and payment."],
-  ["server", "Hosting & care", "We host, monitor and fix it (Care plans)."],
-  ["play", "Handover video", "A short walkthrough and a one-page guide. No training call."],
+  ["layout", "Your booking page", "Written and designed for you."],
+  ["calendar", "Online booking", "Live availability, no double bookings."],
+  ["card", "Pay at booking", "Straight into your Stripe."],
+  ["video", "Video links", "Google Meet or Zoom, made for you."],
+  ["bell", "Reminders", "Email and WhatsApp, sent for you."],
+  ["zap", "Automations", "Cancellations, no-shows and rebooking."],
+  ["globe", "Domain and email", "hello@yourpractice.co.uk"],
+  ["table", "Client tracker", "Every booking and payment in one sheet."],
 ];
 
-const TOOLS = ["Stripe", "Calendly", "Google Meet", "Zoom", "Google Calendar", "Outlook", "WhatsApp", "Make.com", "Google Sheets", "Gmail"];
+const TOOLS = ["Stripe", "Calendly", "Google Meet", "Zoom", "WhatsApp", "Gmail", "Google Calendar", "Make.com"];
 
-/* What the client does. Everything else is ours. */
-const YOUR_STEPS = [
-  ["form", "Fill in one form", "Your details, photo, prices and policies.", "About 10 min"],
-  ["phone", "Verify Stripe on your phone", "Stripe checks your ID and bank so you can be paid. We send the link.", "About 10 min"],
-  ["chat", "Send us one WhatsApp code", "Meta texts a code to your business number. Just forward it.", "1 min"],
-];
+const FOUNDING = {
+  spots: 5,
+  text: "Founding offer: Launch + Care setup at £299 instead of £499 for our first 5 practices, in return for a short testimonial.",
+};
 
-const WE_DO = [
-  "Set up your domain, email and one login for everything",
-  "Connect every tool for you, with no API keys or screen-sharing",
-  "Build, then test every path: paid, cancelled, no-show, rebooked",
-  "Send you a preview to approve, then go live",
-];
-
+/* Every plan builds the same funnel. Only how you pay changes. */
 const PLANS = [
   {
-    id: "launch",
-    name: "Launch",
-    tagline: "We build it and hand it over.",
-    price: "£499",
-    unit: "one-time",
-    monthly: null,
-    features: [
-      "Branded consultation page and copy",
-      "Booking with your real availability",
-      "Payment at booking into your Stripe",
-      "Automatic Meet or Zoom links",
-      "Email and WhatsApp reminders",
-      "Cancellation, no-show and rebooking automations",
-      "Simple client tracker",
-      "Handover video and one-page guide",
-    ],
-    note: "You run the tools yourself afterwards and pay hosting, domain, email and Make.com directly.",
-    cta: "Start with Launch",
+    id: "spread", name: "Spread it", tagline: "Nothing to pay upfront.", price: "£0", unit: "setup", monthly: "£99/month", badge: "Lowest upfront",
+    features: ["Your full funnel, built for you", "Hosting, email and tools included", "Monitoring and fixes", "30 minutes of edits a month", "Monthly booking report"],
+    note: "12-month minimum, then month to month.",
   },
   {
-    id: "care",
-    name: "Launch + Care",
-    tagline: "Most counsellors pick this. One bill, zero tech.",
-    price: "£499",
-    unit: "setup",
-    monthly: "£49/month",
-    popular: true,
-    features: [
-      "Everything in Launch",
-      "Google Workspace email and login included",
-      "Hosting, domain renewal and automations",
-      "Monitoring and fixes",
-      "30 minutes of edits a month",
-      "Monthly booking report",
-    ],
-    note: "Already pay for Google Workspace? Care is £39/month.",
-    cta: "Choose Launch + Care",
+    id: "care", name: "Launch + Care", tagline: "Pay once, then one small monthly bill.", price: "£499", unit: "one-time", monthly: "£49/month", badge: "Best value", popular: true,
+    features: ["Your full funnel, built for you", "Hosting, email and tools included", "Monitoring and fixes", "30 minutes of edits a month", "Monthly booking report"],
+    note: "Costs less over a year. Care has a 6-month minimum.",
   },
   {
-    id: "growth",
-    name: "Growth Care",
-    tagline: "For busy practices that want to grow.",
-    price: "£499",
-    unit: "setup",
-    monthly: "£89/month",
-    features: [
-      "Everything in Care",
-      "2 hours of edits a month",
-      "A second session type",
-      "Session package or Direct Debit offer",
-      "Quarterly funnel review",
-    ],
-    note: null,
-    cta: "Choose Growth Care",
+    id: "launch", name: "Launch only", tagline: "We build it, you run it.", price: "£699", unit: "one-time", monthly: null,
+    features: ["Your full funnel, built for you", "Handover video and one-page guide"],
+    note: "You run the tools and pay hosting, email and Make.com yourself.",
   },
 ];
 
-/* Paid by the client, in their own name. Everything else sits in Care. */
+const PLAN_EXTRAS = [
+  ["heart", "Busy practice? Growth Care adds 2 hours of edits a month and a quarterly review for £50/month more."],
+  ["layout", "Want a fully custom design? Custom builds start at £1,499."],
+  ["card", "Fixed prices in GBP, before VAT. No hidden fees."],
+];
+
 const DIRECT_COSTS = [
-  ["card", "Stripe card fees", "1.5% + 20p per UK card payment", "£1.33 on a £75 session. Taken automatically, never billed."],
-  ["calendar", "Calendly Standard", "about $12/month", "Needed to take payment at booking."],
-  ["chat", "WhatsApp messages", "about $3/month", "A few pence per message, for about 26 sessions a month."],
-  ["video", "Google Meet", "Free", "No time limit on one-to-one sessions."],
+  ["Stripe card fee", "1.5% + 20p", "£1.33 on a £75 session. Taken automatically."],
+  ["Calendly", "about $12/month", "Lets clients pay when they book."],
+  ["WhatsApp messages", "about $3/month", "A few pence per reminder."],
+  ["Google Meet", "Free", "No time limit on one-to-one sessions."],
 ];
-
-const IN_CARE = ["Google Workspace (2 seats)", "Hosting and domain renewal", "Make.com automations", "Monitoring, fixes and edits"];
 
 const PRIVACY = [
-  ["lock", "No clinical data", "We handle booking and payment only. Forms never ask why someone is seeking support."],
-  ["bell", "Discreet reminders", "Messages say \"Your appointment on Tuesday at 6pm\". Nothing that reveals counselling on a lock screen."],
-  ["sos", "Crisis signposting", "Every page and email says it isn't an emergency service, with 999, NHS 111 and Samaritans 116 123."],
-  ["shield", "UK GDPR ready", "A data processing agreement is included, with EU-hosted automations and payments handled by Stripe."],
+  ["lock", "No clinical data", "Booking and payment only. We never ask why someone needs support."],
+  ["bell", "Discreet reminders", "“Your appointment on Tuesday at 6pm.” Nothing more on a lock screen."],
+  ["sos", "Crisis signposting", "Every page and email shows 999, NHS 111 and Samaritans 116 123."],
+  ["shield", "UK GDPR ready", "Data processing agreement included."],
+];
+
+const PROMISES = [
+  ["shield", "Approve it before it goes live", "You see a full preview first, with two rounds of changes included."],
+  ["key", "Your accounts, your money", "Stripe, domain and email are in your name. Payments go straight to you."],
+  ["heart", "Leave whenever you like", "After your minimum term, cancel any time. We hand everything over."],
 ];
 
 const FAQ = [
-  ["Is the £499 a monthly fee?", "No. £499 is a one-time payment to build your funnel. Care plans are optional and cover running everything for you each month."],
-  ["Do I need to be technical, or give you my Gmail?", "No. We set up a new practice login on Google Workspace (for example hello@yourpractice.co.uk) and connect every tool for you. No API keys, no consoles, no screen-sharing."],
-  ["What do I actually have to do?", "Three things: fill in one form, verify your identity with Stripe on your phone, and forward one WhatsApp code. About 20 minutes in total."],
-  ["What will I pay other companies?", "Stripe's card fee on each payment, Calendly Standard (about $12/month) and WhatsApp messages (a few pence each). With Care, everything else is in your one monthly bill."],
-  ["Who owns the accounts?", "You do. Stripe, Calendly, WhatsApp, your domain and Google Workspace are all in your name, and you're the main admin. We only have a separate admin login."],
-  ["What if I stop Care?", "Care has a 3-month minimum, then runs month to month. If you leave, we export your client sheet and remove our access. Bookings and payments keep working because they're in your accounts."],
-  ["Can counsellors and therapists use this?", "Yes, it's designed for them. We build the booking, payment and reminders only, and never store session notes or client records."],
-  ["Do I need my own Stripe account?", "Yes, and we send you the link to create it. Payments land straight in your bank."],
+  ["Buy now or book a call: which should I choose?", "If you already know which plan suits you, Buy now and we'll send your setup form straight away. If you'd like to talk it through, see your current setup reviewed or ask questions first, book the free call. There's no obligation."],
+  ["Is it okay to take payment before the session?", "Yes. Paying at booking is common in UK private practice. What matters is being clear about your fee and cancellation terms before the first session, so we show both on your booking page and in every confirmation."],
+  ["Do I have to pay upfront?", "No. With Spread it you pay £0 to start and £99 a month for 12 months, then month to month. If you'd rather pay once, Launch + Care is £499 plus £49 a month and costs less over a year."],
+  ["Do I need to be technical?", "No. We set up a practice login (like hello@yourpractice.co.uk) and connect everything. Your part is about 20 minutes: fill in one form, verify Stripe on your phone and forward one WhatsApp code."],
+  ["Who owns the accounts?", "You do. Stripe, Calendly, WhatsApp, your domain and email are in your name. We only have a separate admin login."],
+  ["What if I stop?", "After your minimum term, cancel any time. We export your client sheet and remove our access. Bookings and payments keep working."],
 ];
+
+/* Add real quotes as you get them; the section only appears once this
+   has at least one entry. First name + role only, with permission. */
+const TESTIMONIALS = [
+  // { quote: "…", name: "Sarah", role: "Integrative counsellor, Leeds" },
+];
+
+const buyHref = (id) => BUY_LINKS[id] || BOOK_URL;
 
 /* ------------------------------------------------------------------ */
 
-function SectionHead({ label, title, lead, center = false, id }) {
+function Head({ label, title, lead, id, dark = false }) {
   return (
-    <div className={`scn-head${center ? " scn-center" : ""}`}>
-      <div className="scn-label">{label}</div>
-      <h2 id={id}>{title}</h2>
-      {lead && <p className="scn-lead">{lead}</p>}
+    <div className={`sp-head${dark ? " sp-head--dark" : ""}`}>
+      <span className="sp-head__label">{label}</span>
+      <h2 className="sp-head__title" id={id}>{title}</h2>
+      {lead && <p className="sp-head__lead">{lead}</p>}
     </div>
   );
 }
 
 export default function SellConsultationsPage() {
   return (
-    <div className={`scn-page ${dmSans.variable} ${fraunces.variable}`}>
+    <div className={`scn-page sp ${dmSans.variable} ${fraunces.variable}`}>
       <ScnMotion />
+      <SvMotion />
 
-      {/* HERO */}
-      <section className="scn-hero" aria-labelledby="hero-title">
-        <div className="scn-c scn-hero-in">
-          <div>
+      {/* ============ HERO ============ */}
+      <section className="scn-hero sp-hero" aria-labelledby="hero-title">
+        <div className="scn-c sp-hero__in">
+          <div className="sp-hero__copy">
             <div className="scn-eyebrow">For UK counsellors, therapists and coaches</div>
-            <h1 id="hero-title">
+            <h1 id="hero-title" className="sp-hero__title">
               Get paid before the <em>session.</em>
             </h1>
-            <p>
-              Clients pick a time, pay and get their video link on their own. We
-              build, host and run the whole system for you, with no tech skills
-              needed.
+            <p className="sp-hero__lead">
+              We build your booking website so clients pick a time, pay and get their video link
+              on their own. You just turn up and do the work you love.
             </p>
-            <ScnCtaPair dark />
-            <ul className="scv-trust" aria-label="Why it's safe">
+            <CtaPair dark />
+            <ul className="sp-trust" aria-label="Why it's safe">
               {TRUST.map(([icon, text]) => (
-                <li key={text}>
-                  <Icon name={icon} size={18} />
+                <li className="sp-trust__item" key={text}>
+                  <Icon name={icon} size={17} />
                   {text}
                 </li>
               ))}
             </ul>
-            <p className="scx-micro">Free audit, no payment needed. Done for you from £499 one-time.</p>
           </div>
 
-          <div className="scn-hv" aria-hidden="true">
+          <div className="sp-hero__visual" aria-hidden="true">
+            <div className="sp-float sp-float--a">
+              <span className="sp-float__icon sp-float__icon--ok"><Icon name="check" size={16} /></span>
+              <span><b>New booking · Paid</b>£75 · Thu 6:00pm</span>
+            </div>
             <div className="scn-phone scn-diaryphone">
               <div className="scn-ph-h">
                 <b>Tomorrow</b>
@@ -267,301 +299,275 @@ export default function SellConsultationsPage() {
                   <em>£75 Paid</em>
                 </div>
               ))}
-              <div className="scn-lock-foot">£225 paid before the first session</div>
+              <div className="scn-lock-foot">£225 paid before you say hello</div>
+            </div>
+            <div className="sp-float sp-float--b">
+              <span className="sp-float__icon sp-float__icon--wa"><Icon name="chat" size={16} /></span>
+              <span><b>Reminder sent</b>WhatsApp · 2 hours before</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 01 PROBLEM */}
-      <section className="scn-sec scn-dk" aria-labelledby="problem-title">
-        <div className="scn-c scn-two">
-          <div>
-            <div className="scn-label">01 · The way it works now</div>
-            <h2 id="problem-title" style={{ marginTop: "20px" }}>
-              Stop <span className="scn-ul scn-red">chasing</span> before
-              you&apos;ve even <em>met.</em>
-            </h2>
-          </div>
-          <div>
-            <p className="scn-lead">
-              Every booking by message costs you time, and every unpaid no-show
-              costs you income.
-            </p>
-            <ul className="scn-list">
-              {PAINS.map((p) => (
-                <li className="scn-li" key={p}>{p}</li>
-              ))}
-            </ul>
-          </div>
+      {/* ============ VALUE AT A GLANCE ============ */}
+      <section className="sp-glance" aria-label="What you get at a glance">
+        <ul className="scn-c sp-glance__list">
+          {AT_A_GLANCE.map(([icon, title, text], i) => (
+            <li className="sp-glance__item" key={title} data-sv style={{ "--i": i }}>
+              <span className="sp-glance__icon"><Icon name={icon} size={24} /></span>
+              <span><b className="sp-glance__title">{title}</b><span className="sp-glance__text">{text}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ============ 01 PROBLEM: BEFORE / AFTER ============ */}
+      <section className="scn-sec scn-dk sp-sec" aria-labelledby="problem-title">
+        <div className="scn-c">
+          <Head dark id="problem-title" label="01 · Sound familiar?"
+            title={<>Stop <span className="scn-ul scn-red">chasing.</span> Start <em>getting paid.</em></>}
+            lead="Booking by message eats your time. No-shows eat your income. Here's the difference." />
+          <BeforeAfter />
         </div>
       </section>
 
-      {/* 02 HOW IT WORKS */}
-      <section className="scn-sec" id="system" aria-labelledby="system-title">
+      {/* ============ 02 THE VALUE ============ */}
+      <section className="scn-sec sp-sec sp-value" id="value" aria-labelledby="value-title">
         <div className="scn-c">
-          <SectionHead
-            id="system-title"
-            label="02 · How it works"
-            title={<>From click to <em>paid session.</em></>}
-            lead="Follow one new client through your funnel. Every step runs on its own."
-          />
-          <p className="scv-swipe" aria-hidden="true">Swipe to see each step <span>→</span></p>
-          <ol className="scv-steps scv-rail" tabIndex={0} aria-label="The six steps, scroll sideways on small screens">
-            {STORY.map(([icon, step, head, text], i) => (
-              <li key={step} className={i === 2 ? "scv-step scv-step-key" : "scv-step"}>
-                <span className="scv-ico"><Icon name={icon} /></span>
-                <span className="scv-step-n">Step {i + 1} · {step}</span>
-                <strong>{head}</strong>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="scv-note">
-            <Icon name="lock" size={16} /> Step 3 is the gate: nothing is booked until it&apos;s paid.
-          </p>
-        </div>
-      </section>
+          <Head id="value-title" label="02 · The value"
+            title={<>What it does for <em>your practice.</em></>}
+            lead="This isn't just a website. It's the admin, the chasing and the worry about empty sessions, taken off your plate." />
 
-      {/* 03 WHAT'S INCLUDED */}
-      <section className="scn-sec scn-ivory" id="included" aria-labelledby="included-title">
-        <div className="scn-c">
-          <SectionHead
-            id="included-title"
-            label="03 · What you get"
-            title={<>Everything, <em>A to Z.</em></>}
-            lead="One package covers the whole journey, from a stranger finding your page to a paid, returning client."
-          />
-          <ul className="scv-grid scv-grid-compact">
-            {INCLUDED.map(([icon, title, text]) => (
-              <li className="scv-tile" key={title}>
-                <span className="scv-ico"><Icon name={icon} /></span>
-                <strong>{title}</strong>
-                <p>{text}</p>
+          <ul className="sp-value__grid">
+            {VALUE.map(([icon, title, text, pill], i) => (
+              <li className="sp-vcard" key={title} data-sv style={{ "--i": i % 3 }}>
+                <span className="sp-vcard__icon"><Icon name={icon} size={26} /></span>
+                <h3 className="sp-vcard__title">{title}</h3>
+                <p className="sp-vcard__text">{text}</p>
+                <span className="sp-vcard__pill"><Icon name="check" size={14} /> {pill}</span>
               </li>
             ))}
           </ul>
-          <div className="scv-tools">
-            <span>Works with</span>
-            <ul aria-label="Connected tools">
-              {TOOLS.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
 
-      {/* 04 GETTING LIVE */}
-      <section className="scn-sec" id="onboarding" aria-labelledby="onboarding-title">
-        <div className="scn-c">
-          <SectionHead
-            id="onboarding-title"
-            label="04 · Getting live"
-            title={<>You do 3 things. <em>We do the rest.</em></>}
-            lead="No meetings, no screen-sharing, no passwords to hand over. About 20 minutes of your time in total."
-            center
-          />
-          <div className="scv-split">
-            <div className="scv-panel">
-              <h3>Your part</h3>
-              <ol className="scv-todo">
-                {YOUR_STEPS.map(([icon, title, text, time], i) => (
-                  <li key={title}>
-                    <span className="scv-num" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <strong><Icon name={icon} size={18} /> {title}</strong>
-                      <p>{text}</p>
-                      {i === 0 && (
-                        <a className="scv-start" href="#intake">
-                          Start the form <span aria-hidden="true">→</span>
-                        </a>
-                      )}
-                    </div>
-                    <span className="scv-time">{time}</span>
-                  </li>
-                ))}
-              </ol>
+          {/* Admin you stop doing */}
+          <div className="sp-swap" data-sv>
+            <div className="sp-swap__head">
+              <h3 className="sp-swap__title">The admin you'll <em>never do again.</em></h3>
+              <p className="sp-swap__lead">Every job on the left now happens on its own.</p>
             </div>
-            <div className="scv-panel scv-panel-dk">
-              <h3>Our part</h3>
-              <ul className="scv-checks">
-                {WE_DO.map((t) => (
-                  <li key={t}><Icon name="check" size={18} />{t}</li>
-                ))}
-              </ul>
-              <p className="scv-login">
-                <Icon name="user" size={18} />
-                <span>You get <b>one login</b> for everything: <b>hello@yourpractice.co.uk</b></span>
-              </p>
+            <div className="sp-swap__cols">
+              <span className="sp-swap__col-title sp-swap__col-title--old"><Icon name="x" size={16} /> What you do today</span>
+              <span className="sp-swap__col-title sp-swap__col-title--new"><Icon name="zap" size={16} /> What happens instead</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 04b INTAKE FORM: "Your part", step 1 */}
-      <section className="scn-sec scn-ivory" id="intake" aria-labelledby="intake-title">
-        <div className="scn-c scv-intake">
-          <SectionHead
-            id="intake-title"
-            label="Your part · Step 1"
-            title={<>Tell us about your <em>practice.</em></>}
-            lead="4 short steps, about 10 minutes. No payment is taken, and you can come back later because your answers save as you go."
-            center
-          />
-          <ScnIntakeForm />
-        </div>
-      </section>
-
-      {/* BUDGET CALCULATOR (existing component) */}
-      <ScnBudgetCalc />
-
-      {/* 05 PRICING */}
-      <section className="scn-sec scn-ivory" id="pricing" aria-labelledby="pricing-title">
-        <div className="scn-c">
-          <SectionHead
-            id="pricing-title"
-            label="05 · Pricing"
-            title={<>Simple, fixed <em>prices.</em></>}
-            lead="Pay once to build it. Add Care if you'd rather never think about the tech."
-            center
-          />
-          <p className="scv-swipe" aria-hidden="true">Swipe to compare plans <span>→</span></p>
-          <div className="scv-plans scv-rail" tabIndex={0} role="group" aria-label="Plans, scroll sideways on small screens">
-            {PLANS.map((p) => (
-              <article
-                key={p.id}
-                className={`scv-plan${p.popular ? " scv-plan-pop" : ""}`}
-                aria-labelledby={`plan-${p.id}`}
-              >
-                {p.popular && <span className="scv-badge">Most popular</span>}
-                <h3 id={`plan-${p.id}`}>{p.name}</h3>
-                <p className="scv-tag">{p.tagline}</p>
-                <p className="scv-price">
-                  <b>{p.price}</b> <span>{p.unit}</span>
-                  {p.monthly && <span className="scv-mo">+ {p.monthly}</span>}
-                </p>
-                <ul className="scv-feat">
-                  {p.features.map((f) => (
-                    <li key={f}><Icon name="check" size={18} />{f}</li>
-                  ))}
-                </ul>
-                {p.note && <p className="scv-plan-note">{p.note}</p>}
-                <a className={`scn-btn scv-plan-cta${p.popular ? "" : " scn-d"}`} href="#start">
-                  {p.cta} <span aria-hidden="true">→</span>
-                </a>
-              </article>
-            ))}
-          </div>
-          <ul className="scv-terms">
-            <li><Icon name="heart" size={16} /> Pay a year of Care upfront: setup drops to £399 and Care is £490 a year (about two months free).</li>
-            <li><Icon name="refresh" size={16} /> Care has a 3-month minimum, then runs month to month.</li>
-            <li><Icon name="card" size={16} /> Fixed prices in GBP. No hidden fees.</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* 06 RUNNING COSTS */}
-      <section className="scn-sec" id="costs" aria-labelledby="costs-title">
-        <div className="scn-c">
-          <SectionHead
-            id="costs-title"
-            label="06 · No surprises"
-            title={<>What else you&apos;ll <em>pay.</em></>}
-            lead="A few tools must be in your own name because they handle your money or your phone number. Here's exactly what they cost."
-          />
-          <div className="scv-costs">
-            <ul className="scv-costlist" aria-label="Paid directly by you">
-              {DIRECT_COSTS.map(([icon, name, price, note]) => (
-                <li key={name}>
-                  <span className="scv-ico"><Icon name={icon} /></span>
-                  <div>
-                    <strong>{name}</strong>
-                    <p>{note}</p>
-                  </div>
-                  <b className="scv-cost">{price}</b>
+            <ul className="sp-swap__list">
+              {CHORES.map(([before, after], i) => (
+                <li className="sp-chore" key={before} style={{ "--i": i }}>
+                  <span className="sp-chore__old"><span className="sp-chore__strike">{before}</span></span>
+                  <span className="sp-chore__arrow" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+                  <span className="sp-chore__new"><Icon name="check" size={16} /> {after}</span>
                 </li>
               ))}
             </ul>
-            <div className="scv-panel scv-panel-dk">
-              <h3>Included in Care</h3>
-              <ul className="scv-checks">
-                {IN_CARE.map((t) => (
-                  <li key={t}><Icon name="check" size={18} />{t}</li>
-                ))}
-              </ul>
-            </div>
           </div>
-          <p className="scv-fine">
-            List prices checked November 2026, before VAT, and may change. Calendly and Meta charge in US dollars.
-          </p>
+
+          {/* Who it's for */}
+          <div className="sp-who">
+            <h3 className="sp-who__title">Who it's for</h3>
+            <ul className="sp-who__grid">
+              {WHO.map(([icon, title, text], i) => (
+                <li className="sp-who__card" key={title} data-sv style={{ "--i": i }}>
+                  <span className="sp-who__icon"><Icon name={icon} size={24} /></span>
+                  <div>
+                    <b className="sp-who__name">{title}</b>
+                    <p className="sp-who__text">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* 07 PRIVACY */}
-      <section className="scn-sec scn-dk" id="privacy" aria-labelledby="privacy-title">
+      {/* ============ 03 WHAT YOUR CLIENTS SEE ============ */}
+      <section className="scn-sec scn-ivory sp-sec" id="system" aria-labelledby="system-title">
         <div className="scn-c">
-          <SectionHead
-            id="privacy-title"
-            label="07 · Built for counselling"
-            title={<>Private by <em>design.</em></>}
-            lead="Your clients share something personal. The system collects as little as it can."
-          />
-          <p className="scv-swipe scv-swipe-dk" aria-hidden="true">Swipe <span>→</span></p>
-          <ul className="scv-grid scv-grid-4 scv-rail" tabIndex={0} aria-label="Privacy features, scroll sideways on small screens">
-            {PRIVACY.map(([icon, title, text]) => (
-              <li className="scv-tile scv-tile-dk" key={title}>
-                <span className="scv-ico"><Icon name={icon} /></span>
-                <strong>{title}</strong>
-                <p>{text}</p>
+          <Head id="system-title" label="03 · What your clients see"
+            title={<>Three screens. <em>That's it.</em></>}
+            lead="Simple for your clients, so more of them finish booking." />
+          <ClientScreens />
+        </div>
+      </section>
+
+      {/* ============ 04 WHAT YOU GET ============ */}
+      <section className="scn-sec sp-sec" id="included" aria-labelledby="included-title">
+        <div className="scn-c">
+          <Head id="included-title" label="04 · What you get"
+            title={<>Everything, <em>done for you.</em></>}
+            lead="Every plan builds the same complete system. You don't set up anything." />
+          <ul className="sp-inc">
+            {INCLUDED.map(([icon, title, text], i) => (
+              <li className="sp-inc__item" key={title} data-sv style={{ "--i": i % 4 }}>
+                <span className="sp-inc__icon"><Icon name={icon} /></span>
+                <b className="sp-inc__title">{title}</b>
+                <span className="sp-inc__text">{text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="sv-privbox" id="privacy">
+            <h3>Built for <em>counselling.</em></h3>
+            <ul className="sv-priv">
+              {PRIVACY.map(([icon, title, text], i) => (
+                <li key={title} data-sv style={{ "--i": i }}>
+                  <Icon name={icon} size={26} />
+                  <strong>{title}</strong>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sp-tools">
+            <span className="sp-tools__label">Works with</span>
+            <ul className="sp-tools__list" aria-label="Connected tools">
+              {TOOLS.map((t) => <li className="sp-tools__chip" key={t}>{t}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 05 HOW WE GET YOU LIVE ============ */}
+      <section className="scn-sec scn-ivory sp-sec" aria-labelledby="process-title">
+        <div className="scn-c">
+          <Head id="process-title" label="05 · How it works"
+            title={<>From yes to live in <em>3 steps.</em></>}
+            lead="About 20 minutes of your time. We do the rest." />
+          <ol className="sp-steps">
+            {PROCESS.map(([icon, title, text], i) => (
+              <li className="sp-steps__item" key={title} data-sv style={{ "--i": i }}>
+                <span className="sp-steps__icon"><Icon name={icon} size={26} /><span className="sp-steps__num">{i + 1}</span></span>
+                <b className="sp-steps__title">{title}</b>
+                <p className="sp-steps__text">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ============ 06 PRICING ============ */}
+      <section className="scn-sec sp-sec sp-pricing" id="pricing" aria-labelledby="pricing-title">
+        <div className="scn-c">
+          <Head id="pricing-title" label="06 · Pricing"
+            title={<>Same funnel. <em>Pay your way.</em></>}
+            lead="Start with £0 upfront, or pay once and save. Fixed prices, no surprises." />
+
+          {FOUNDING.spots > 0 && (
+            <p className="sp-founding"><Icon name="star" size={18} /> {FOUNDING.text}</p>
+          )}
+
+          <div className="sp-plans">
+            {PLANS.map((p, i) => (
+              <article key={p.id} className={`sp-plan${p.popular ? " sp-plan--pop" : ""}`} aria-labelledby={`plan-${p.id}`} data-sv style={{ "--i": i }}>
+                {p.badge && <span className="sp-plan__badge">{p.badge}</span>}
+                <h3 className="sp-plan__name" id={`plan-${p.id}`}>{p.name}</h3>
+                <p className="sp-plan__tag">{p.tagline}</p>
+                <p className="sp-plan__price">
+                  <b>{p.price}</b> <span>{p.unit}</span>
+                  {p.monthly && <span className="sp-plan__mo">+ {p.monthly}</span>}
+                </p>
+                <ul className="sp-plan__feat">
+                  {p.features.map((f) => (
+                    <li key={f}><Icon name="check" size={17} />{f}</li>
+                  ))}
+                </ul>
+                <p className="sp-plan__note">{p.note}</p>
+                <div className="sp-plan__actions">
+                  <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}
+                    {...(BUY_LINKS[p.id] ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                    Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <ul className="sp-extras">
+            {PLAN_EXTRAS.map(([icon, text]) => (
+              <li className="sp-extras__item" key={text}><Icon name={icon} size={17} /> {text}</li>
+            ))}
+          </ul>
+
+          <details className="sp-costs">
+            <summary className="sp-costs__q">Are there any other costs?</summary>
+            <p className="sp-costs__lead">Only these, paid to the tool in your name, because they handle your money or your phone number.</p>
+            <ul className="sp-costs__list">
+              {DIRECT_COSTS.map(([name, price, note]) => (
+                <li className="sp-costs__item" key={name}><b>{price}</b><span>{name}</span><small>{note}</small></li>
+              ))}
+            </ul>
+          </details>
+
+          <ul className="sp-promise">
+            {PROMISES.map(([icon, title, text]) => (
+              <li className="sp-promise__item" key={title}>
+                <span className="sp-promise__icon"><Icon name={icon} size={22} /></span>
+                <span><b>{title}</b>{text}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="scn-sec scn-ivory scx-faq" id="faq" aria-labelledby="faq-title">
-        <div className="scn-c">
-          <div className="scn-head scn-center">
-            <h2 id="faq-title">
-              Questions before you <em>book?</em>
-            </h2>
+      {/* ============ TESTIMONIALS (only when real ones exist) ============ */}
+      {TESTIMONIALS.length > 0 && (
+        <section className="scn-sec scn-ivory sp-sec" aria-labelledby="stories-title">
+          <div className="scn-c">
+            <Head id="stories-title" label="From practitioners" title={<>In their <em>words.</em></>} />
+            <ul className="sp-value__grid">
+              {TESTIMONIALS.map((t) => (
+                <li className="sp-vcard" key={t.name + t.role}>
+                  <blockquote><p className="sp-vcard__text">“{t.quote}”</p><footer><b>{t.name}</b>, {t.role}</footer></blockquote>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="scx-faq-list">
+        </section>
+      )}
+
+      {/* ============ FAQ ============ */}
+      <section className="scn-sec scn-ivory sp-sec" id="faq" aria-labelledby="faq-title">
+        <div className="scn-c">
+          <Head id="faq-title" label="Questions" title={<>Quick <em>answers.</em></>} />
+          <div className="sp-faq">
             {FAQ.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
+              <details className="sp-faq__item" key={q}>
+                <summary className="sp-faq__q">{q}</summary>
+                <p className="sp-faq__a">{a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="scn-cta" id="start" aria-labelledby="cta-title">
-        <div className="scn-c">
-          <div className="scn-label">For UK counsellors, therapists and coaches</div>
-          <h2 id="cta-title">
-            Let&apos;s build your <em>booking funnel.</em>
-          </h2>
-          <p>
-            Book a free audit. We&apos;ll map out your funnel and recommend the
-            right plan, with no payment needed.
-          </p>
-          <div className="scx-center">
-            <ScnCtaPair />
-          </div>
+      {/* ============ FINAL CTA ============ */}
+      <section className="sp-final" id="start" aria-labelledby="cta-title">
+        <div className="scn-c sp-final__in">
+          <span className="sp-final__icon" aria-hidden="true"><Icon name="calendar" size={30} /></span>
+          <h2 className="sp-final__title" id="cta-title">Ready to get paid <em>before the session?</em></h2>
+          <p className="sp-final__lead">Buy now and get your setup form today, or book a free call and we'll show you exactly how it would work for your practice.</p>
+          <CtaPair dark center />
+          <p className="sp-final__team">Built and looked after by the Falcoon team. <a href="/team">Meet the people behind it</a></p>
         </div>
       </section>
 
-      {/* Mobile-only sticky action bar */}
-      <nav className="scv-mbar" aria-label="Quick actions">
-        <a href="#pricing" className="scv-mbar-price">
-          <b>From £499</b>
-          <span>See plans</span>
+      {/* ============ STICKY MOBILE BAR ============ */}
+      <nav className="sp-mbar" aria-label="Quick actions">
+        <a className="sp-mbar__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+          <Icon name="phone" size={20} /><span>Free call</span>
         </a>
-        <a className="scn-btn" href="#start">
-          Book free audit <span aria-hidden="true">→</span>
+        <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">
+          Buy now · from £0 <span className="sp-btn__arrow" aria-hidden="true">→</span>
         </a>
       </nav>
     </div>

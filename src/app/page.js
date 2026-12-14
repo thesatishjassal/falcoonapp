@@ -44,6 +44,12 @@ const ICONS = {
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />,
   x: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
   megaphone: <path d="M3 11v2a1 1 0 001 1h3l7 4V6L7 10H4a1 1 0 00-1 1zM18 9a4 4 0 010 6" />,
+  consult: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></>),
+  basket: (<><path d="M3 8h18l-2 12H5z" /><path d="M8 8l4-5 4 5M9 13v3M15 13v3" /></>),
+  dumbbell: <path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12" />,
+  moon: <path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z" />,
+  clock: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+  call: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />,
 };
 
 function Icon({ name, size = 22 }) {
@@ -144,11 +150,13 @@ const CALM_STEPS = [
 ];
 const CALM = ["Every lead answered", "Paid before the session", "Automatic reminders", "One page, one offer"];
 
-const SERVICE_CARDS = [
+/* Same names, links and icons as the header's Products menu. */
+const PRODUCT_CARDS = [
   {
     id: "consultations",
-    icon: "calendar",
-    title: "Coaching & Counselling",
+    icon: "consult",
+    title: "Sell Consultations",
+    short: "Sessions",
     who: "Counsellors, therapists and coaches",
     blurb: "Paid booking, a meeting link and reminders, so your diary fills without back-and-forth messages.",
     points: ["Pay at booking", "Auto Meet or Zoom links", "No-show handling"],
@@ -157,8 +165,9 @@ const SERVICE_CARDS = [
   },
   {
     id: "products",
-    icon: "box",
-    title: "Fitness Products",
+    icon: "basket",
+    title: "Sell Fitness Products",
+    short: "Products",
     who: "Plans, ebooks and supplements",
     blurb: "A simple checkout with an order bump, and instant delivery for digital products.",
     points: ["Stripe or Shopify", "Instant downloads", "Reorder reminders"],
@@ -167,8 +176,9 @@ const SERVICE_CARDS = [
   },
   {
     id: "programmes",
-    icon: "chat",
-    title: "Fitness Programmes",
+    icon: "dumbbell",
+    title: "Sell Fitness Programmes",
+    short: "Programmes",
     who: "Online coaching programmes",
     blurb: "One clear page, WhatsApp replies that qualify leads, and booked calls that turn into clients.",
     points: ["WhatsApp auto-replies", "Qualified calls only", "Monthly payments"],
@@ -177,8 +187,18 @@ const SERVICE_CARDS = [
   },
 ];
 
+/* What changes for the business owner, whatever they sell. */
+const VALUE = [
+  ["card", "Paid before you start", "Sessions are paid at booking, products at checkout and programmes monthly by card or Direct Debit. No invoices, no chasing.", "Money first"],
+  ["moon", "Open 24/7", "People decide late at night. Your page lets them book, buy or enquire there and then, instead of waiting for your reply.", "Sells while you sleep"],
+  ["chat", "Every enquiry answered", "Prices, what's included and the next step are on the page, and WhatsApp replies cover common questions straight away.", "No lost DMs"],
+  ["bell", "Fewer no-shows and cold leads", "Reminders before every session and friendly follow-ups for people who go quiet, sent automatically.", "Reminders that work"],
+  ["clock", "Your evenings back", "No more copying links, sending bank details or emailing PDFs. The admin runs on its own.", "Admin on autopilot"],
+  ["key", "You own everything", "Your payment accounts, domain and email are in your name. Money goes straight to you, never through us.", "Your name, your money"],
+];
+
 const HOW = [
-  ["pointer", "Choose your service", "Pick consultations, products or programmes, and see your price straight away."],
+  ["pointer", "Choose your product", "Pick consultations, products or programmes, and see your price straight away."],
   ["form", "Fill in one form", "Your details, offer and prices. About 10 minutes, no meetings."],
   ["zap", "We build and connect it", "Page, payments, booking and automations, tested on every path."],
   ["rocket", "You go live", "Approve a preview, verify payments on your phone, and start selling."],
@@ -199,6 +219,9 @@ const SAFEGUARDS = [
   the section hides itself when this list is empty.
 */
 const TESTIMONIALS = [
+  /* Hidden until confirmed: uncomment an entry only if it's a real client
+     who agreed to be named and the result can be evidenced. Use a
+     professional title only if they genuinely hold it.
   {
     initials: "JT",
     name: "James Turner",
@@ -220,6 +243,7 @@ const TESTIMONIALS = [
     quote: "Before Falcoon, I was managing everything manually. Now I track clients, payments and progress in one place.",
     result: "All-in-one system",
   },
+  */
 ];
 
 const SITE_TITLE = "Falcoon | Funnels and Ads for UK Fitness and Wellbeing Professionals";
@@ -252,8 +276,12 @@ const FAQS = [
     a: `Builds are ${gbp(MIN_BUILD)} or ${gbp(MAX_BUILD)} one-time, depending on the package. Optional Care is ${gbp(CARE.monthly)} a month or ${gbp(GROWTH.monthly)} for Growth Care. Ads setup is ${gbp(ADS.price)}; ongoing ad management is quoted on a free call.`,
   },
   {
-    q: "Which service is right for me?",
-    a: "Selling sessions or counselling: Coaching & Counselling. Selling plans, ebooks or supplements: Fitness Products. Selling online coaching through calls: Fitness Programmes. The pricing page shows each one side by side.",
+    q: "Which product is right for me?",
+    a: "Selling sessions or counselling: Sell Consultations. Selling plans, ebooks or supplements: Sell Fitness Products. Selling online coaching through calls: Sell Fitness Programmes. Each product page shows exactly how it works and what it costs.",
+  },
+  {
+    q: "Can I buy straight away, or talk first?",
+    a: "Both. Open your product page and press Buy now to get your setup form today, or book a free call if you'd like to talk it through first. There's no obligation.",
   },
   {
     q: "Do I need technical skills?",
@@ -355,13 +383,21 @@ export default function HomePage() {
               enquiries become booked, paid clients while you focus on the work.
             </p>
             <div className="hv-ctas">
-              <Link href="/pricing" className="hv-btn hv-btn-gold">
-                See pricing <span aria-hidden="true">→</span>
-              </Link>
-              <a href={CALENDLY} className="hv-btn hv-btn-ghost" target="_blank" rel="noopener">
-                Book a free strategy call
+              <a href="#products" className="hv-btn hv-btn-gold">
+                Choose your product <span aria-hidden="true">→</span>
+              </a>
+              <a href={CALENDLY} className="hv-btn hv-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <Icon name="call" size={17} /> Book a free call
               </a>
             </div>
+            <nav className="hv-picks" aria-label="Jump to your product">
+              <span className="hv-picks-label">I sell</span>
+              {PRODUCT_CARDS.map((p) => (
+                <Link key={p.id} href={p.href} className="hv-pick">
+                  <Icon name={p.icon} size={16} />{p.short}
+                </Link>
+              ))}
+            </nav>
             <p className="hv-price">
               <b>From {gbp(MIN_BUILD)}</b> one-time build
             </p>
@@ -463,16 +499,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SERVICES HUB */}
-      <section className="hv-sec hv-ivory" id="services" aria-labelledby="hv-svc-h">
+      {/* PRODUCTS HUB */}
+      <section className="hv-sec hv-ivory" id="products" aria-labelledby="hv-svc-h">
+        <span id="services" aria-hidden="true" />
         <div className="hv-c">
           <div className="hv-head hv-center">
-            <p className="hv-label">What do you sell?</p>
-            <h2 id="hv-svc-h">One offer. One funnel. <em>Built to sell it.</em></h2>
-            <p className="hv-lead">Pick your service to see exactly how it works and what it costs.</p>
+            <p className="hv-label">Our products</p>
+            <h2 id="hv-svc-h">What do you sell? <em>Pick your product.</em></h2>
+            <p className="hv-lead">Each one is a complete, done-for-you funnel for one kind of offer. Open yours to see how it works, what it costs, and buy or book a call.</p>
           </div>
           <div className="hv-services">
-            {SERVICE_CARDS.map((s) => (
+            {PRODUCT_CARDS.map((s) => (
               <article className="hv-svc" key={s.id} aria-labelledby={`hv-s-${s.id}`}>
                 <Mock kind={s.mock} />
                 <div className="hv-svc-body">
@@ -483,13 +520,34 @@ export default function HomePage() {
                   <div className="hv-svc-foot">
                     <span className="hv-from">From <b>{fromPrice(s.id)}</b></span>
                     <Link href={s.href} className="hv-more">
-                      Explore <span className="hv-sr">{s.title}</span> <Icon name="arrow" size={16} />
+                      View product <span className="hv-sr">{s.title}</span> <Icon name="arrow" size={16} />
                     </Link>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* VALUE */}
+      <section className="hv-sec" id="value" aria-labelledby="hv-val-h">
+        <div className="hv-c">
+          <div className="hv-head hv-center">
+            <p className="hv-label">The value</p>
+            <h2 id="hv-val-h">What changes <em>for you.</em></h2>
+            <p className="hv-lead">Whatever you sell, the same things get easier: getting paid, answering people and keeping your diary full.</p>
+          </div>
+          <ul className="hv-value">
+            {VALUE.map(([ic, t, x, pill]) => (
+              <li className="hv-vcard" key={t}>
+                <span className="hv-vcard-ico"><Icon name={ic} size={24} /></span>
+                <h3>{t}</h3>
+                <p>{x}</p>
+                <span className="hv-vcard-pill"><Icon name="check" size={14} />{pill}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -543,7 +601,7 @@ export default function HomePage() {
               <h3>Ads</h3>
               <p className="hv-pbig">{gbp(ADS.price)}<small> setup</small></p>
               <p>Meta and Google Ads set up for you. Ongoing management is quoted to your goals on a free call.</p>
-              <a href={CALENDLY} className="hv-btn hv-btn-dark" target="_blank" rel="noopener">Talk about ads <span aria-hidden="true">→</span></a>
+              <a href={CALENDLY} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk about ads <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <ul className="hv-promise" aria-label="Our promises">
@@ -599,20 +657,24 @@ export default function HomePage() {
       <section className="hv-final" id="start" aria-labelledby="hv-final-h">
         <div className="hv-c hv-center">
           <h2 id="hv-final-h">Ready for a steady flow of <em>clients?</em></h2>
-          <p className="hv-lead">Tell us what you sell. We&apos;ll show you the page, payments and follow-ups that fit.</p>
+          <p className="hv-lead">Pick your product and buy today, or book a free call and we&apos;ll show you the page, payments and follow-ups that fit.</p>
           <div className="hv-ctas hv-ctas-c">
-            <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener">
-              Book a free strategy call <span aria-hidden="true">→</span>
+            <a href="#products" className="hv-btn hv-btn-gold">
+              Choose your product <span aria-hidden="true">→</span>
             </a>
-            <Link href="/pricing" className="hv-btn hv-btn-ghost">See pricing</Link>
+            <a href={CALENDLY} className="hv-btn hv-btn-ghost" target="_blank" rel="noopener noreferrer">
+              <Icon name="call" size={17} /> Book a free call
+            </a>
           </div>
         </div>
       </section>
 
       {/* Mobile sticky bar */}
       <nav className="hv-mbar" aria-label="Quick actions">
-        <Link href="/pricing" className="hv-mbar-price"><b>From {gbp(MIN_BUILD)}</b><span>See pricing</span></Link>
-        <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener">Free call <span aria-hidden="true">→</span></a>
+        <a href={CALENDLY} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+          <Icon name="call" size={19} /><span>Free call</span>
+        </a>
+        <a href="#products" className="hv-btn hv-btn-gold hv-mbar-buy">Choose product · from {gbp(MIN_BUILD)}</a>
       </nav>
     </div>
   );

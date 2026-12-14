@@ -1,0 +1,180 @@
+/* ScnIntakeModal styles. Change the accent with --sim-accent. */
+
+.sim-modal {
+  --sim-accent: #2f6b5a;
+  --sim-accent-soft: #eaf3ef;
+  --sim-ink: #1c2724;
+  --sim-muted: #66736f;
+  --sim-line: #dde4e1;
+  --sim-red: #b3261e;
+  --sim-r: 12px;
+
+  border: 0;
+  padding: 0;
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--sim-ink);
+  box-shadow: 0 24px 60px rgba(16, 32, 28, 0.25);
+  overflow: hidden;
+  font: inherit;
+}
+.sim-modal[open] { animation: sim-in 0.22s ease-out; }
+.sim-modal::backdrop { background: rgba(14, 24, 21, 0.5); backdrop-filter: blur(3px); }
+html:has(.sim-modal[open]) { overflow: hidden; }
+
+@keyframes sim-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.sim-box { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
+
+/* Header + progress */
+.sim-head { padding: 20px 22px 0; }
+.sim-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sim-modal h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; outline: none; }
+.sim-count { margin-left: 8px; font-size: 0.8rem; font-weight: 500; color: var(--sim-muted); }
+.sim-x {
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--sim-muted); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.sim-x:hover { background: #f1f4f3; color: var(--sim-ink); }
+.sim-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.sim-bar span { height: 4px; border-radius: 4px; background: var(--sim-line); transition: background 0.2s; }
+.sim-bar span.sim-on { background: var(--sim-accent); }
+
+/* Body */
+.sim-body { padding: 18px 22px 8px; overflow-y: auto; display: grid; gap: 14px; }
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.sim-wide { grid-column: 1 / -1; }
+
+.sim-field { display: grid; gap: 5px; }
+.sim-field label, .sim-modal legend { font-size: 0.85rem; font-weight: 600; }
+.sim-modal legend { padding: 0; margin-bottom: 6px; }
+.sim-modal fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.sim-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.sim-modal textarea {
+  width: 100%; box-sizing: border-box;
+  height: 44px; padding: 0 12px;
+  border: 1px solid var(--sim-line); border-radius: var(--sim-r);
+  background: #fff; color: inherit; font: inherit; font-size: 16px; /* 16px stops iOS zoom */
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sim-modal textarea { height: auto; padding: 10px 12px; resize: vertical; }
+.sim-modal input:focus, .sim-modal textarea:focus {
+  outline: none; border-color: var(--sim-accent); box-shadow: 0 0 0 3px var(--sim-accent-soft);
+}
+.sim-modal [aria-invalid="true"] { border-color: var(--sim-red) !important; }
+
+.sim-hint, .sim-err, .sim-fine, .sim-note { margin: 0; font-size: 0.78rem; line-height: 1.4; }
+.sim-hint, .sim-note, .sim-fine { color: var(--sim-muted); }
+.sim-err { color: var(--sim-red); }
+
+/* Sessions */
+.sim-srow { display: grid; grid-template-columns: 1fr 64px 80px 32px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.sim-shead { margin-bottom: 4px; font-size: 0.75rem; color: var(--sim-muted); }
+.sim-span { grid-column: 1 / -1; }
+.sim-del {
+  width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: #f3f5f4; color: var(--sim-muted); font-size: 1.1rem; cursor: pointer;
+}
+.sim-add {
+  border: 1px dashed var(--sim-line); background: transparent; border-radius: var(--sim-r);
+  padding: 8px 12px; color: var(--sim-accent); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+}
+.sim-add:hover { border-color: var(--sim-accent); }
+
+/* Photo */
+.sim-photo {
+  display: flex; align-items: center; gap: 14px; padding: 10px;
+  border: 1px solid var(--sim-line); border-radius: var(--sim-r); cursor: pointer;
+}
+.sim-photo-wrap:focus-within .sim-photo { border-color: var(--sim-accent); box-shadow: 0 0 0 3px var(--sim-accent-soft); }
+.sim-photo-wrap.sim-bad .sim-photo { border-color: var(--sim-red); }
+.sim-avatar {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.4rem; color: var(--sim-accent);
+  background: var(--sim-accent-soft) center / cover no-repeat;
+}
+.sim-photo b { display: block; font-size: 0.9rem; }
+.sim-photo small { display: block; font-size: 0.78rem; color: var(--sim-muted); word-break: break-all; }
+
+/* Plans */
+.sim-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sim-plans legend { grid-column: 1 / -1; }
+.sim-plan {
+  display: grid; gap: 2px; padding: 12px 10px; text-align: left;
+  border: 1px solid var(--sim-line); border-radius: var(--sim-r); cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.sim-plan:focus-within { box-shadow: 0 0 0 3px var(--sim-accent-soft); }
+.sim-plan.sim-on { border-color: var(--sim-accent); background: var(--sim-accent-soft); }
+.sim-plan small { font-size: 0.7rem; color: var(--sim-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.sim-plan b { font-size: 0.9rem; }
+.sim-plan span { font-size: 0.8rem; color: var(--sim-muted); }
+.sim-plan.sim-on small { color: var(--sim-accent); font-weight: 700; }
+
+/* Consent */
+.sim-consent label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; cursor: pointer; }
+.sim-consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--sim-accent); flex: none; }
+.sim-consent.sim-bad span { color: var(--sim-red); }
+
+.sim-fail { margin: 0; padding: 10px 12px; border-radius: var(--sim-r); background: #fdeceb; color: var(--sim-red); font-size: 0.85rem; }
+
+/* Footer + buttons */
+.sim-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 22px; border-top: 1px solid var(--sim-line); background: #fff;
+}
+.sim-fine { padding: 0 22px 14px; text-align: right; }
+
+.sim-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 46px; padding: 0 22px; border: 0; border-radius: 999px;
+  background: var(--sim-accent, #2f6b5a); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+.sim-primary:hover { filter: brightness(1.08); }
+.sim-primary:active { transform: scale(0.98); }
+.sim-primary:disabled { opacity: 0.6; cursor: wait; }
+.sim-ghost { border: 0; background: transparent; color: var(--sim-muted); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 4px; }
+.sim-ghost:hover { color: var(--sim-ink); }
+.sim-full { width: 100%; margin-top: 8px; }
+.sim-modal :focus-visible { outline: 2px solid var(--sim-accent); outline-offset: 2px; }
+
+/* Done screen */
+.sim-done { padding: 28px 24px 24px; position: relative; text-align: center; }
+.sim-done .sim-x { position: absolute; top: 12px; right: 12px; }
+.sim-tick {
+  width: 56px; height: 56px; margin: 4px auto 12px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.6rem;
+  background: var(--sim-accent-soft); color: var(--sim-accent);
+}
+.sim-sub { color: var(--sim-muted); margin: 6px 0 14px; }
+.sim-next { text-align: left; margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.45; }
+
+/* Hidden helpers */
+.sim-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.sim-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Mobile: bottom sheet */
+@media (max-width: 600px) {
+  .sim-modal {
+    width: 100%; max-width: 100%; margin: auto 0 0;
+    border-radius: 20px 20px 0 0; max-height: 92dvh;
+  }
+  .sim-box { max-height: 92dvh; }
+  .sim-grid, .sim-plans { grid-template-columns: 1fr; }
+  .sim-plan { grid-template-columns: 1fr auto; align-items: center; }
+  .sim-plan small { grid-column: 1 / -1; }
+  .sim-foot { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-modal[open] { animation: none; }
+}

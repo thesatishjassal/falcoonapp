@@ -1,9 +1,7 @@
 import "../sell-fitness-programmes.css";
-
-import PrgCtaPair from "../components/PrgCtaPair";
+import "./sales.css";
 import PrgHeroPhone from "../components/PrgHeroPhone";
-import PrgPlanPicker from "../components/PrgPlanPicker";
-import PrgIntakeForm from "../components/PrgIntakeForm";
+import SvMotion from "./SvMotion";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {
@@ -13,7 +11,22 @@ export const metadata = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Icons: one small inline set. Decorative; text always sits beside.   */
+/* THE TWO ACTIONS                                                     */
+/* Book a call: your free strategy call.                               */
+/* Buy now: hero buttons scroll to pricing; each plan's button opens   */
+/* its Stripe Payment Link. Until a link is added, it opens the call   */
+/* booking page instead, so no button is ever dead.                    */
+/* ------------------------------------------------------------------ */
+const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+const BUY_LINKS = {
+  programme: "", // Stripe Payment Link: Programme Launch, £499 one-time
+  system: "", //    Stripe Payment Link: Client System Launch, £699 one-time
+};
+/* Your Care price, e.g. "£79/month". Leave empty to hide the price. */
+const CARE_PRICE = "";
+
+/* ------------------------------------------------------------------ */
+/* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
 /* ------------------------------------------------------------------ */
 const ICONS = {
   trend: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
@@ -24,22 +37,30 @@ const ICONS = {
   page: (<><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 9h16M8 13h8" /></>),
   qualify: (<><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></>),
   calendar: (<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>),
-  bell: <path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4" />,
+  bell: (<><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z" /><path d="M10 21h4" /></>),
   pen: <path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" />,
-  card: (<><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 11h18M7 15h4" /></>),
+  card: (<><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M2.5 10h19M6.5 15h4" /></>),
   refresh: (<><path d="M20 11a8 8 0 10-2.3 5.7" /><path d="M20 4v7h-7" /></>),
   table: (<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16" /></>),
   wave: <path d="M7 11V6a2 2 0 014 0v5M11 10V4a2 2 0 014 0v7M15 9a2 2 0 014 0v5a7 7 0 01-7 7h-1a7 7 0 01-6-3.5L3 14a2 2 0 013.4-2L7 13" />,
   play: (<><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>),
   form: (<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></>),
-  phone: (<><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></>),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  x: <path d="M6 6l12 12M18 6L6 18" />,
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
   lock: (<><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>),
   shield: (<><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>),
   key: (<><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3" /></>),
   user: (<><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>),
   stop: (<><circle cx="12" cy="12" r="9" /><path d="M9 9h6v6H9z" /></>),
   chart: <path d="M4 20V11M10 20V5M16 20v-6M3 20h18" />,
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />,
+  dumbbell: <path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12" />,
+  laptop: (<><rect x="4" y="5" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></>),
+  users: (<><circle cx="9" cy="8" r="4" /><path d="M2 21c1-4 4-6 7-6s6 2 7 6" /><path d="M16 4a4 4 0 010 8M22 21c-.6-2.6-2-4.4-4-5.3" /></>),
+  phone: (<><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></>),
+  rocket: (<><path d="M5 15c-1 1.5-1 4-1 5 1 0 3.5 0 5-1" /><path d="M9 15l-2-2c2-6 6-10 13-10 0 7-4 11-10 13z" /><circle cx="14.5" cy="9.5" r="1.5" /></>),
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
 };
 
 function Icon({ name, size = 22 }) {
@@ -50,13 +71,35 @@ function Icon({ name, size = 22 }) {
   );
 }
 
+/* The two buttons, used in the hero and the final section. */
+function CtaPair({ dark = false, center = false }) {
+  return (
+    <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
+      <a className="sp-btn sp-btn--buy" href="#pricing">
+        <Icon name="card" size={18} /> Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+        <Icon name="phone" size={18} /> Book a free call
+      </a>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
-/* Content. Prices live in components/PrgPlanPicker.jsx (BUILDS/CARES) */
+/* Content: edit copy and prices here, not in the markup.              */
 /* ------------------------------------------------------------------ */
+
 const TRUST = [
   ["dm", "Every enquiry answered"],
   ["calendar", "Calls booked into your diary"],
   ["key", "No tech skills needed"],
+];
+
+const AT_A_GLANCE = [
+  ["dm", "Instant replies", "WhatsApp answers, day and night"],
+  ["calendar", "Calls booked", "Good fits pick a time themselves"],
+  ["bell", "Follow-ups", "Quiet leads get friendly nudges"],
+  ["shield", "You own it all", "Stripe, domain and email in your name"],
 ];
 
 const PROBLEMS = [
@@ -64,6 +107,31 @@ const PROBLEMS = [
   ["help", "Followers who don't know what you sell"],
   ["dm", "Leads going cold in your DMs"],
   ["clock", "Following up by hand, when you remember"],
+];
+
+/* THE VALUE: what changes for the coach, and how it helps */
+const VALUE = [
+  ["pen", "An offer people get at once", "We write who the programme is for, what's included and what it costs in plain words, so followers stop asking “what do you actually do?”", "Clear offer, clear price"],
+  ["dm", "Every enquiry answered in seconds", "WhatsApp replies to common questions straight away, day and night, so a curious follower never waits for you to finish a session.", "Instant replies"],
+  ["qualify", "Only talk to good fits", "Automatic questions about goals, experience and availability mean the calls in your diary are with people who are ready.", "Qualified calls"],
+  ["bell", "No lead forgotten", "People who go quiet get up to 3 friendly nudges, then the messages stop. No more scrolling back through DMs to remember who to chase.", "Follow-ups on autopilot"],
+  ["card", "Monthly fees, paid on time", "Clients pay by card or Direct Debit at checkout, and failed payments get a friendly update link instead of an awkward message from you.", "Card or Direct Debit"],
+  ["trend", "Less feast and famine", "Your link works on good weeks and quiet ones, so new enquiries don't depend only on how your last post did.", "A steady system"],
+];
+
+const CHORES = [
+  ["Explaining your programme in every DM", "Your page says who it's for, what's included and the price"],
+  ["Replying to enquiries hours later", "WhatsApp answers common questions straight away"],
+  ["Going back and forth to find a call time", "Good fits book a call straight into your calendar"],
+  ["Chasing people who went quiet", "Up to 3 friendly follow-ups, then it stops"],
+  ["Sending payment links every month", "Clients pay monthly by card or Direct Debit"],
+  ["Writing welcome messages by hand", "New clients get a welcome and check-in times"],
+];
+
+const WHO = [
+  ["laptop", "Online coaches", "Selling a 12-week or monthly programme and tired of selling it one DM at a time."],
+  ["dumbbell", "PTs moving online", "Ready to add online clients without spending evenings on admin and messages."],
+  ["users", "Coaches with a growing following", "Getting enquiries but losing too many of them between the first message and the call."],
 ];
 
 const JOURNEY = [
@@ -77,41 +145,18 @@ const JOURNEY = [
 
 const INCLUDED = [
   ["page", "Landing page", "One page for your programme, with one clear button."],
-  ["pen", "Offer positioning", "Who it's for, what they get and what it costs, in plain words."],
-  ["dm", "WhatsApp replies", "Instant answers to common questions, day and night (Client System)."],
-  ["qualify", "Qualifying questions", "Goals, experience and availability asked before any call."],
-  ["calendar", "Call booking", "Good fits book a call, with reminders 24 hours and 2 hours before."],
-  ["refresh", "Quiet-lead follow-ups", "Up to 3 friendly nudges, then it stops (Client System)."],
-  ["card", "Programme checkout", "One-off or monthly payments into your account (Client System)."],
-  ["wave", "Welcome onboarding", "New clients get a welcome, access details and check-in times (Client System)."],
-  ["table", "Lead tracker", "Every lead, call and new client in one simple sheet."],
-  ["play", "Handover video", "A short walkthrough and a one-page guide. No training call."],
+  ["pen", "Offer positioning", "Who it's for, what they get and what it costs."],
+  ["dm", "WhatsApp replies", "Instant answers, day and night (Client System)."],
+  ["qualify", "Qualifying questions", "Goals, experience and availability, before any call."],
+  ["calendar", "Call booking", "With reminders 24 hours and 2 hours before."],
+  ["refresh", "Quiet-lead follow-ups", "Up to 3 nudges, then it stops (Client System)."],
+  ["card", "Programme checkout", "One-off or monthly payments (Client System)."],
+  ["wave", "Welcome onboarding", "Welcome, access and check-in times (Client System)."],
+  ["table", "Lead tracker", "Every lead, call and new client in one sheet."],
+  ["play", "Handover video", "A short walkthrough and a one-page guide."],
 ];
 
 const TOOLS = ["Instagram", "TikTok", "WhatsApp Business", "Calendly", "Zoom", "Google Meet", "Stripe", "GoCardless", "Make.com", "Google Sheets"];
-
-const YOUR_STEPS = [
-  ["form", "Fill in one form", "Your details, programme, prices and how people join.", "About 10 min"],
-  ["phone", "Verify Stripe on your phone", "Stripe checks your ID and bank so you can be paid. We send the link.", "About 10 min"],
-  ["dm", "Send us one WhatsApp code", "Meta texts a code to your business number. Just forward it. Client System only.", "1 min"],
-];
-
-const WE_DO = [
-  "Set up your domain, email and one login for everything",
-  "Write your offer and build your landing page",
-  "Connect WhatsApp, booking, checkout and your lead tracker with Make.com",
-  "Test every path: new lead, qualified, booked, no-show, paid",
-  "Send you a preview to approve, then go live",
-];
-
-const DIRECT_COSTS = [
-  ["card", "Card or Direct Debit fees", "about 1.5% + 20p", "Stripe's rate per standard UK card. About £3.94 on a £249 monthly payment."],
-  ["calendar", "Calendly Standard", "about $12/month", "Only if you charge for calls at booking. Free discovery calls don't need it."],
-  ["dm", "WhatsApp messages", "pennies each", "Paid to Meta. Reminders are cheap; follow-ups to quiet leads cost a little more."],
-  ["chart", "Ad budget", "you choose", "Only if you run ads. Paid to Meta or Google."],
-];
-
-const IN_CARE = ["Google Workspace email and login", "Hosting and domain renewal", "Make.com automations", "Monitoring, fixes and edits", "Monthly leads and sales report"];
 
 const SAFEGUARDS = [
   ["shield", "No promised numbers", "We build the system. Results depend on your offer, traffic and follow-up, and we say so up front."],
@@ -120,77 +165,190 @@ const SAFEGUARDS = [
   ["lock", "Your money, your account", "Payments go straight to your Stripe or GoCardless. We never hold your money."],
 ];
 
+const PROCESS = [
+  ["card", "Buy now or book a call", "Pick your launch online, or talk it through with us on a free call first."],
+  ["form", "Do 3 small things", "Fill in one form, verify Stripe on your phone and forward one WhatsApp code. About 20 minutes, no meetings."],
+  ["rocket", "Approve and go live", "We build and test every path: new lead, qualified, booked, no-show, paid. You approve the preview, then it goes live."],
+];
+
+/* Two builds. Care is an optional monthly add-on to either. */
+const PLANS = [
+  {
+    id: "programme", name: "Programme Launch", tagline: "A clear page that books calls.", price: "£499", unit: "one-time", badge: "Start here",
+    features: ["Landing page for your programme", "Offer positioning, written for you", "Qualifying questions", "Call booking with reminders", "Lead tracker and handover video"],
+    note: "No WhatsApp automation. You reply to messages yourself.",
+  },
+  {
+    id: "system", name: "Client System Launch", tagline: "The full follower-to-client system.", price: "£699", unit: "one-time", badge: "Full system", popular: true,
+    features: ["Everything in Programme Launch", "WhatsApp replies, day and night", "Follow-ups for quiet leads", "Programme checkout: card or Direct Debit", "Welcome onboarding for new clients"],
+    note: "WhatsApp messages are charged by Meta, a few pence each.",
+  },
+];
+
+const CARE = {
+  title: "Add Care (optional)",
+  text: "We run it all each month: Google Workspace email and login, hosting and domain renewal, Make.com automations, monitoring, fixes and edits, and a monthly leads and sales report.",
+};
+
+const PLAN_EXTRAS = [
+  ["chart", "Want ads? Meta and Google Ads setup is £149 one-time. Your ad budget is paid directly to Meta or Google."],
+  ["card", "Fixed prices in GBP. No hidden fees."],
+];
+
+const DIRECT_COSTS = [
+  ["Card or Direct Debit fees", "about 1.5% + 20p", "About £3.94 on a £249 monthly payment."],
+  ["Calendly Standard", "about $12/month", "Only if you charge for calls. Free discovery calls don't need it."],
+  ["WhatsApp messages", "pennies each", "Paid to Meta. Follow-ups cost a little more than reminders."],
+  ["Ad budget", "you choose", "Only if you run ads. Paid to Meta or Google."],
+];
+
+const PROMISES = [
+  ["shield", "Approve it before it goes live", "You see the full page and every message flow before any lead does."],
+  ["key", "Your accounts, your money", "Stripe, GoCardless, domain and email are in your name. Payments go straight to you."],
+  ["user", "One login for everything", "Like hello@yourbrand.co.uk. No passwords to hand over."],
+];
+
 const FAQ = [
+  ["Buy now or book a call: which should I choose?", "If you already know whether you want the page and booking only, or the full WhatsApp system, Buy now and we'll send your setup form straight away. If you're not sure, book the free call. There's no obligation."],
   ["Is £499 a monthly fee?", "No. Programme Launch is £499 one-time and Client System Launch is £699 one-time. Care plans are optional and cover running everything each month."],
   ["Programme Launch or Client System Launch?", "Programme Launch gives you the page, offer, qualifying questions, call booking and a lead tracker. Client System Launch adds WhatsApp replies, follow-ups for quiet leads, programme checkout and welcome onboarding."],
   ["Is WhatsApp automation included?", "Yes, in Client System Launch. Messages are charged by Meta at a few pence each, paid by you."],
-  ["Do I need to pay for other tools?", "Card or Direct Debit fees on each payment, WhatsApp messages if you use them, and Calendly Standard only if you charge for calls. With Care, everything else is in your one monthly bill."],
   ["Can you promise a number of clients?", "No. Results depend on your offer, your traffic and how you follow up. We build the system that makes every lead easier to convert."],
   ["Can I sell monthly programmes?", "Yes. Clients can pay monthly by card or Direct Debit. Checkout shows the price, terms and how to cancel, and failed payments get a friendly update link."],
   ["Do I need to be technical?", "No. We set up a new login for you and connect every tool. You fill in one form, verify Stripe on your phone and forward one WhatsApp code."],
-  ["Can you run my ads?", "We set them up for £149 one-time. Your ad budget is paid directly to Meta or Google."],
+  ["Do I need to pay for other tools?", "Card or Direct Debit fees on each payment, WhatsApp messages if you use them, and Calendly Standard only if you charge for calls. With Care, everything else is in your one monthly bill."],
 ];
 
-function Head({ label, title, lead, center = false, id }) {
+/* Add real quotes as you get them; the section only appears once this
+   has at least one entry. First name + role only, with permission. */
+const TESTIMONIALS = [
+  // { quote: "…", name: "Sam", role: "Online coach, Bristol" },
+];
+
+const buyHref = (id) => BUY_LINKS[id] || BOOK_URL;
+
+/* ------------------------------------------------------------------ */
+
+function Head({ label, title, lead, id, dark = false }) {
   return (
-    <div className={`prg-head${center ? " prg-center" : ""}`}>
-      <div className="prg-label">{label}</div>
-      <h2 id={id}>{title}</h2>
-      {lead && <p className="prg-lead">{lead}</p>}
+    <div className={`sp-head${dark ? " sp-head--dark" : ""}`}>
+      <span className="sp-head__label">{label}</span>
+      <h2 className="sp-head__title" id={id}>{title}</h2>
+      {lead && <p className="sp-head__lead">{lead}</p>}
     </div>
   );
 }
 
 export default function SellFitnessProgrammesPage() {
   return (
-    <div className={`prg-page ${dmSans.variable} ${fraunces.variable}`}>
-      {/* HERO */}
-      <section className="prg-hero" aria-labelledby="prg-hero-h">
-        <div className="prg-c prg-hero-in">
-          <div>
+    <div className={`prg-page sp ${dmSans.variable} ${fraunces.variable}`}>
+      <SvMotion />
+
+      {/* ============ HERO ============ */}
+      <section className="prg-hero sp-hero" aria-labelledby="hero-title">
+        <div className="prg-c sp-hero__in">
+          <div className="sp-hero__copy">
             <div className="prg-eyebrow">For UK personal brand fitness coaches</div>
-            <h1 id="prg-hero-h">
+            <h1 id="hero-title" className="sp-hero__title">
               Turn followers into <em>paying clients.</em>
             </h1>
-            <p>
-              One clear page, one clear offer, and WhatsApp replies that qualify
-              leads and book calls for you, so new clients don&apos;t depend on
-              your last post.
+            <p className="sp-hero__lead">
+              One clear page, one clear offer, and WhatsApp replies that qualify leads and book
+              calls for you, so new clients don&apos;t depend on your last post.
             </p>
-            <PrgCtaPair />
-            <ul className="pgv-trust" aria-label="What you get">
-              {TRUST.map(([i, t]) => (
-                <li key={t}><Icon name={i} size={18} />{t}</li>
+            <CtaPair dark />
+            <ul className="sp-trust" aria-label="What you get">
+              {TRUST.map(([icon, text]) => (
+                <li className="sp-trust__item" key={text}>
+                  <Icon name={icon} size={17} />
+                  {text}
+                </li>
               ))}
             </ul>
-            <p className="prg-micro">Free strategy call. Done for you from £499 one-time.</p>
           </div>
-          <div className="prg-hv">
+          <div className="prg-hv sp-hero__visual sp-hero__visual--plain">
             <PrgHeroPhone />
           </div>
         </div>
       </section>
 
-      {/* 01 PROBLEM */}
-      <section className="prg-sec prg-dk" aria-labelledby="prg-problem-h">
-        <div className="prg-c prg-two">
-          <div>
-            <div className="prg-label">01 · The way it works now</div>
-            <h2 id="prg-problem-h" style={{ marginTop: 20 }}>
-              Posting more won&apos;t fix it. A <em>system</em> will.
-            </h2>
+      {/* ============ VALUE AT A GLANCE ============ */}
+      <section className="sp-glance" aria-label="What you get at a glance">
+        <ul className="prg-c sp-glance__list">
+          {AT_A_GLANCE.map(([icon, title, text], i) => (
+            <li className="sp-glance__item" key={title} data-sv style={{ "--i": i }}>
+              <span className="sp-glance__icon"><Icon name={icon} size={24} /></span>
+              <span><b className="sp-glance__title">{title}</b><span className="sp-glance__text">{text}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ============ 01 PROBLEM ============ */}
+      <section className="prg-sec prg-dk sp-sec" aria-labelledby="problem-title">
+        <div className="prg-c">
+          <Head dark id="problem-title" label="01 · Sound familiar?"
+            title={<>Posting more won&apos;t fix it. A <em>system</em> will.</>}
+            lead="Without a system, your income follows your posting. A good week fills your diary, a quiet one empties it, and every late reply is a lead you may have lost." />
+          <ul className="prg-list sp-narrow">
+            {PROBLEMS.map(([icon, text], i) => (
+              <li className="prg-li" key={text} data-sv style={{ "--i": i }}>
+                <span className="prg-ico"><Icon name={icon} /></span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ============ 02 THE VALUE ============ */}
+      <section className="prg-sec sp-sec sp-value" id="value" aria-labelledby="value-title">
+        <div className="prg-c">
+          <Head id="value-title" label="02 · The value"
+            title={<>What it does for <em>your coaching.</em></>}
+            lead="This isn't just a landing page. It's the replies, the qualifying, the booking and the follow-up, running on their own." />
+
+          <ul className="sp-value__grid">
+            {VALUE.map(([icon, title, text, pill], i) => (
+              <li className="sp-vcard" key={title} data-sv style={{ "--i": i % 3 }}>
+                <span className="sp-vcard__icon"><Icon name={icon} size={26} /></span>
+                <h3 className="sp-vcard__title">{title}</h3>
+                <p className="sp-vcard__text">{text}</p>
+                <span className="sp-vcard__pill"><Icon name="check" size={14} /> {pill}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="sp-swap" data-sv>
+            <div className="sp-swap__head">
+              <h3 className="sp-swap__title">The jobs you'll <em>never do again.</em></h3>
+              <p className="sp-swap__lead">Every job on the left now happens on its own.</p>
+            </div>
+            <div className="sp-swap__cols">
+              <span className="sp-swap__col-title sp-swap__col-title--old"><Icon name="x" size={16} /> What you do today</span>
+              <span className="sp-swap__col-title sp-swap__col-title--new"><Icon name="zap" size={16} /> What happens instead</span>
+            </div>
+            <ul className="sp-swap__list">
+              {CHORES.map(([before, after], i) => (
+                <li className="sp-chore" key={before} style={{ "--i": i }}>
+                  <span className="sp-chore__old"><span className="sp-chore__strike">{before}</span></span>
+                  <span className="sp-chore__arrow" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+                  <span className="sp-chore__new"><Icon name="check" size={16} /> {after}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <p className="prg-lead">
-              Without a system, your income follows your posting. A good week
-              fills your diary, a quiet one empties it, and every late reply is a
-              lead you may have lost.
-            </p>
-            <ul className="prg-list">
-              {PROBLEMS.map(([k, t]) => (
-                <li className="prg-li" key={t}>
-                  <span className="prg-ico"><Icon name={k} /></span>
-                  <span>{t}</span>
+
+          <div className="sp-who">
+            <h3 className="sp-who__title">Who it's for</h3>
+            <ul className="sp-who__grid">
+              {WHO.map(([icon, title, text], i) => (
+                <li className="sp-who__card" key={title} data-sv style={{ "--i": i }}>
+                  <span className="sp-who__icon"><Icon name={icon} size={24} /></span>
+                  <div>
+                    <b className="sp-who__name">{title}</b>
+                    <p className="sp-who__text">{text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -198,28 +356,32 @@ export default function SellFitnessProgrammesPage() {
         </div>
       </section>
 
-      {/* 02 JOURNEY */}
-      <section className="prg-sec" id="system" aria-labelledby="prg-system-h">
+      {/* ============ 03 THE JOURNEY ============ */}
+      <section className="prg-sec prg-ivory sp-sec" id="system" aria-labelledby="system-title">
         <div className="prg-c">
-          <Head id="prg-system-h" label="02 · How it works" title={<>From follower to <em>new client.</em></>} lead="Follow one lead from your post to a booked call. Every step runs on its own." />
+          <Head id="system-title" label="03 · The system"
+            title={<>From follower to <em>new client.</em></>}
+            lead="Follow one lead from your post to a booked call. Every step runs on its own." />
           <p className="pgv-swipe" aria-hidden="true">Swipe to see each step <span>→</span></p>
           <ol className="pgv-steps pgv-rail" tabIndex={0} aria-label="The six steps, scroll sideways on small screens">
-            {JOURNEY.map(([icon, t, x], i) => (
-              <li key={t} className={i === 3 ? "pgv-step pgv-step-key" : "pgv-step"}>
+            {JOURNEY.map(([icon, title, text], i) => (
+              <li key={title} className={i === 3 ? "pgv-step pgv-step-key" : "pgv-step"}>
                 <span className="pgv-ico"><Icon name={icon} /></span>
                 <span className="pgv-step-n">Step {i + 1}</span>
-                <strong>{t}</strong>
-                <p>{x}</p>
+                <strong>{title}</strong>
+                <p>{text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 03 SHOWCASE */}
-      <section className="prg-sec prg-dk" aria-labelledby="prg-show-h">
+      {/* ============ 04 WHAT LEADS SEE ============ */}
+      <section className="prg-sec prg-dk sp-sec" aria-labelledby="show-title">
         <div className="prg-c">
-          <Head id="prg-show-h" label="03 · What leads see" title={<>One page. One offer. <em>One clear step.</em></>} lead="An example for a coach selling a 12-week programme at £249 a month." />
+          <Head dark id="show-title" label="04 · What leads see"
+            title={<>One page. One offer. <em>One clear step.</em></>}
+            lead="An example for a coach selling a 12-week programme at £249 a month." />
           <p className="pgv-swipe pgv-swipe-dk" aria-hidden="true">Swipe <span>→</span></p>
           <div className="prg-grid3 pgv-rail pgv-show" tabIndex={0} role="group" aria-label="Example screens, scroll sideways on small screens">
             <figure>
@@ -272,139 +434,181 @@ export default function SellFitnessProgrammesPage() {
         </div>
       </section>
 
-      {/* 04 INCLUDED */}
-      <section className="prg-sec prg-ivory" id="included" aria-labelledby="prg-inc-h">
+      {/* ============ 05 WHAT YOU GET ============ */}
+      <section className="prg-sec sp-sec" id="included" aria-labelledby="included-title">
         <div className="prg-c">
-          <Head id="prg-inc-h" label="04 · What you get" title={<>Everything, <em>A to Z.</em></>} lead="From a follower tapping your link to a booked call, a paid client and their first check-in." />
-          <ul className="pgv-grid pgv-grid-compact">
-            {INCLUDED.map(([icon, t, x]) => (
-              <li className="pgv-tile" key={t}>
-                <span className="pgv-ico"><Icon name={icon} /></span>
-                <strong>{t}</strong>
-                <p>{x}</p>
+          <Head id="included-title" label="05 · What you get"
+            title={<>Everything, <em>A to Z.</em></>}
+            lead="From a follower tapping your link to a booked call, a paid client and their first check-in." />
+          <ul className="sp-inc sp-inc--five">
+            {INCLUDED.map(([icon, title, text], i) => (
+              <li className="sp-inc__item" key={title} data-sv style={{ "--i": i % 4 }}>
+                <span className="sp-inc__icon"><Icon name={icon} /></span>
+                <b className="sp-inc__title">{title}</b>
+                <span className="sp-inc__text">{text}</span>
               </li>
             ))}
           </ul>
-          <div className="pgv-tools">
-            <span>Works with</span>
-            <ul aria-label="Connected tools">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-        </div>
-      </section>
 
-      {/* 05 GETTING LIVE */}
-      <section className="prg-sec" id="onboarding" aria-labelledby="prg-live-h">
-        <div className="prg-c">
-          <Head id="prg-live-h" label="05 · Getting live" title={<>You do 3 things. <em>We do the rest.</em></>} lead="No meetings, no screen-sharing, no passwords to hand over." center />
-          <div className="pgv-split">
-            <div className="pgv-panel">
-              <h3>Your part</h3>
-              <ol className="pgv-todo">
-                {YOUR_STEPS.map(([icon, t, x, time], i) => (
-                  <li key={t}>
-                    <span className="pgv-num" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <strong><Icon name={icon} size={18} /> {t}</strong>
-                      <p>{x}</p>
-                      {i === 0 && <a className="pgv-start" href="#intake">Start the form <span aria-hidden="true">→</span></a>}
-                    </div>
-                    <span className="pgv-time">{time}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="pgv-panel pgv-panel-dk">
-              <h3>Our part</h3>
-              <ul className="pgv-checks">{WE_DO.map((t) => <li key={t}><Icon name="check" size={18} />{t}</li>)}</ul>
-              <p className="pgv-login"><Icon name="user" size={18} /><span>You get <b>one login</b> for everything: <b>hello@yourbrand.co.uk</b></span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 06 PRICING (plan picker replaces the old static calculator) */}
-      <section className="prg-sec prg-ivory" id="pricing" aria-labelledby="prg-price-h">
-        <span id="budget" aria-hidden="true" />
-        <div className="prg-c">
-          <Head id="prg-price-h" label="06 · Pricing" title={<>Pick your plan in <em>3 taps.</em></>} lead="One fixed build price, optional monthly care, and every other cost shown up front." center />
-          <PrgPlanPicker />
-        </div>
-      </section>
-
-      {/* 07 RUNNING COSTS */}
-      <section className="prg-sec" id="costs" aria-labelledby="prg-costs-h">
-        <div className="prg-c">
-          <Head id="prg-costs-h" label="07 · No surprises" title={<>What else you&apos;ll <em>pay.</em></>} lead="A few costs belong in your name because they handle your money or your phone number. Here they are." />
-          <div className="pgv-costs">
-            <ul className="pgv-costlist" aria-label="Paid directly by you">
-              {DIRECT_COSTS.map(([icon, n, p, x]) => (
-                <li key={n}>
+          <div className="sp-safe" id="safeguards">
+            <h3 className="sp-safe__title">Honest by <em>design.</em></h3>
+            <ul className="pgv-grid pgv-grid-4">
+              {SAFEGUARDS.map(([icon, title, text], i) => (
+                <li className="pgv-tile pgv-tile-dk" key={title} data-sv style={{ "--i": i }}>
                   <span className="pgv-ico"><Icon name={icon} /></span>
-                  <div><strong>{n}</strong><p>{x}</p></div>
-                  <b className="pgv-cost">{p}</b>
+                  <strong>{title}</strong>
+                  <p>{text}</p>
                 </li>
               ))}
             </ul>
-            <div className="pgv-panel pgv-panel-dk">
-              <h3>Included in Care</h3>
-              <ul className="pgv-checks">{IN_CARE.map((t) => <li key={t}><Icon name="check" size={18} />{t}</li>)}</ul>
-            </div>
           </div>
-          <p className="pgv-fine">List prices checked November 2026 and may change. Calendly and Meta charge in US dollars.</p>
+
+          <div className="sp-tools">
+            <span className="sp-tools__label">Works with</span>
+            <ul className="sp-tools__list" aria-label="Connected tools">
+              {TOOLS.map((t) => <li className="sp-tools__chip" key={t}>{t}</li>)}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* 08 SAFEGUARDS */}
-      <section className="prg-sec prg-dk" id="safeguards" aria-labelledby="prg-safe-h">
+      {/* ============ 06 HOW IT WORKS ============ */}
+      <section className="prg-sec prg-ivory sp-sec" aria-labelledby="process-title">
         <div className="prg-c">
-          <Head id="prg-safe-h" label="08 · Built in" title={<>Honest by <em>design.</em></>} lead="The things leads, clients and UK rules expect, set up from day one." />
-          <p className="pgv-swipe pgv-swipe-dk" aria-hidden="true">Swipe <span>→</span></p>
-          <ul className="pgv-grid pgv-grid-4 pgv-rail" tabIndex={0} aria-label="Safeguards, scroll sideways on small screens">
-            {SAFEGUARDS.map(([icon, t, x]) => (
-              <li className="pgv-tile pgv-tile-dk" key={t}>
-                <span className="pgv-ico"><Icon name={icon} /></span>
-                <strong>{t}</strong>
-                <p>{x}</p>
+          <Head id="process-title" label="06 · Getting live"
+            title={<>From yes to live in <em>3 steps.</em></>}
+            lead="No meetings, no screen-sharing, no passwords to hand over." />
+          <ol className="sp-steps">
+            {PROCESS.map(([icon, title, text], i) => (
+              <li className="sp-steps__item" key={title} data-sv style={{ "--i": i }}>
+                <span className="sp-steps__icon"><Icon name={icon} size={26} /><span className="sp-steps__num">{i + 1}</span></span>
+                <b className="sp-steps__title">{title}</b>
+                <p className="sp-steps__text">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ============ 07 PRICING ============ */}
+      <section className="prg-sec sp-sec sp-pricing" id="pricing" aria-labelledby="pricing-title">
+        <div className="prg-c">
+          <Head id="pricing-title" label="07 · Pricing"
+            title={<>One fixed price. <em>Yours to keep.</em></>}
+            lead="Pay once for the build. Add monthly Care only if you want us to run it." />
+
+          <div className="sp-plans sp-plans--two">
+            {PLANS.map((p, i) => (
+              <article key={p.id} className={`sp-plan${p.popular ? " sp-plan--pop" : ""}`} aria-labelledby={`plan-${p.id}`} data-sv style={{ "--i": i }}>
+                {p.badge && <span className="sp-plan__badge">{p.badge}</span>}
+                <h3 className="sp-plan__name" id={`plan-${p.id}`}>{p.name}</h3>
+                <p className="sp-plan__tag">{p.tagline}</p>
+                <p className="sp-plan__price">
+                  <b>{p.price}</b> <span>{p.unit}</span>
+                </p>
+                <ul className="sp-plan__feat">
+                  {p.features.map((f) => (
+                    <li key={f}><Icon name="check" size={17} />{f}</li>
+                  ))}
+                </ul>
+                <p className="sp-plan__note">{p.note}</p>
+                <div className="sp-plan__actions">
+                  <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}
+                    {...(BUY_LINKS[p.id] ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                    Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="sp-care" data-sv>
+            <span className="sp-care__icon"><Icon name="heart" size={24} /></span>
+            <div className="sp-care__body">
+              <b className="sp-care__title">{CARE.title}{CARE_PRICE && <span className="sp-care__price">{CARE_PRICE}</span>}</b>
+              <p className="sp-care__text">{CARE.text}</p>
+            </div>
+          </div>
+
+          <ul className="sp-extras">
+            {PLAN_EXTRAS.map(([icon, text]) => (
+              <li className="sp-extras__item" key={text}><Icon name={icon} size={17} /> {text}</li>
+            ))}
+          </ul>
+
+          <details className="sp-costs">
+            <summary className="sp-costs__q">Are there any other costs?</summary>
+            <p className="sp-costs__lead">Only these, paid in your name, because they handle your money or your phone number.</p>
+            <ul className="sp-costs__list">
+              {DIRECT_COSTS.map(([name, price, note]) => (
+                <li className="sp-costs__item" key={name}><b>{price}</b><span>{name}</span><small>{note}</small></li>
+              ))}
+            </ul>
+            <p className="sp-costs__lead">List prices checked November 2026 and may change. Calendly and Meta charge in US dollars.</p>
+          </details>
+
+          <ul className="sp-promise">
+            {PROMISES.map(([icon, title, text]) => (
+              <li className="sp-promise__item" key={title}>
+                <span className="sp-promise__icon"><Icon name={icon} size={22} /></span>
+                <span><b>{title}</b>{text}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* INTAKE FORM */}
-      <section className="prg-sec prg-ivory" id="intake" aria-labelledby="prg-intake-h">
-        <div className="prg-c pgv-intake">
-          <Head id="prg-intake-h" label="Your part · Step 1" title={<>Tell us about your <em>programme.</em></>} lead="4 short steps, about 10 minutes. No payment is taken, and your answers save as you go." center />
-          <PrgIntakeForm />
-        </div>
-      </section>
+      {/* ============ TESTIMONIALS (only when real ones exist) ============ */}
+      {TESTIMONIALS.length > 0 && (
+        <section className="prg-sec prg-ivory sp-sec" aria-labelledby="stories-title">
+          <div className="prg-c">
+            <Head id="stories-title" label="From coaches" title={<>In their <em>words.</em></>} />
+            <ul className="sp-value__grid">
+              {TESTIMONIALS.map((t) => (
+                <li className="sp-vcard" key={t.name + t.role}>
+                  <blockquote><p className="sp-vcard__text">“{t.quote}”</p><footer><b>{t.name}</b>, {t.role}</footer></blockquote>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-      {/* FAQ */}
-      <section className="prg-sec prg-faq" id="faq" aria-labelledby="prg-faq-h">
+      {/* ============ FAQ ============ */}
+      <section className="prg-sec prg-ivory sp-sec" id="faq" aria-labelledby="faq-title">
         <div className="prg-c">
-          <div className="prg-head prg-center"><h2 id="prg-faq-h">Questions before you <em>start?</em></h2></div>
-          <div className="prg-faq-list">
+          <Head id="faq-title" label="Questions" title={<>Quick <em>answers.</em></>} />
+          <div className="sp-faq">
             {FAQ.map(([q, a]) => (
-              <details key={q}><summary>{q}</summary><p>{a}</p></details>
+              <details className="sp-faq__item" key={q}>
+                <summary className="sp-faq__q">{q}</summary>
+                <p className="sp-faq__a">{a}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="prg-cta" id="start" aria-labelledby="prg-cta-h">
-        <div className="prg-c">
-          <div className="prg-label">For UK personal brand fitness coaches</div>
-          <h2 id="prg-cta-h">Let&apos;s build your <em>client system.</em></h2>
-          <p>Book a free strategy call. We&apos;ll recommend the right launch and map out your page, offer and follow-ups.</p>
-          <PrgCtaPair dark />
+      {/* ============ FINAL CTA ============ */}
+      <section className="sp-final" id="start" aria-labelledby="cta-title">
+        <div className="prg-c sp-final__in">
+          <span className="sp-final__icon" aria-hidden="true"><Icon name="users" size={30} /></span>
+          <h2 className="sp-final__title" id="cta-title">Let&apos;s build your <em>client system.</em></h2>
+          <p className="sp-final__lead">Buy now and get your setup form today, or book a free call and we&apos;ll recommend the right launch and map out your page, offer and follow-ups.</p>
+          <CtaPair dark center />
+          <p className="sp-final__team">Built and looked after by the Falcoon team. <a href="/team">Meet the people behind it</a></p>
         </div>
       </section>
 
-      {/* Mobile-only sticky action bar */}
-      <nav className="pgv-mbar" aria-label="Quick actions">
-        <a href="#pricing" className="pgv-mbar-price"><b>From £499</b><span>See plans</span></a>
-        <a className="prg-btn" href="#start">Free strategy call <span aria-hidden="true">→</span></a>
+      {/* ============ STICKY MOBILE BAR ============ */}
+      <nav className="sp-mbar" aria-label="Quick actions">
+        <a className="sp-mbar__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+          <Icon name="phone" size={20} /><span>Free call</span>
+        </a>
+        <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">
+          Buy now · from £499 <span className="sp-btn__arrow" aria-hidden="true">→</span>
+        </a>
       </nav>
     </div>
   );
