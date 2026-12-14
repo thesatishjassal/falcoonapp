@@ -1,4 +1,3 @@
-import PricingPicker from "../components/PricingPicker";
 import {
   CHECKED,
   VAT_NOTE,
@@ -14,7 +13,10 @@ import {
   gbp,
 } from "../components/falcoon-pricing";
 import "./pricing-v2.css";
+import "./pricing-extra.css";
 import { dmSans, fraunces } from "./fonts";
+
+const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const CARE = CARES.find((c) => c.id === "care");
 const GROWTH = CARES.find((c) => c.id === "growth");
@@ -42,8 +44,12 @@ const FAQS = [
     a: `No. Every build is a one-time payment: ${gbp(MIN_BUILD)} or ${gbp(MAX_BUILD)} depending on the package. Care plans are optional and cover running everything each month.`,
   },
   {
-    q: "Which package do I need?",
-    a: "Counsellors and coaches selling sessions need Sell Consultations. Choose Sell Fitness Products for plans, ebooks or supplements, and Sell Fitness Programmes if you sell coaching through discovery calls. The quote builder above shows the price for each.",
+    q: "Which product do I need?",
+    a: "Counsellors and coaches selling sessions need Sell Consultations. Choose Sell Fitness Products for plans, ebooks or supplements, and Sell Fitness Programmes if you sell coaching through discovery calls.",
+  },
+  {
+    q: "Buy now or book a call: which should I choose?",
+    a: "If you know which product and package you want, press Buy now and you'll get your setup form straight away. If you're not sure, book the free call. There's no obligation.",
   },
   {
     q: `What do Care (${gbp(CARE.monthly)}) and Growth Care (${gbp(GROWTH.monthly)}) include?`,
@@ -61,10 +67,6 @@ const FAQS = [
   {
     q: "Do I need my own Stripe, PayPal or GoCardless account?",
     a: "Yes. Payments go straight to your own account, never through Falcoon. We send you the link to set it up, and it takes about 10 minutes on your phone.",
-  },
-  {
-    q: "Can counsellors and therapists use this?",
-    a: "Yes. We build booking, payment and reminders only, and never store session notes or client records.",
   },
 ];
 
@@ -119,6 +121,12 @@ const Tick = () => (
   </svg>
 );
 
+const Phone = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />
+  </svg>
+);
+
 export default function PricingPage() {
   return (
     // The "pv" class is required: every style and colour in pricing-v2.css hangs off it.
@@ -162,34 +170,23 @@ export default function PricingPage() {
             </li>
           </ol>
           <div className="pv-hero-ctas">
-            <a className="pv-btn pv-btn-gold" href="#quote">Build my quote <span aria-hidden="true">→</span></a>
-            <a className="pv-btn pv-btn-ghost" href="#packages">Compare packages</a>
+            <a className="pv-btn pv-btn-gold" href="#packages">Choose your product <span aria-hidden="true">→</span></a>
+            <a className="pv-btn pv-btn-ghost" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
           </div>
         </div>
       </section>
 
-      {/* QUOTE BUILDER */}
-      <section className="pv-sec pv-ivory" id="quote" aria-labelledby="pv-quote-h">
+      {/* PRODUCTS AND PRICES (old #quote links land here too) */}
+      <section className="pv-sec pv-ivory" id="packages" aria-labelledby="pv-pk-h">
+        <span id="quote" aria-hidden="true" />
         <div className="pv-c">
           <div className="pv-head pv-center">
-            <p className="pv-label">Quote builder</p>
-            <h2 id="pv-quote-h">Your price in <em>4 taps.</em></h2>
-            <p className="pv-lead">Pick what you sell and how much help you want. The total updates as you go.</p>
-          </div>
-          <PricingPicker />
-        </div>
-      </section>
-
-      {/* PACKAGES BY SERVICE */}
-      <section className="pv-sec" id="packages" aria-labelledby="pv-pk-h">
-        <div className="pv-c">
-          <div className="pv-head">
-            <p className="pv-label">Packages</p>
-            <h2 id="pv-pk-h">One price per package. <em>No add-on maths.</em></h2>
-            <p className="pv-lead">Everything a funnel needs is already inside each build.</p>
+            <p className="pv-label">Products</p>
+            <h2 id="pv-pk-h">Pick your product. <em>One fixed price.</em></h2>
+            <p className="pv-lead">Everything a funnel needs is already inside each build. Buy now, or open the product to see how it works.</p>
           </div>
           <p className="pv-swipe" aria-hidden="true">Swipe to compare <span>→</span></p>
-          <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Packages by service, scroll sideways on small screens">
+          <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Products, scroll sideways on small screens">
             {SERVICES.map((s) => (
               <article className="pv-service" key={s.id} aria-labelledby={`pv-s-${s.id}`}>
                 <p className="pv-for">{s.for}</p>
@@ -203,7 +200,13 @@ export default function PricingPage() {
                     <ul>{b.points.map((p) => <li key={p}><Tick />{p}</li>)}</ul>
                   </div>
                 ))}
-                <a className="pv-link" href={s.href}>See how it works <span aria-hidden="true">→</span></a>
+                <div className="pvx-actions">
+                  {/* Buy now goes to the product page's plans, where the payment links live */}
+                  <a className="pv-btn pv-btn-gold pvx-buy" href={`${s.href}#pricing`}>
+                    Buy now <span aria-hidden="true">→</span>
+                  </a>
+                  <a className="pv-link" href={s.href}>View product <span aria-hidden="true">→</span></a>
+                </div>
               </article>
             ))}
           </div>
@@ -211,12 +214,12 @@ export default function PricingPage() {
       </section>
 
       {/* CARE */}
-      <section className="pv-sec pv-ivory" id="care" aria-labelledby="pv-care-h">
+      <section className="pv-sec" id="care" aria-labelledby="pv-care-h">
         <div className="pv-c">
           <div className="pv-head pv-center">
             <p className="pv-label">Monthly Care</p>
             <h2 id="pv-care-h">One bill. <em>Zero tech.</em></h2>
-            <p className="pv-lead">Optional, the same on every package. {MIN_TERM_MONTHS}-month minimum, then month to month.</p>
+            <p className="pv-lead">Optional, the same on every product. {MIN_TERM_MONTHS}-month minimum, then month to month.</p>
           </div>
           <div className="pv-cares">
             {CARES.map((c) => (
@@ -236,46 +239,45 @@ export default function PricingPage() {
             <li>Pay a year upfront: {gbp(ANNUAL.saving)} off the build and 12 months of Care for the price of {ANNUAL.monthsPaid}.</li>
             <li>Already pay for Google Workspace? Care is {gbp(CARE_WITHOUT_WORKSPACE)}/month.</li>
           </ul>
-        </div>
-      </section>
 
-      {/* COSTS OUTSIDE OUR PRICE */}
-      <section className="pv-sec pv-dk" id="uk-costs" aria-labelledby="pv-uk-h">
-        <div className="pv-c">
-          <div className="pv-head">
-            <p className="pv-label">No surprises</p>
-            <h2 id="pv-uk-h">What it costs to <em>get paid.</em></h2>
-            <p className="pv-lead">These companies bill you directly, never through Falcoon. UK rates, checked {CHECKED}.</p>
-          </div>
-          <div className="pv-costs">
-            <div>
-              <h3>Payment fees</h3>
-              <dl className="pv-ledger">
-                {PAYMENT_FEES.map((p) => (
-                  <div key={p.id}>
-                    <dt>{p.name}<small>{p.detail}</small></dt>
-                    <dd>{p.rate}</dd>
-                  </div>
-                ))}
-              </dl>
+          {/* Third-party costs: folded away, one tap to open */}
+          <details className="pvx-costs" id="uk-costs">
+            <summary className="pvx-costs-q">
+              <span>
+                <b>Are there any other costs?</b>
+                <small>Payment fees and tools, billed to you directly. UK rates, checked {CHECKED}.</small>
+              </span>
+            </summary>
+            <div className="pvx-costs-body">
+              <div>
+                <h3>Payment fees</h3>
+                <dl className="pvx-ledger">
+                  {PAYMENT_FEES.map((p) => (
+                    <div key={p.id}>
+                      <dt>{p.name}<small>{p.detail}</small></dt>
+                      <dd>{p.rate}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div>
+                <h3>Tools</h3>
+                <dl className="pvx-ledger">
+                  {TOOL_COSTS.map((t) => (
+                    <div key={t.name}>
+                      <dt>{t.name}<small>{t.cost}</small></dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
-            <div>
-              <h3>Tools</h3>
-              <dl className="pv-ledger">
-                {TOOL_COSTS.map((t) => (
-                  <div key={t.name}>
-                    <dt>{t.name}<small>{t.cost}</small></dt>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-          <p className="pv-note">Rates change, so confirm them with each provider before you set your own prices.</p>
+            <p className="pvx-costs-note">These companies bill you directly, never through Falcoon. Rates change, so confirm them with each provider before you set your own prices.</p>
+          </details>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="pv-sec" id="faq" aria-labelledby="pv-faq-h">
+      <section className="pv-sec pv-ivory" id="faq" aria-labelledby="pv-faq-h">
         <div className="pv-c pv-narrow">
           <h2 id="pv-faq-h" className="pv-center">Pricing <em>questions.</em></h2>
           <div className="pv-faq">
@@ -289,10 +291,22 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/* FINAL CTA */}
+      <section className="pvx-final" aria-labelledby="pvx-final-h">
+        <div className="pv-c pvx-final-in">
+          <h2 id="pvx-final-h">Ready when <em>you are.</em></h2>
+          <p>Pick your product and buy today, or book a free call and we&apos;ll recommend the right package.</p>
+          <div className="pvx-final-ctas">
+            <a className="pv-btn pv-btn-gold" href="#packages">Choose your product <span aria-hidden="true">→</span></a>
+            <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
+          </div>
+        </div>
+      </section>
+
       {/* Mobile sticky bar */}
       <nav className="pv-mbar" aria-label="Quick actions">
-        <a href="#packages" className="pv-mbar-price"><b>From {gbp(MIN_BUILD)}</b><span>Compare packages</span></a>
-        <a className="pv-btn pv-btn-gold" href="#quote">Build my quote <span aria-hidden="true">→</span></a>
+        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>Free call</b><span>No obligation</span></a>
+        <a className="pv-btn pv-btn-gold" href="#packages">Choose product <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   );
