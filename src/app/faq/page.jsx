@@ -2,10 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-// Fonts are stored in components/fonts, so the build never contacts Google.
-import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./faq.css";
-import "./faq-photo.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 // Keep these in one place and make sure the displayed and dialled numbers match.
@@ -14,16 +12,20 @@ const PHONE_TEL = "+917888467258";
 const WHATSAPP = "917888467258";
 const EMAIL = "hello@falcoon.in";
 
-/*
-  Photo in the contact box: Kaboompics, Pexels (free for commercial use, credit optional).
-  To host it yourself (recommended), save it as public/faq/call.jpg and set src: "/faq/call.jpg".
-  `focus` is the part to keep in view: "left right" then "top bottom", in %.
-*/
-const PHOTO = {
-  src: "https://images.pexels.com/photos/5908493/pexels-photo-5908493.jpeg?auto=compress&cs=tinysrgb&w=800",
-  alt: "Woman in glasses and headphones smiling at her laptop at home",
-  focus: "50% 35%",
-};
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
 
 const CATS = [
   ["all", "All"],
@@ -230,7 +232,6 @@ export default function FAQPage() {
 
           {/* CTA CARD */}
           <aside className="fq-card">
-            <img className="fqp-img" src={PHOTO.src} alt={PHOTO.alt} loading="lazy" decoding="async" style={{ objectPosition: PHOTO.focus }} />
             <h2>Still have questions?</h2>
             <p>
               Book a free website audit and we&apos;ll answer them on a call.
