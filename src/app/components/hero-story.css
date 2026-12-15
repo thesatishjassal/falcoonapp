@@ -1,0 +1,118 @@
+/* Hero pictures: three photos side by side, the open one tells its story.
+   Every class starts with "hs", so nothing else on the site is affected. */
+.hs {
+  --shut: 68px;
+  --gap: 10px;
+  --open: calc(100cqw - 2 * var(--shut) - 2 * var(--gap));
+  --time: 8s;
+  width: 100%;
+  max-width: 580px;
+  min-width: 0;
+  margin-inline: auto;
+  color: #fff;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+.hs *, .hs *::before, .hs *::after { box-sizing: border-box; }
+.hs-row { container-type: inline-size; display: flex; gap: var(--gap); height: 560px; }
+
+.hs-panel {
+  position: relative;
+  flex: none;
+  width: var(--shut);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1d1b17;
+  transition: width 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.hs-panel.on { width: var(--open); }
+
+/* the photo keeps its size while the panel opens, so it never squashes */
+.hs .hs-photo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--open);
+  max-width: none;
+  height: 340px;
+  margin: 0;
+  object-fit: cover;
+  transform: translateX(-50%);
+  color: transparent;
+}
+.hs-panel:not(.on) .hs-photo { height: 100%; filter: brightness(0.62); }
+.hs-panel:not(.on):hover .hs-photo { filter: brightness(0.8); }
+
+/* product name: along the side when shut, at the top when open */
+.hs .hs-tab {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0 22px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: #fff;
+  font: 600 17px/1.2 "DM Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+.hs-tab span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.hs-panel.on .hs-tab { inset: 14px auto auto 14px; padding: 8px 14px; border-radius: 99px; background: #0b0b0a; font-size: 14px; cursor: default; }
+.hs-panel.on .hs-tab span { writing-mode: horizontal-tb; transform: none; text-shadow: none; }
+.hs button:focus-visible { outline: 3px solid #d0b477; outline-offset: -3px; }
+
+.hs-story { position: absolute; left: 0; bottom: 0; width: var(--open); height: 244px; padding: 14px 16px; background: #1d1b17; animation: hs-fade 0.4s 0.15s both; }
+.hs .hs-story p { margin: 0 0 12px; font: 500 20px/1.2 Fraunces, Georgia, serif; color: #fff; }
+.hs-story ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hs-story li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  margin: 0;
+  padding: 0 12px 0 9px;
+  border-radius: 12px;
+  background: #fff;
+  color: #252421;
+  animation: hs-land 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation-delay: calc(0.8s + var(--n) * 1.5s);
+}
+.hs-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: #f3ead6; color: #7a5c20; }
+.hs-pay .hs-ico { background: #1f8a4c; color: #fff; }
+.hs-story strong, .hs-story small { display: block; line-height: 1.25; }
+.hs-story strong { font-size: 15px; font-weight: 700; }
+.hs-story small { margin-top: 1px; font-size: 13px; color: #66625a; }
+
+.hs-foot { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+.hs-bar { flex: 1; height: 3px; border-radius: 9px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.hs-bar i { display: block; height: 100%; background: #d0b477; transform-origin: left; animation: hs-fill var(--time) linear both; }
+.hs .hs-pause { display: grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; }
+.hs .hs-pause:hover { background: rgba(255, 255, 255, 0.24); }
+.hs-still .hs-bar i, .hs-still .hs-story, .hs-still .hs-story li { animation-play-state: paused; }
+
+@keyframes hs-fade { from { opacity: 0; } }
+@keyframes hs-land { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+@keyframes hs-fill { from { transform: scaleX(0); } }
+
+@media (max-width: 600px) {
+  .hs { --shut: 42px; --gap: 6px; }
+  .hs-row { height: 496px; }
+  .hs .hs-photo { height: 250px; }
+  .hs-story { height: 256px; padding: 12px 10px; }
+  .hs .hs-story p { font-size: 17px; }
+  .hs-story li { gap: 9px; padding-right: 8px; }
+  .hs-story strong { font-size: 14px; }
+  .hs-story small { display: none; } /* short labels on phones */
+  .hs-ico { width: 32px; height: 32px; }
+  .hs .hs-tab { font-size: 15px; }
+}
+
+/* reduced motion: everything shown, nothing plays; tap a picture to change it */
+@media (prefers-reduced-motion: reduce) {
+  .hs-panel { transition: none; }
+  .hs-story, .hs-story li, .hs-bar i { animation: none; }
+  .hs-bar i, .hs .hs-pause { display: none; }
+}

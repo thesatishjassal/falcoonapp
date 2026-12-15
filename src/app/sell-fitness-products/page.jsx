@@ -1,7 +1,7 @@
 import "../sell-fitness-products.css";
 import "./sfp-visuals.css";
 import "./sales.css";
-import SfpHeroPhone from "../components/SfpHeroPhone";
+import ProductHero from "./ProductHero";
 import SvMotion from "./SvMotion";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
@@ -245,9 +245,8 @@ export default function SellFitnessProductsPage() {
               ))}
             </ul>
           </div>
-          <div className="sfp-hv sp-hero__visual sp-hero__visual--plain">
-            <SfpHeroPhone />
-          </div>
+          {/* Buyer photo with the animated order story: ProductHero.jsx */}
+          <ProductHero />
         </div>
       </section>
 

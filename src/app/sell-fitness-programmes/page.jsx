@@ -1,6 +1,6 @@
 import "../sell-fitness-programmes.css";
 import "./sales.css";
-import PrgHeroPhone from "../components/PrgHeroPhone";
+import ProgrammeHero from "./ProgrammeHero";
 import SvMotion from "./SvMotion";
 import { dmSans, fraunces } from "./fonts";
 
@@ -266,9 +266,8 @@ export default function SellFitnessProgrammesPage() {
               ))}
             </ul>
           </div>
-          <div className="prg-hv sp-hero__visual sp-hero__visual--plain">
-            <PrgHeroPhone />
-          </div>
+          {/* Online coach photo with the animated client story: ProgrammeHero.jsx */}
+          <ProgrammeHero />
         </div>
       </section>
 

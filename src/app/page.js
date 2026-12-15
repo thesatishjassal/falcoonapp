@@ -1,6 +1,7 @@
 import Link from "next/link";
 import "./home-v2.css";
 import HvToolLogo from "./components/HvToolLogo";
+import HeroStory from "./components/HeroStory";
 import { SERVICES, CARES, MIN_BUILD, MIN_TERM_MONTHS, ADS, gbp } from "./components/falcoon-pricing";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
@@ -69,40 +70,6 @@ const TRUST = [
   ["card", "Paid into your own account"],
   ["key", "No tech skills needed"],
   ["lock", "No client notes stored"],
-];
-
-// Hero animation: an illustrative example, not real client data.
-const SCENES = [
-  {
-    key: "programmes",
-    tab: "Programmes",
-    rows: [
-      ["megaphone", "#0866ff", "Instagram ad: 12-week programme", "Lands on one clear page"],
-      ["chat", "#25d366", "WhatsApp reply in seconds", "Goals and availability asked"],
-      ["calendar", "#b89655", "Call booked Thu 10:00", "Added to your calendar"],
-    ],
-    result: ["New client", "Welcome message and check-in sent"],
-  },
-  {
-    key: "products",
-    tab: "Products",
-    rows: [
-      ["layout", "#0866ff", "12-week strength plan, £49", "From a link in your bio"],
-      ["card", "#635bff", "Recipe book added, +£9", "One-tap order bump"],
-      ["box", "#ea4335", "Download emailed instantly", "Receipt and review request queued"],
-    ],
-    result: ["£58 order", "Delivered without you"],
-  },
-  {
-    key: "sessions",
-    tab: "Sessions",
-    rows: [
-      ["target", "#ea4335", "Search: online counsellor", "Lands on your booking page"],
-      ["card", "#635bff", "Tue 11:30 chosen, £75 paid", "Slot confirmed only once paid"],
-      ["bell", "#2d8cff", "Meet link and reminders sent", "24 hours and 2 hours before"],
-    ],
-    result: ["£75 paid", "Before the session"],
-  },
 ];
 
 /*
@@ -408,39 +375,8 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="hv-visual" role="img" aria-label="Illustrative example: an ad brings a visitor to a page, they book or buy, and follow-ups run automatically, shown for programmes, products and sessions.">
-            <div className="hv-glow" aria-hidden="true" />
-            <div className="hv-device" aria-hidden="true">
-              <div className="hv-device-top">
-                <b>This week</b>
-                <span className="hv-tag">Example</span>
-              </div>
-              <div className="hv-tabs">
-                {SCENES.map((s, i) => <span key={s.key} style={{ "--i": i }}>{s.tab}</span>)}
-              </div>
-              <div className="hv-stage">
-                {SCENES.map((s, i) => (
-                  <div className="hv-scene" key={s.key} style={{ "--i": i }}>
-                    {s.rows.map(([ic, col, t, sub], r) => (
-                      <div className="hv-row" key={t} style={{ "--r": r }}>
-                        <span className="hv-row-ico" style={{ "--c": col }}><Icon name={ic} size={16} /></span>
-                        <div><strong>{t}</strong><small>{sub}</small></div>
-                      </div>
-                    ))}
-                    <div className="hv-row hv-result" style={{ "--r": 3 }}>
-                      <span className="hv-row-ico hv-ok"><Icon name="check" size={16} /></span>
-                      <div><strong>{s.result[0]}</strong><small>{s.result[1]}</small></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="hv-rail"><span /></div>
-              <p className="hv-device-foot">From first click to paid client</p>
-            </div>
-            <span className="hv-float hv-f1" aria-hidden="true"><i style={{ "--c": "#635bff" }} />Stripe</span>
-            <span className="hv-float hv-f2" aria-hidden="true"><i style={{ "--c": "#25d366" }} />WhatsApp</span>
-            <span className="hv-float hv-f3" aria-hidden="true"><i style={{ "--c": "#0866ff" }} />Meta Ads</span>
-          </div>
+          {/* Three product photos with animated labels: components/HeroStory.jsx */}
+          <HeroStory />
         </div>
 
         <div className="hv-tools">

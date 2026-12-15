@@ -1,0 +1,49 @@
+/* Consultation hero: therapist photo + one booking told step by step.
+   Every class starts with "ch", so nothing else on the page is affected. */
+.ch { width: 100%; max-width: 520px; min-width: 0; margin-inline: auto; color: #252421; font-family: var(--font-dm-sans), "DM Sans", Arial, sans-serif; }
+.ch *, .ch *::before, .ch *::after { box-sizing: border-box; }
+.ch-photo { height: 330px; border-radius: 22px; overflow: hidden; background: #2a2620; }
+.ch .ch-photo img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; color: transparent; }
+
+.ch-card { position: relative; width: calc(100% - 40px); margin: -28px auto 0; padding: 10px 18px 18px; border-radius: 18px; background: #fbf9f4; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+.ch-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 13px; color: #66625a; }
+.ch .ch-top button { display: grid; place-items: center; width: 32px; height: 32px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: #66625a; cursor: pointer; }
+.ch .ch-top button:hover { background: #ece6d9; color: #252421; }
+.ch .ch-top button:focus-visible { outline: 2px solid #8a6d3b; }
+
+.ch ol { margin: 0; padding: 0; list-style: none; }
+.ch li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 0; }
+.ch li b, .ch .ch-end b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.ch time { flex: none; font-size: 13px; color: #66625a; font-variant-numeric: tabular-nums; }
+.ch-ico { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #efe5cf; color: #75581f; }
+.ch-check .ch-ico { background: #1f8a4c; color: #fff; }
+/* line joining one step to the next */
+.ch li + li::before { content: ""; position: absolute; left: 16px; bottom: calc(50% + 17px); width: 2px; height: 16px; background: #d9c79f; transform-origin: top; }
+
+.ch .ch-end { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 8px 0 0; padding: 0 14px; border-radius: 12px; background: #0b0b0a; color: #fff; max-width: none; }
+.ch .ch-end time { color: #d0b477; font-weight: 600; }
+.ch-end i { position: absolute; width: 0; height: 0; animation: ch-wait 10s linear; }
+
+.ch li b, .ch li time { animation: ch-in 0.5s ease-out both; animation-delay: calc(0.5s + var(--n) * 1.2s); }
+.ch-ico { animation: ch-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(0.5s + var(--n) * 1.2s); }
+.ch li + li::before { animation: ch-line 0.35s linear both; animation-delay: calc(0.15s + var(--n) * 1.2s); }
+.ch .ch-end { animation: ch-in 0.6s 5.4s ease-out both; }
+.ch-still li *, .ch-still li::before, .ch-still .ch-end, .ch-still .ch-end i { animation-play-state: paused !important; }
+
+@keyframes ch-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ch-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes ch-line { from { transform: scaleY(0); } }
+@keyframes ch-wait { to { left: 0; } }
+
+@media (max-width: 600px) {
+  .ch-photo { height: 240px; }
+  .ch-card { width: calc(100% - 20px); padding-inline: 14px; }
+  .ch li b, .ch .ch-end b { font-size: 14px; }
+  .ch li { gap: 10px; }
+  .ch time { font-size: 12.5px; }
+}
+/* reduced motion: the whole story is shown, nothing plays */
+@media (prefers-reduced-motion: reduce) {
+  .ch li *, .ch li::before, .ch .ch-end, .ch-end i { animation: none !important; }
+  .ch .ch-top button { display: none; }
+}

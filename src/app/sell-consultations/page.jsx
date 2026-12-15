@@ -4,6 +4,7 @@ import "./sales.css";
 import ScnMotion from "../components/ScnMotion";
 import SvMotion from "./SvMotion";
 import { BeforeAfter, ClientScreens } from "./ScnVisuals";
+import ConsultHero from "./ConsultHero";
 import { dmSans, fraunces } from "./fonts";
 
 const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
@@ -275,37 +276,8 @@ export default function SellConsultationsPage() {
             </ul>
           </div>
 
-          <div className="sp-hero__visual" aria-hidden="true">
-            <div className="sp-float sp-float--a">
-              <span className="sp-float__icon sp-float__icon--ok"><Icon name="check" size={16} /></span>
-              <span><b>New booking · Paid</b>£75 · Thu 6:00pm</span>
-            </div>
-            <div className="scn-phone scn-diaryphone">
-              <div className="scn-ph-h">
-                <b>Tomorrow</b>
-                <span>Your diary</span>
-              </div>
-              {[
-                ["09:30", "First session", "Google Meet · 1:1"],
-                ["12:00", "Session", "Google Meet · 1:1"],
-                ["18:00", "Session", "Zoom · 1:1"],
-              ].map(([t, n, w]) => (
-                <div className="scn-ds" key={t}>
-                  <time>{t}</time>
-                  <div>
-                    <strong>{n}</strong>
-                    <small>{w}</small>
-                  </div>
-                  <em>£75 Paid</em>
-                </div>
-              ))}
-              <div className="scn-lock-foot">£225 paid before you say hello</div>
-            </div>
-            <div className="sp-float sp-float--b">
-              <span className="sp-float__icon sp-float__icon--wa"><Icon name="chat" size={16} /></span>
-              <span><b>Reminder sent</b>WhatsApp · 2 hours before</span>
-            </div>
-          </div>
+          {/* Therapist photo with the animated booking story: ConsultHero.jsx */}
+          <ConsultHero />
         </div>
       </section>
 

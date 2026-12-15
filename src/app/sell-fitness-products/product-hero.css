@@ -1,0 +1,49 @@
+/* Product hero: buyer photo + one order told step by step.
+   Every class starts with "fp", so nothing else on the page is affected. */
+.fp { width: 100%; max-width: 520px; min-width: 0; margin-inline: auto; color: #252421; font-family: var(--font-dm-sans), "DM Sans", Arial, sans-serif; }
+.fp *, .fp *::before, .fp *::after { box-sizing: border-box; }
+.fp-photo { height: 330px; border-radius: 22px; overflow: hidden; background: #2a2620; }
+.fp .fp-photo img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; color: transparent; }
+
+.fp-card { position: relative; width: calc(100% - 40px); margin: -28px auto 0; padding: 10px 18px 18px; border-radius: 18px; background: #fbf9f4; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+.fp-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 13px; color: #66625a; }
+.fp .fp-top button { display: grid; place-items: center; width: 32px; height: 32px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: #66625a; cursor: pointer; }
+.fp .fp-top button:hover { background: #ece6d9; color: #252421; }
+.fp .fp-top button:focus-visible { outline: 2px solid #8a6d3b; }
+
+.fp ol { margin: 0; padding: 0; list-style: none; }
+.fp li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 0; }
+.fp li b, .fp .fp-end b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.fp time { flex: none; font-size: 13px; color: #66625a; font-variant-numeric: tabular-nums; }
+.fp-ico { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #efe5cf; color: #75581f; }
+.fp-check .fp-ico { background: #1f8a4c; color: #fff; }
+/* line joining one step to the next */
+.fp li + li::before { content: ""; position: absolute; left: 16px; bottom: calc(50% + 17px); width: 2px; height: 16px; background: #d9c79f; transform-origin: top; }
+
+.fp .fp-end { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 8px 0 0; padding: 0 14px; border-radius: 12px; background: #0b0b0a; color: #fff; max-width: none; }
+.fp .fp-end time { color: #d0b477; font-weight: 600; }
+.fp-end i { position: absolute; width: 0; height: 0; animation: fp-wait 10s linear; }
+
+.fp li b, .fp li time { animation: fp-in 0.5s ease-out both; animation-delay: calc(0.5s + var(--n) * 1.2s); }
+.fp-ico { animation: fp-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(0.5s + var(--n) * 1.2s); }
+.fp li + li::before { animation: fp-line 0.35s linear both; animation-delay: calc(0.15s + var(--n) * 1.2s); }
+.fp .fp-end { animation: fp-in 0.6s 5.4s ease-out both; }
+.fp-still li *, .fp-still li::before, .fp-still .fp-end, .fp-still .fp-end i { animation-play-state: paused !important; }
+
+@keyframes fp-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fp-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes fp-line { from { transform: scaleY(0); } }
+@keyframes fp-wait { to { left: 0; } }
+
+@media (max-width: 600px) {
+  .fp-photo { height: 240px; }
+  .fp-card { width: calc(100% - 20px); padding-inline: 14px; }
+  .fp li b, .fp .fp-end b { font-size: 14px; }
+  .fp li { gap: 10px; }
+  .fp time { font-size: 12.5px; }
+}
+/* reduced motion: the whole story is shown, nothing plays */
+@media (prefers-reduced-motion: reduce) {
+  .fp li *, .fp li::before, .fp .fp-end, .fp-end i { animation: none !important; }
+  .fp .fp-top button { display: none; }
+}
