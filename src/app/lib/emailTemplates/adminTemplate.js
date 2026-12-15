@@ -1,3 +1,15 @@
+import {
+  BRAND,
+  esc,
+  nl2br,
+  header,
+  eyebrow,
+  label,
+  button,
+  footer,
+  wrapper,
+} from "./emailBase.js";
+
 export function getAdminTemplate({
   firstName,
   lastName,
@@ -5,119 +17,84 @@ export function getAdminTemplate({
   phone,
   message,
 }) {
-  return `
-  <div style="margin:0;padding:0;background-color:#f6f7fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    
-    <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
-      <tr>
-        <td align="center">
+  const fullName = esc(`${firstName || ""} ${lastName || ""}`.trim());
+  const safeEmail = esc(email);
+  const safePhone = esc(phone);
+  const phoneDigits = esc(String(phone || "").replace(/[^\d+]/g, ""));
+  const submittedAt = new Date().toLocaleString("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata",
+  });
 
-          <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;padding:32px;">
-            
-            <!-- Header -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <h2 style="margin:0;font-size:18px;font-weight:600;color:#202124;">
-                  New Contact Submission
-                </h2>
-                <p style="margin:6px 0 0 0;font-size:13px;color:#9aa0a6;">
-                  Falcoon website
-                </p>
-              </td>
-            </tr>
+  const row = (title, value) => `
+    <tr>
+      <td width="110" valign="top" style="padding:18px 0;border-bottom:1px solid ${BRAND.line};font-family:${BRAND.sans};font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${BRAND.goldD};">${title}</td>
+      <td valign="top" style="padding:16px 0;border-bottom:1px solid ${BRAND.line};font-family:${BRAND.serif};font-size:22px;line-height:1.3;color:${BRAND.black};">${value}</td>
+    </tr>`;
 
-            <!-- Divider -->
-            <tr>
-              <td style="padding-bottom:20px;">
-                <div style="height:1px;background:#eaecef;"></div>
-              </td>
-            </tr>
+  const link = (href, text) =>
+    `<a href="${href}" style="color:${BRAND.black};text-decoration:underline;text-decoration-color:${BRAND.gold};">${text}</a>`;
 
-            <!-- Info Table -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <table width="100%" cellpadding="0" cellspacing="0">
+  const body = `
+    ${header("Admin notification")}
 
-                  <tr>
-                    <td style="padding:8px 0;font-size:13px;color:#9aa0a6;width:120px;">
-                      Name
-                    </td>
-                    <td style="padding:8px 0;font-size:14px;color:#202124;font-weight:500;">
-                      ${firstName} ${lastName}
-                    </td>
-                  </tr>
+    <!-- Dark hero -->
+    <tr>
+      <td bgcolor="${BRAND.black}" class="px" style="background:${BRAND.black};padding:44px 40px 48px 40px;">
+        ${eyebrow("New enquiry")}
+        <h1 class="h1" style="margin:24px 0 0 0;font-family:${BRAND.serif};font-size:42px;line-height:1.02;font-weight:400;letter-spacing:-0.04em;color:#FFFFFF;">
+          <em style="font-style:italic;color:${BRAND.goldL};">${fullName}</em> just got in touch.
+        </h1>
+        <p style="margin:20px 0 0 0;font-family:${BRAND.sans};font-size:13px;color:${BRAND.onDark};">
+          Falcoon website &middot; ${submittedAt} IST
+        </p>
+      </td>
+    </tr>
 
-                  <tr>
-                    <td style="padding:8px 0;font-size:13px;color:#9aa0a6;">
-                      Email
-                    </td>
-                    <td style="padding:8px 0;font-size:14px;color:#202124;">
-                      <a href="mailto:${email}" style="color:#530A4E;text-decoration:none;">
-                        ${email}
-                      </a>
-                    </td>
-                  </tr>
+    <!-- Details -->
+    <tr>
+      <td class="px" style="padding:40px 40px 8px 40px;">
+        ${label("Contact details")}
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;border-top:1px solid ${BRAND.black};">
+          ${row("Name", fullName)}
+          ${row("Email", link(`mailto:${safeEmail}`, safeEmail))}
+          ${row("Phone", link(`tel:${phoneDigits}`, safePhone))}
+        </table>
+      </td>
+    </tr>
 
-                  <tr>
-                    <td style="padding:8px 0;font-size:13px;color:#9aa0a6;">
-                      Phone
-                    </td>
-                    <td style="padding:8px 0;font-size:14px;color:#202124;">
-                      <a href="tel:${phone}" style="color:#530A4E;text-decoration:none;">
-                        ${phone}
-                      </a>
-                    </td>
-                  </tr>
+    <!-- Message -->
+    <tr>
+      <td class="px" style="padding:32px 40px 8px 40px;">
+        ${label("Message")}
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;">
+          <tr>
+            <td width="3" bgcolor="${BRAND.gold}" style="background:${BRAND.gold};">&nbsp;</td>
+            <td bgcolor="${BRAND.white}" style="background:${BRAND.white};padding:22px 24px;font-family:${BRAND.sans};font-size:16px;line-height:1.75;color:${BRAND.text};">
+              ${nl2br(message)}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
 
-                </table>
-              </td>
-            </tr>
+    <!-- Actions -->
+    <tr>
+      <td class="px" style="padding:32px 40px 44px 40px;">
+        <table cellpadding="0" cellspacing="0" role="presentation">
+          <tr>
+            <td class="stack" style="padding:0 10px 10px 0;">${button(`mailto:${safeEmail}`, "Reply to customer &nbsp;&rarr;")}</td>
+            <td class="stack" style="padding:0 0 10px 0;">${button(`tel:${phoneDigits}`, "Call", { variant: "outline" })}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
 
-            <!-- Message Block -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <p style="margin:0 0 8px 0;font-size:13px;color:#9aa0a6;">
-                  Message
-                </p>
-                <div style="background:#f1f3f4;padding:16px;border-radius:8px;
-                            font-size:14px;color:#202124;line-height:1.6;">
-                  ${message}
-                </div>
-              </td>
-            </tr>
+    ${footer("Sent from the Falcoon contact form.")}`;
 
-            <!-- CTA Row -->
-            <tr>
-              <td style="padding-bottom:24px;">
-                <a href="mailto:${email}"
-                  style="display:inline-block;padding:10px 16px;background:#530A4E;
-                  color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;">
-                  Reply to Customer
-                </a>
-              </td>
-            </tr>
-
-            <!-- Divider -->
-            <tr>
-              <td style="padding:16px 0;">
-                <div style="height:1px;background:#eaecef;"></div>
-              </td>
-            </tr>
-
-            <!-- Footer -->
-            <tr>
-              <td>
-                <p style="margin:0;font-size:12px;color:#9aa0a6;">
-                  Sent from Falcoon Contact Form
-                </p>
-              </td>
-            </tr>
-
-          </table>
-
-        </td>
-      </tr>
-    </table>
-  </div>
-  `;
+  return wrapper({
+    preheader: `${fullName}: ${esc(String(message || "").slice(0, 90))}`,
+    body,
+  });
 }
