@@ -1,5 +1,6 @@
 /* =====================================================================
    header.css · Classic header (ivory + gold), BEM prefix "hdr__"
+   Logo file: public/falcoon-logo.svg
    Uses the same palette as the classic hero, scoped to .hdr so it
    never changes the page tokens underneath.
    ===================================================================== */
@@ -10,21 +11,30 @@
   --hdr-ivory: #f7f1e4;
   --hdr-card: #fffdf7;
   --hdr-gold: #c39a56;
-  --hdr-gold-dark: #96702f;
+  --hdr-gold-dark: #7d5a20; /* darker than the logo gold so small text is easy to read */
   --hdr-gold-pale: #f1e4c8;
   --hdr-line: rgba(36, 31, 28, 0.13);
   --hdr-shadow: 0 10px 28px rgba(36, 31, 28, 0.08), 0 2px 8px rgba(36, 31, 28, 0.04);
   --hdr-shadow-lift: 0 22px 48px rgba(36, 31, 28, 0.16);
-  --hdr-h: 60px;
+  --hdr-h: 68px;
 
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 241, 228, 0.96);
   border-bottom: 1px solid var(--hdr-line);
   color: var(--hdr-ink);
-  font-family: "Karla", "DM Sans", Arial, sans-serif;
-  transition: box-shadow 0.25s, background 0.25s;
+  font-family: "Karla", var(--font-dm-sans), "DM Sans", Arial, sans-serif;
+  transition: box-shadow 0.25s;
+}
+/* The background sits on its own layer. Blur placed directly on .hdr
+   would break the full-screen mobile menu after scrolling. */
+.hdr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(247, 241, 228, 0.97);
+  transition: background 0.25s;
 }
 .hdr *,
 .hdr *::before,
@@ -38,10 +48,12 @@
   text-decoration: none;
 }
 .hdr--scrolled {
-  background: rgba(247, 241, 228, 0.88);
+  box-shadow: var(--hdr-shadow);
+}
+.hdr--scrolled::before {
+  background: rgba(247, 241, 228, 0.9);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: var(--hdr-shadow);
 }
 .hdr a:focus-visible,
 .hdr button:focus-visible {
@@ -65,9 +77,12 @@
   display: flex;
   align-items: center;
   flex: none;
+  min-height: 44px;
 }
-.hdr__logo svg {
+.hdr__logo-img {
   display: block;
+  width: 94px;
+  height: 40px;
 }
 .hdr__desktop {
   display: flex;
@@ -86,13 +101,13 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 40px;
-  padding: 0 11px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 0;
   background: none;
   color: var(--hdr-ink);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: color 0.2s;
@@ -100,10 +115,10 @@
 .hdr__link::after {
   content: "";
   position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: 6px;
-  height: 1.5px;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 2px;
   border-radius: 2px;
   background: var(--hdr-gold);
   transform: scaleX(0);
@@ -142,9 +157,9 @@
 }
 .hdr__menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 16px);
   left: 50%;
-  width: 360px;
+  width: 384px;
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 8px);
@@ -154,26 +169,15 @@
 .hdr__menu::before {
   content: "";
   position: absolute;
-  top: -12px;
+  top: -18px;
   left: 0;
   right: 0;
-  height: 12px;
+  height: 18px;
 }
 .hdr__products--open .hdr__menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
-}
-@media (hover: hover) and (min-width: 961px) {
-  .hdr__products:hover .hdr__menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-  }
-  .hdr__products:hover .hdr__caret {
-    margin-top: 3px;
-    transform: rotate(-135deg);
-  }
 }
 .hdr__menu-in {
   display: grid;
@@ -184,7 +188,6 @@
   background: var(--hdr-card);
   box-shadow: var(--hdr-shadow-lift);
 }
-.hdr__menu-label,
 .hdr__drawer-label {
   padding: 6px 10px 8px;
   font-size: 11.5px;
@@ -197,22 +200,22 @@
 /* product row: icon, name + line, arrow */
 .hdr__item {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 16px;
+  grid-template-columns: 40px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 12px;
-  padding: 9px 10px;
+  padding: 11px 12px;
   border-radius: 10px;
   transition: background 0.2s;
 }
 .hdr__item-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   background: var(--hdr-gold-pale);
   color: var(--hdr-gold-dark);
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 .hdr__item-copy {
   display: grid;
@@ -221,14 +224,14 @@
 }
 .hdr__item-title {
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--hdr-ink);
 }
 .hdr__item-text {
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.4;
   color: var(--hdr-ink-soft);
 }
 .hdr__item-arrow {
@@ -249,18 +252,17 @@
   background: var(--hdr-ink);
   color: var(--hdr-gold-pale);
 }
-.hdr__item:hover .hdr__item-icon {
-  transform: rotate(-4deg);
-}
 .hdr__item:hover .hdr__item-arrow,
 .hdr__item:focus-visible .hdr__item-arrow {
   opacity: 1;
   transform: none;
 }
 .hdr__menu-foot {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
   margin-top: 6px;
-  padding: 12px 10px 4px;
+  padding: 4px 12px 0;
   border-top: 1px solid var(--hdr-line);
   font-size: 14px;
   color: var(--hdr-ink-soft);
@@ -278,16 +280,16 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 38px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--hdr-ink);
   border-radius: 999px;
   background: var(--hdr-ink);
   color: var(--hdr-ivory) !important;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
-  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  transition: background 0.2s, border-color 0.2s;
 }
 .hdr__btn svg {
   color: var(--hdr-gold-pale);
@@ -295,8 +297,9 @@
 .hdr__btn:hover {
   background: var(--hdr-gold-dark);
   border-color: var(--hdr-gold-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(150, 112, 47, 0.3);
+}
+.hdr__btn--mini {
+  display: none;
 }
 .hdr__btn--block {
   width: 100%;
@@ -310,9 +313,10 @@
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  border: 0;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hdr-line);
   border-radius: 10px;
   background: var(--hdr-card);
   cursor: pointer;
@@ -342,7 +346,6 @@
 @media (max-width: 1120px) {
   .hdr__link {
     padding: 0 9px;
-    font-size: 14.5px;
   }
   .hdr__link::after {
     left: 9px;
@@ -355,7 +358,7 @@
 
 @media (max-width: 960px) {
   .hdr {
-    --hdr-h: 56px;
+    --hdr-h: 64px;
   }
   .hdr__desktop {
     display: none;
@@ -364,23 +367,29 @@
     display: flex;
   }
   .hdr__bar {
-    padding: 0 18px;
+    gap: 10px;
+    padding: 0 16px;
   }
-  .hdr__logo svg {
-    width: 100px;
-    height: 39px;
+  .hdr__logo {
+    margin-right: auto;
+  }
+  .hdr__btn--mini {
+    display: inline-flex;
+    padding: 0 16px;
+    font-size: 14px;
   }
   .hdr__drawer {
     position: fixed;
-    top: var(--hdr-h);
+    top: calc(var(--hdr-h) + 1px);
     left: 0;
     right: 0;
     bottom: 0;
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--hdr-ivory);
     border-top: 1px solid var(--hdr-line);
     opacity: 0;
@@ -395,11 +404,11 @@
   }
   .hdr__drawer-nav {
     display: grid;
-    gap: 6px;
+    gap: 8px;
   }
   .hdr__item--drawer {
-    grid-template-columns: 36px minmax(0, 1fr);
-    padding: 10px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: 12px;
     border: 1px solid var(--hdr-line);
     background: var(--hdr-card);
   }
@@ -412,28 +421,40 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 48px;
+    min-height: 52px;
     border-bottom: 1px solid var(--hdr-line);
     font-family: var(--font-fraunces), Georgia, serif;
     font-size: 18px;
     font-weight: 600;
   }
-  .hdr__drawer-link span {
+  .hdr__drawer-link svg {
     color: var(--hdr-gold-dark);
-    font-family: Arial, sans-serif;
   }
   .hdr__drawer-link[aria-current="page"] {
     color: var(--hdr-gold-dark);
   }
+  /* the booking button is already in the bar; tiny phones get it here instead */
   .hdr__btn--block {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .hdr__btn--mini {
+    display: none;
+  }
+  .hdr__btn--block {
+    display: flex;
+    flex: none;
     margin-top: auto;
-    min-height: 48px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hdr,
+  .hdr::before,
   .hdr *,
-  .hdr {
+  .hdr *::after {
     transition: none !important;
   }
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fraunces } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./header.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
@@ -11,8 +11,13 @@ const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["600"],
-  style: ["normal", "italic"],
   variable: "--font-fraunces",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -84,8 +89,11 @@ const LINKS = [
   ["/pricing", "Pricing"],
   ["/faq", "FAQ"],
   ["/help", "Support"],
+  ["/about", "About"],
   ["/team", "Team"],
 ];
+
+const CTA = "Book free audit";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -93,6 +101,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const triggerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const closeTimer = useRef(null);
   const pathname = usePathname();
 
   const closeMenu = () => {
@@ -100,12 +110,33 @@ export default function Header() {
     setProductsOpen(false);
   };
 
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname?.startsWith(href);
+  /* "/help" must not light up on "/helpcenter", so match whole path parts */
+  const isActive = (href) => pathname === href || Boolean(pathname?.startsWith(`${href}/`));
   const productsActive = PRODUCTS.some((p) => isActive(p.href));
   const linkProps = (href) => ({
     "aria-current": isActive(href) ? "page" : undefined,
   });
+
+  /* Products menu: opens on mouse hover, click, tap or keyboard.
+     A short delay on leaving stops it closing by accident. */
+  const onMenuEnter = (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(closeTimer.current);
+    setProductsOpen(true);
+  };
+  const onMenuLeave = (e) => {
+    if (e.pointerType !== "mouse") return;
+    closeTimer.current = setTimeout(() => setProductsOpen(false), 160);
+  };
+  const onMenuBlur = (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setProductsOpen(false);
+  };
+  const onTriggerClick = (e) => {
+    /* with a mouse the menu is already open from hover, so a click keeps it open */
+    const mouse = e.nativeEvent.pointerType === "mouse";
+    setProductsOpen((prev) => (mouse ? true : !prev));
+  };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   /* outside click + Escape */
   useEffect(() => {
@@ -118,7 +149,9 @@ export default function Header() {
     };
     const handleKey = (e) => {
       if (e.key === "Escape") {
-        if (productsOpen) triggerRef.current?.focus();
+        /* send keyboard focus back to the button that opened the menu */
+        if (isOpen) toggleRef.current?.focus();
+        else if (headerRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
         closeMenu();
       }
     };
@@ -161,36 +194,31 @@ export default function Header() {
 
   return (
     <header
-      className={`hdr ${fraunces.variable}${scrolled ? " hdr--scrolled" : ""}${isOpen ? " hdr--drawer" : ""}`}
+      className={`hdr ${fraunces.variable} ${dmSans.variable}${scrolled ? " hdr--scrolled" : ""}`}
       ref={headerRef}
     >
       <div className="hdr__bar">
         {/* Logo */}
         <Link href="/" className="hdr__logo" onClick={closeMenu} aria-label="Falcoon home">
-          <svg viewBox="0 4 150 58" width="112" height="43" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <text x="6" y="46" fontFamily="var(--font-fraunces), Georgia, serif" fontStyle="italic" fontWeight="600" fontSize="56" fill="#96702f">
-              f
-            </text>
-            <text x="30" y="41" fontFamily="var(--font-fraunces), Georgia, serif" fontWeight="600" fontSize="30" letterSpacing="0.2" fill="#241f1c">
-              alcoon
-            </text>
-          </svg>
+          {/* file: public/falcoon-logo.svg */}
+          <img className="hdr__logo-img" src="../assets/images/falcoon-logo.svg" alt="" width="94" height="40" />
         </Link>
 
         {/* Desktop nav + CTA */}
         <div className="hdr__desktop">
           <nav className="hdr__nav" aria-label="Main navigation">
-            <Link href="/about" className="hdr__link" {...linkProps("/about")}>
-              About
-            </Link>
-
-            <div className={`hdr__products${productsOpen ? " hdr__products--open" : ""}`}>
+            <div
+              className={`hdr__products${productsOpen ? " hdr__products--open" : ""}`}
+              onPointerEnter={onMenuEnter}
+              onPointerLeave={onMenuLeave}
+              onBlur={onMenuBlur}
+            >
               <button
                 type="button"
                 ref={triggerRef}
                 className="hdr__link hdr__trigger"
                 data-active={productsActive ? "true" : undefined}
-                onClick={() => setProductsOpen((prev) => !prev)}
+                onClick={onTriggerClick}
                 aria-expanded={productsOpen}
                 aria-controls="hdr-products-menu"
               >
@@ -214,6 +242,9 @@ export default function Header() {
                       </span>
                     </Link>
                   ))}
+                  <Link href="/pricing" className="hdr__menu-foot" onClick={closeMenu}>
+                    Not sure which one? <b>Compare prices</b>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -227,13 +258,17 @@ export default function Header() {
 
           <a href={CALENDLY} className="hdr__btn" target="_blank" rel="noopener noreferrer">
             <Icon name="calendar" size={15} />
-            Book Free Audit
+            {CTA}
           </a>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile: small booking button + menu toggle */}
+        <a href={CALENDLY} className="hdr__btn hdr__btn--mini" target="_blank" rel="noopener noreferrer">
+          {CTA}
+        </a>
         <button
           type="button"
+          ref={toggleRef}
           className={`hdr__toggle${isOpen ? " hdr__toggle--open" : ""}`}
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
@@ -263,9 +298,10 @@ export default function Header() {
           ))}
 
           <div className="hdr__drawer-links">
-            {[["/about", "About"], ...LINKS].map(([href, label]) => (
+            {LINKS.map(([href, label]) => (
               <Link key={href} href={href} className="hdr__drawer-link" onClick={closeMenu} {...linkProps(href)}>
-                {label} <span aria-hidden="true">→</span>
+                {label}
+                <Icon name="arrow" size={18} />
               </Link>
             ))}
           </div>
@@ -273,7 +309,7 @@ export default function Header() {
 
         <a href={CALENDLY} className="hdr__btn hdr__btn--block" onClick={closeMenu} target="_blank" rel="noopener noreferrer">
           <Icon name="calendar" size={16} />
-          Book Free Website Audit
+          {CTA}
         </a>
       </div>
     </header>

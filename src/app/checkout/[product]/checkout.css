@@ -1,0 +1,232 @@
+/* Save as: src/app/checkout/[product]/checkout.css
+   Falcoon checkout. Prefix "sco-", BEM names: sco-block__element--modifier.
+   Same colours and fonts as sell-consultations.css. Works without that file. */
+
+.sco {
+  --black: #0b0b0a;
+  --paper: #fbf9f4;
+  --gold: #b89655;
+  --gold-l: #d0b477;
+  --gold-d: #7a5c24;
+  --text: #252421;
+  --muted: #68655e;
+  --border: rgba(11, 11, 10, 0.14);
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
+
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.sco *,
+.sco *::before,
+.sco *::after { box-sizing: border-box; }
+/* :where() keeps this reset weak, so the classes below always win */
+:where(.sco) :where(h1, h2, p, ul, ol, dl, dt, dd) { margin: 0; padding: 0; }
+:where(.sco) :where(h1, h2) { font-family: var(--serif); font-weight: 400; }
+:where(.sco) :where(ul, ol) { list-style: none; }
+:where(.sco) :where(a) { color: inherit; }
+.sco a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Top band */
+.sco-top {
+  background:
+    radial-gradient(700px 320px at 90% 0%, rgba(184, 150, 85, 0.22), transparent 65%),
+    var(--black);
+  color: #fff;
+}
+.sco-top__inner,
+.sco-body { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+.sco-top__inner { padding: 40px 0 52px; }
+.sco-top__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sco-top__title {
+  margin-top: 20px;
+  color: #fff;
+  font-size: clamp(42px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.sco-top__summary {
+  max-width: 560px;
+  text-wrap: balance;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Two columns */
+.sco-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 64px;
+  align-items: start;
+  padding: 56px 0 96px;
+}
+.sco-main { display: grid; gap: 48px; min-width: 0; }
+.sco-heading { margin-bottom: 18px; font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
+
+/* Plans */
+.sco-plans { display: grid; gap: 12px; }
+.sco-plan {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.sco-plan:hover { border-color: var(--gold); }
+.sco-plan--active,
+.sco-plan--active:hover { border-color: var(--black); box-shadow: inset 0 0 0 1px var(--black); }
+.sco-plan__mark { width: 22px; height: 22px; border: 1.5px solid #8b877e; border-radius: 50%; background: #fff; }
+.sco-plan--active .sco-plan__mark { border: 7px solid var(--black); }
+.sco-plan__text { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.sco-plan__name { font-size: 18px; font-weight: 600; }
+.sco-plan__badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(184, 150, 85, 0.16);
+  color: #6b4f1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sco-plan__cost { text-align: right; }
+.sco-plan__price { display: block; font-size: 20px; font-weight: 700; }
+.sco-plan__terms { display: block; color: var(--muted); font-size: 14px; }
+
+/* What you get */
+.sco-includes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.sco-includes__item { position: relative; padding-left: 28px; }
+.sco-includes__item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 7px;
+  height: 13px;
+  border: solid var(--gold-d);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.sco-note { margin-top: 18px; color: var(--muted); font-size: 15px; }
+
+/* After you pay */
+.sco-next { counter-reset: step; border-top: 1px solid var(--border); }
+.sco-next__item {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sco-next__item::before {
+  content: counter(step);
+  color: var(--gold-d);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Order panel */
+.sco-order {
+  position: sticky;
+  top: 24px;
+  padding: 30px 28px;
+  border-radius: 18px;
+  background: var(--black);
+  color: #fff;
+}
+.sco-order__title { color: #fff; font-size: 26px; line-height: 1.2; }
+.sco-order__lines { margin-top: 14px; }
+.sco-order__line { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.sco-order__line--total { align-items: baseline; border-top: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; }
+.sco-order__total { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.sco-order__terms,
+.sco-order__safe,
+.sco-order__legal { color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+.sco-order__actions { display: grid; gap: 10px; margin: 18px 0 12px; }
+.sco-order__help { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 15px; }
+.sco-order__legal { margin-top: 8px; }
+.sco-order a:not(.sco-button) { text-decoration: underline; text-underline-offset: 3px; }
+
+.sco-order__error { margin-bottom: 12px; color: #ffb4ab; font-size: 15px; }
+
+/* Buttons */
+.sco-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 22px;
+  border: 1.5px solid var(--gold-l);
+  border-radius: 999px;
+  background: var(--gold-l);
+  color: var(--black);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.sco-form { margin: 0; }
+button.sco-button { width: 100%; font-family: inherit; cursor: pointer; }
+button.sco-button:disabled { opacity: 0.7; cursor: wait; }
+.sco-button--outline { background: transparent; color: #fff; }
+.sco-button:hover { border-color: #fff; background: #fff; color: var(--black); }
+
+/* Phone and tablet: plans, then order, then details, with a fixed pay bar */
+.sco-bar { display: none; }
+@media (max-width: 900px) {
+  .sco-top__inner,
+  .sco-body { width: min(640px, calc(100% - 40px)); }
+  .sco-top__inner { padding: 20px 0 36px; }
+  .sco-body { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 0 120px; }
+  .sco-main { display: contents; }
+  .sco-main > :first-child { order: -2; }
+  .sco-order { position: static; order: -1; }
+  .sco-bar {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: var(--black);
+    color: #fff;
+  }
+  .sco-bar__price { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .sco-bar__label { display: block; color: rgba(255, 255, 255, 0.72); font-size: 13px; font-weight: 400; }
+  .sco-bar .sco-button { min-height: 48px; }
+}
+@media (max-width: 560px) {
+  .sco-plan { grid-template-columns: 22px 1fr; gap: 4px 14px; padding: 18px; }
+  .sco-plan__cost { grid-column: 2; text-align: left; }
+  .sco-includes { grid-template-columns: 1fr; }
+  .sco-order { padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sco * { transition: none !important; }
+}
