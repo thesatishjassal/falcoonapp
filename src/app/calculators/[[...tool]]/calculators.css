@@ -1,0 +1,217 @@
+/* Save as: src/app/calculators/[[...tool]]/calculators.css
+   Falcoon calculators. Prefix "clc-", BEM names: clc-block__element--modifier. */
+
+.clc {
+  --black: #0b0b0a;
+  --paper: #fbf9f4;
+  --gold: #b89655;
+  --gold-l: #d0b477;
+  --gold-d: #7a5c24;
+  --text: #252421;
+  --muted: #68655e;
+  --border: rgba(11, 11, 10, 0.14);
+  --field: #8d897f;
+  --error: #a8261c;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
+
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.clc *, .clc *::before, .clc *::after { box-sizing: border-box; }
+:where(.clc) :where(h1, h2, p, dl, dd, dt, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+:where(.clc) :where(a) { color: inherit; }
+:where(.clc) :where(button, input, select) { font: inherit; color: inherit; }
+.clc :is(a, button, select):focus-visible { outline: 2px solid var(--gold-d); outline-offset: 3px; }
+.clc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Page: list of calculators, then the tool */
+.clc-wrap {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 56px;
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 48px 0 96px;
+}
+.clc-nav { display: grid; align-content: start; gap: 24px; }
+.clc-nav__title { margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+.clc-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-left: -14px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.clc-nav__link:hover { background: rgba(184, 150, 85, 0.16); }
+.clc-nav__link--active, .clc-nav__link--active:hover { background: var(--black); color: #fff; }
+.clc-pick { display: none; }
+
+.clc-head__title { font-family: var(--serif); font-size: clamp(38px, 4.4vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -0.035em; }
+.clc-head__intro { max-width: 560px; margin-top: 12px; color: var(--muted); font-size: 18px; }
+
+/* Tool: form on the left, result on the right */
+.clc-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+}
+.clc-form { display: grid; align-content: start; gap: 22px; padding: 30px; }
+
+/* Fields */
+/* keeps a box clear of the sticky header when the page jumps to it */
+.clc-form :is(input, select) { scroll-margin-top: 130px; }
+.clc-field__label { display: block; margin-bottom: 8px; font-weight: 600; }
+.clc-field__hint { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.clc-field__error { margin-top: 6px; color: var(--error); font-size: 15px; font-weight: 500; }
+.clc-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--field);
+  border-radius: 10px;
+  background: #fff;
+}
+.clc-box:focus-within { border-color: var(--black); outline: 2px solid var(--gold); outline-offset: 1px; }
+.clc-box--error { border-color: var(--error); }
+.clc-box__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px 0 14px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 18px;
+  font-weight: 600;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.clc-box__input::-webkit-outer-spin-button, .clc-box__input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.clc-box__unit { padding-right: 14px; color: var(--muted); font-size: 15px; }
+.clc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.clc-pair--three { grid-template-columns: repeat(3, 1fr); }
+.clc-pair--three .clc-box__input { padding-left: 10px; }
+.clc-pair--three .clc-box__unit { padding-right: 9px; font-size: 14px; }
+.clc-select {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field);
+  border-radius: 10px;
+  background-color: #fff;
+  font-size: 17px;
+}
+
+/* Choice buttons and units */
+.clc-choice { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.clc-choice__item, .clc-units__item { position: relative; cursor: pointer; }
+.clc-choice__input, .clc-units__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.clc-choice__text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 6px;
+  border: 1.5px solid var(--field);
+  border-radius: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+.clc-choice__input:checked + .clc-choice__text { border-color: var(--black); background: var(--black); color: #fff; }
+.clc-choice__input:focus-visible + .clc-choice__text,
+.clc-units__input:focus-visible + .clc-units__text { outline: 2px solid var(--gold-d); outline-offset: 2px; }
+.clc-units { display: flex; gap: 4px; justify-self: start; padding: 4px; border-radius: 999px; background: #f1ece0; }
+.clc-units__text { display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.clc-units__input:checked + .clc-units__text { background: #fff; box-shadow: 0 1px 3px rgba(11, 11, 10, 0.2); }
+
+/* Buttons */
+.clc-form__actions { display: flex; gap: 8px; }
+.clc-button { flex: 1; min-height: 54px; border: 0; border-radius: 999px; background: var(--gold-l); color: var(--black); font-size: 17px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.clc-button:hover { background: var(--gold); }
+.clc-clear { min-height: 54px; padding: 0 18px; border: 0; background: none; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.clc-form__private { color: var(--muted); font-size: 14px; }
+
+/* Result */
+.clc-result { padding: 32px 30px; border-radius: 0 19px 19px 0; background: var(--black); color: #fff; scroll-margin-top: 84px; }
+.clc-result__empty { max-width: 280px; color: rgba(255, 255, 255, 0.76); }
+.clc-result__label { margin-bottom: 8px; color: #fff; font-size: 17px; }
+.clc-result__value { font-family: var(--serif); font-size: clamp(56px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; color: var(--gold-l); }
+.clc-result__value--small { font-size: clamp(36px, 3.7vw, 46px); letter-spacing: -0.025em; }
+.clc-result__unit { display: block; margin-top: 8px; color: #fff; font-family: var(--sans); font-size: 18px; letter-spacing: 0; line-height: 1.4; }
+.clc-result__warn { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: rgba(208, 180, 119, 0.18); }
+.clc-result__rows { margin-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.clc-result__row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.clc-result__row dt { color: rgba(255, 255, 255, 0.76); }
+.clc-result__row dd { flex: none; max-width: 60%; font-weight: 600; text-align: right; }
+.clc-result__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; text-underline-offset: 4px; }
+.clc .clc-result :is(a):focus-visible { outline-color: var(--gold-l); }
+
+/* Range picture */
+.clc-scale { margin-top: 22px; }
+.clc-scale__name { margin-bottom: 12px; font-size: 20px; font-weight: 600; }
+.clc-scale__track { position: relative; display: flex; gap: 3px; }
+.clc-scale__band { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.26); }
+.clc-scale__band--active { background: var(--gold-l); }
+.clc-scale__dot { position: absolute; top: 50%; width: 22px; height: 22px; border: 5px solid var(--black); border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+
+/* Plates picture */
+.clc-plates { display: flex; align-items: center; gap: 3px; height: 108px; margin-top: 22px; overflow-x: auto; }
+.clc-plates__bar { flex: 0 0 34px; height: 8px; background: #a9a69e; }
+.clc-plates__end { flex: 0 0 22px; height: 12px; border-radius: 0 3px 3px 0; background: #a9a69e; }
+.clc-plates__plate { display: grid; place-items: center; flex: 0 0 34px; border-radius: 5px; background: var(--gold-l); color: var(--black); font-size: 13px; font-weight: 700; }
+
+/* Macros picture */
+.clc-split { margin-top: 26px; }
+.clc-split__bar { display: flex; gap: 3px; height: 16px; }
+.clc-split__part { border-radius: 4px; }
+.clc-split__part--0 { background: var(--gold-l); }
+.clc-split__part--1 { background: #fff; }
+.clc-split__part--2 { background: #8f8b81; }
+.clc-split__list { margin-top: 14px; }
+.clc-split__item { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.clc-split__item dt { display: flex; align-items: center; gap: 10px; }
+.clc-split__item dd { color: rgba(255, 255, 255, 0.76); }
+.clc-split__item b { margin-right: 8px; color: #fff; }
+.clc-split__key { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Below the tool */
+.clc-how { max-width: 680px; margin-top: 40px; }
+.clc-how__title { margin-bottom: 8px; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; }
+.clc-how__note { margin-top: 12px; font-weight: 500; }
+.clc-how__small { margin-top: 12px; color: var(--muted); font-size: 15px; }
+.clc-cta { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); }
+.clc-cta a { font-weight: 600; text-underline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .clc-wrap { grid-template-columns: 180px minmax(0, 1fr); gap: 36px; width: calc(100% - 40px); }
+}
+@media (max-width: 900px) {
+  .clc-wrap { display: block; width: min(600px, calc(100% - 32px)); padding: 24px 0 64px; }
+  .clc-nav { display: none; }
+  .clc-pick { display: block; margin-bottom: 28px; }
+  .clc-pick__label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .clc-pick .clc-select { border-color: var(--black); font-weight: 600; }
+  .clc-head__title { font-size: 38px; }
+  .clc-head__intro { font-size: 17px; }
+  .clc-tool { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .clc-form { padding: 22px 18px; }
+  .clc-result { padding: 26px 20px; border-radius: 0 0 19px 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clc * { transition: none !important; }
+}
