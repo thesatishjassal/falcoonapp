@@ -1,16 +1,18 @@
 "use client";
 // Save as: src/app/calculators/[[...tool]]/Calculator.jsx
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CALCULATORS, GROUPS, getCalculator } from "./calculators";
+import { GROUPS, ROLES, firstFor, forRole, getCalculator } from "./calculators";
+import { Picture, Scene, ToolIcon } from "./Pictures";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 /* Keeps answers while the visitor moves between calculators, so they type height and
    weight once. It lives in memory only: nothing is stored or sent anywhere. */
-const memory = { values: {}, units: "metric" };
+const memory = { values: {}, units: "metric", role: "all" };
+const UNITS = [["metric", "kg, cm"], ["uk", "st, ft"], ["us", "lb, ft"]];
 
 const toNumber = (text) => (String(text).trim() === "" ? null : Number(text));
 const round1 = (x) => Math.round(x * 10) / 10;
@@ -27,6 +29,7 @@ function show(value, units) {
   if (value.kg) {
     const list = [].concat(value.kg);
     if (units === "metric") return `${list.map(round1).join(" to ")} kg`;
+    if (units === "us") return `${list.map((kg) => Math.round(kg / LB)).join(" to ")} lb`;
     return list.map((kg) => { const lb = Math.round(kg / LB); return `${Math.floor(lb / 14)} st ${lb % 14} lb`; }).join(" to ");
   }
   return units === "metric" ? `${round1(value.cm)} cm` : `${round1(value.cm / 2.54)} in`;
@@ -136,10 +139,12 @@ function Field({ field, value, units, error, onChange }) {
     input = <input id={id} className="clc-select" type="time" value={value ?? ""} onChange={(e) => onChange(e.target.value)} aria-invalid={Boolean(error) || undefined} aria-describedby={describedBy} />;
   } else if (field.type === "duration") {
     input = <DurationBox {...common} value={value} onChange={onChange} />;
-  } else if (units === "uk" && SPLIT[field.type]) {
-    input = <PairBox key="uk" {...common} label={field.label} split={SPLIT[field.type]} value={value} onChange={onChange} />;
-  } else if (units === "uk" && field.type === "length") {
-    input = <SingleBox key="uk" {...common} unit="in" factor={2.54} value={value} onChange={onChange} />;
+  } else if ((units === "uk" && field.type === "weight") || (units !== "metric" && field.type === "height")) {
+    input = <PairBox key={units} {...common} label={field.label} split={SPLIT[field.type]} value={value} onChange={onChange} />;
+  } else if (units === "us" && field.type === "weight") {
+    input = <SingleBox key="us" {...common} unit="lb" factor={LB} value={value} onChange={onChange} />;
+  } else if (units !== "metric" && field.type === "length") {
+    input = <SingleBox key="in" {...common} unit="in" factor={2.54} value={value} onChange={onChange} />;
   } else {
     const unit = field.unit ?? (field.type === "weight" ? "kg" : "cm");
     input = <SingleBox key="metric" {...common} unit={unit} value={value} onChange={onChange} />;
@@ -147,87 +152,63 @@ function Field({ field, value, units, error, onChange }) {
 
   return (
     <div className="clc-field">
-      <label className="clc-field__label" htmlFor={id}>{field.label}</label>
+      <label className="clc-field__label" htmlFor={id}>{field.label}{field.optional && <span className="clc-field__optional"> (optional)</span>}</label>
       {input}
       {extras}
     </div>
   );
 }
 
-/* ---------- Result pictures ---------- */
-function Scale({ value, min, max, bands }) {
-  const place = (x) => ((Math.min(Math.max(x, min), max) - min) / (max - min)) * 100;
-  const found = bands.findIndex(([to]) => value < to);
-  const active = found < 0 ? bands.length - 1 : found;
+/* ---------- Result panel ---------- */
+/* Before the result: blank, filling in, ready, then loading */
+function Waiting({ slug, done, total, next, loading }) {
+  let title = "Your result will appear here";
+  let text = total === 1 ? "Just one quick answer." : `Just ${total} quick answers.`;
+  if (loading) [title, text] = ["Working it out", "Checking the numbers for you."];
+  else if (done === total) [title, text] = ["All set", "Press Calculate to see your result."];
+  else if (done > 0) [title, text] = [`${done} of ${total} done`, `Next: ${next}`];
   return (
-    <div className="clc-scale">
-      <p className="clc-scale__name">{bands[active][1]}</p>
-      <div className="clc-scale__track" aria-hidden="true">
-        {bands.map(([to, name], i) => (
-          <span key={name} className={`clc-scale__band${i === active ? " clc-scale__band--active" : ""}`} style={{ width: `${place(to) - place(i ? bands[i - 1][0] : min)}%` }} />
-        ))}
-        <span className="clc-scale__dot" style={{ left: `${place(value)}%` }} />
-      </div>
-    </div>
-  );
-}
-
-function Plates({ plates }) {
-  return (
-    <div className="clc-plates" role="img" aria-label={plates.length ? `Each side, from the inside: ${plates.join(", ")} kg` : "Empty bar"}>
-      <span className="clc-plates__bar" />
-      {plates.map((p, i) => <span key={i} className="clc-plates__plate" style={{ height: `${38 + Math.sqrt(p) * 12}px` }}>{p}</span>)}
-      <span className="clc-plates__end" />
-    </div>
-  );
-}
-
-function Split({ parts }) {
-  return (
-    <div className="clc-split">
-      <div className="clc-split__bar" aria-hidden="true">
-        {parts.map(([name, , share], i) => <span key={name} className={`clc-split__part clc-split__part--${i}`} style={{ width: `${share}%` }} />)}
-      </div>
-      <dl className="clc-split__list">
-        {parts.map(([name, grams, share], i) => (
-          <div key={name} className="clc-split__item">
-            <dt><span className={`clc-split__key clc-split__part--${i}`} aria-hidden="true" />{name}</dt>
-            <dd><b>{grams} g</b> {share}%</dd>
-          </div>
-        ))}
-      </dl>
+    <div className="clc-wait">
+      <Scene slug={slug} done={done} total={total} loading={loading} />
+      <p className="clc-wait__title">{title}</p>
+      <p className="clc-wait__text">{text}</p>
     </div>
   );
 }
 
 function Result({ calc, result, units }) {
-  if (!result) {
-    return (
-      <div className="clc-result__empty">
-        <p className="clc-result__label">Your result</p>
-        <p>Fill in your details, then press Calculate. Your answer shows here.</p>
-      </div>
-    );
-  }
+  const [copied, setCopied] = useState(false);
+  const say = (value) => show(value, units);
+  const copy = async () => {
+    const lines = [`${calc.name}: ${result.value} ${result.unit}`.trim(), ...(result.rows ?? []).map(([label, value]) => `${label}: ${say(value)}`)];
+    try {
+      await navigator.clipboard.writeText(`${lines.join("\n")}\n${window.location.origin}/calculators/${calc.slug}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
   return (
-    <>
+    <div className="clc-answer">
       <p className="clc-result__label">{result.label}</p>
       <p className={`clc-result__value${result.small || String(result.value).length > 9 ? " clc-result__value--small" : ""}`}>
         {result.value} {result.unit && <span className="clc-result__unit">{result.unit}</span>}
       </p>
-      {result.scale && <Scale {...result.scale} />}
-      {result.plates && <Plates plates={result.plates} />}
-      {result.split && <Split parts={result.split} />}
+      {result.picture && <Picture picture={result.picture} show={say} />}
       {result.warn && <p className="clc-result__warn">{result.warn}</p>}
       {result.rows?.length > 0 && (
         <dl className="clc-result__rows">
           {result.rows.map(([label, value]) => (
-            <div key={label} className="clc-result__row"><dt>{label}</dt><dd>{show(value, units)}</dd></div>
+            <div key={label} className="clc-result__row"><dt>{label}</dt><dd>{say(value)}</dd></div>
           ))}
         </dl>
       )}
-      {calc.slug === "calories" && <Link className="clc-result__link" href="/calculators/macros">Split calories into macros</Link>}
-    </>
+      <div className="clc-result__actions">
+        <button type="button" className="clc-copy" onClick={copy}>{copied ? "Copied" : "Copy result"}</button>
+        {calc.slug === "calories" && <Link className="clc-result__link" href="/calculators/macros">Split into macros</Link>}
+      </div>
+    </div>
   );
 }
 
@@ -237,6 +218,10 @@ export default function Calculator({ slug }) {
   const router = useRouter();
   const resultRef = useRef(null);
   const [units, setUnits] = useState(memory.units);
+  const [role, setRole] = useState(memory.role);
+  const [loading, setLoading] = useState(false);
+  const [run, setRun] = useState(0); /* goes up on each Calculate, so the picture plays again */
+  const timer = useRef(null);
   const [pressed, setPressed] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [values, setValues] = useState(() =>
@@ -246,6 +231,9 @@ export default function Calculator({ slug }) {
     })),
   );
 
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const groups = GROUPS.map((g) => [g, forRole(role).filter((c) => c.group === g)]).filter(([, tools]) => tools.length);
   const fields = calc.fields.filter((f) => !f.when || f.when(values));
   const hasUnits = calc.fields.some((f) => ["weight", "height", "length"].includes(f.type));
 
@@ -261,13 +249,20 @@ export default function Calculator({ slug }) {
   let errors = {};
   for (const f of fields) {
     const v = values[f.id];
+    if (f.optional && (v === null || v === undefined)) continue;
     const outside = f.min !== undefined && (Number.isNaN(v) || v < f.min - 0.01 || v > f.max + 0.01);
     const notWhole = ["age", "reps", "steps"].includes(f.id) && v !== null && !Number.isInteger(v);
     if (v === null || v === "" || outside || notWhole) errors[f.id] = notWhole && !outside ? "Enter a whole number." : f.error;
   }
   if (!Object.keys(errors).length) errors = calc.check?.(values) ?? {};
   const ready = Object.keys(errors).length === 0;
-  const result = pressed && ready ? calc.run(values) : null;
+  const result = pressed && ready && !loading ? calc.run(values) : null;
+
+  /* progress counts only the questions that start empty */
+  const needed = fields.filter((f) => f.initial === undefined && !f.optional);
+  const next = needed.find((f) => errors[f.id]);
+  const total = Math.max(needed.length, 1);
+  const done = needed.length ? needed.filter((f) => !errors[f.id]).length : 1;
 
   const submit = (e) => {
     e.preventDefault();
@@ -277,27 +272,63 @@ export default function Calculator({ slug }) {
       document.getElementById(`clc-${first.id}`)?.focus();
       return;
     }
+    /* a short pause so the loading picture can be seen; shorter if motion is turned off */
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setLoading(true);
+    setRun((n) => n + 1);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      setLoading(false);
+      /* on long forms the top of the result can be above the screen, so bring it back */
+      requestAnimationFrame(() => {
+        const box = resultRef.current;
+        if (box && box.getBoundingClientRect().top < 60) box.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      });
+    }, calm ? 200 : 1100);
     /* on phones the result is below the form, so bring it into view */
     if (window.matchMedia("(max-width: 900px)").matches) {
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
     }
   };
   const clear = () => {
     memory.values = {};
     setValues(Object.fromEntries(calc.fields.map((f) => [f.id, f.initial === undefined ? null : f.type === "number" ? Number(f.initial) : f.initial])));
     setPressed(false);
+    setLoading(false);
+    clearTimeout(timer.current);
     setResetKey((k) => k + 1);
+  };
+
+  const chooseRole = (choice) => {
+    memory.role = choice;
+    setRole(choice);
+    /* if this calculator isn't in the new list, open the main one for that group */
+    if (!forRole(choice).some((c) => c.slug === slug)) router.push(`/calculators/${firstFor(choice)}`);
   };
 
   return (
     <div className="clc-wrap">
+      {/* Who is it for? Buttons on desktop, a dropdown on phones */}
+      <fieldset className="clc-roles">
+        <legend className="clc-roles__title">Show calculators for</legend>
+        <div className="clc-roles__list">
+          {ROLES.map(([key, label]) => (
+            <label key={key} className="clc-roles__item">
+              <input className="clc-roles__input" type="radio" name="clc-role" checked={role === key} onChange={() => chooseRole(key)} />
+              <span className="clc-roles__text">{label} <span className="clc-roles__count">{forRole(key).length}</span></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       {/* Choose a calculator: list on desktop, dropdown on phones */}
       <nav className="clc-nav" aria-label="Calculators">
-        {GROUPS.map((group) => (
+        {groups.map(([group, tools]) => (
           <div key={group} className="clc-nav__group">
             <p className="clc-nav__title">{group}</p>
-            {CALCULATORS.filter((c) => c.group === group).map((c) => (
+            {tools.map((c) => (
               <Link key={c.slug} href={`/calculators/${c.slug}`} className={`clc-nav__link${c.slug === slug ? " clc-nav__link--active" : ""}`} aria-current={c.slug === slug ? "page" : undefined}>
+                <ToolIcon slug={c.slug} size={18} />
                 {c.name}
               </Link>
             ))}
@@ -305,14 +336,22 @@ export default function Calculator({ slug }) {
         ))}
       </nav>
       <div className="clc-pick">
-        <label className="clc-pick__label" htmlFor="clc-pick">Choose a calculator</label>
-        <select id="clc-pick" className="clc-select" value={slug} onChange={(e) => router.push(`/calculators/${e.target.value}`)}>
-          {GROUPS.map((group) => (
-            <optgroup key={group} label={group}>
-              {CALCULATORS.filter((c) => c.group === group).map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
-            </optgroup>
-          ))}
-        </select>
+        <div>
+          <label className="clc-pick__label" htmlFor="clc-role">Show calculators for</label>
+          <select id="clc-role" className="clc-select" value={role} onChange={(e) => chooseRole(e.target.value)}>
+            {ROLES.map(([key, label]) => <option key={key} value={key}>{`${label} (${forRole(key).length})`}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className="clc-pick__label" htmlFor="clc-pick">Calculator</label>
+          <select id="clc-pick" className="clc-select" value={slug} onChange={(e) => router.push(`/calculators/${e.target.value}`)}>
+            {groups.map(([group, tools]) => (
+              <optgroup key={group} label={group}>
+                {tools.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="clc-main">
@@ -326,7 +365,7 @@ export default function Calculator({ slug }) {
             {hasUnits && (
               <fieldset className="clc-units">
                 <legend className="clc-sr">Units</legend>
-                {[["metric", "kg, cm"], ["uk", "stones, feet"]].map(([key, label]) => (
+                {UNITS.map(([key, label]) => (
                   <label key={key} className="clc-units__item">
                     <input className="clc-units__input" type="radio" name="clc-units" checked={units === key} onChange={() => changeUnits(key)} />
                     <span className="clc-units__text">{label}</span>
@@ -338,14 +377,19 @@ export default function Calculator({ slug }) {
               <Field key={`${f.id}-${resetKey}`} field={f} value={values[f.id]} units={units} error={pressed ? errors[f.id] : undefined} onChange={(v) => set(f.id, v)} />
             ))}
             <div className="clc-form__actions">
-              <button className="clc-button" type="submit">Calculate</button>
+              <button className="clc-button" type="submit" disabled={loading}>{loading ? "Calculating…" : "Calculate"}</button>
               <button className="clc-clear" type="button" onClick={clear}>Clear</button>
             </div>
             <p className="clc-form__private">Your answers stay on this page. We don&apos;t save or send them.</p>
           </form>
 
-          <section className="clc-result" ref={resultRef} aria-live="polite" aria-label="Result">
-            <Result calc={calc} result={result} units={units} />
+          <section className="clc-result" ref={resultRef} aria-label="Result">
+            <p className="clc-sr" aria-live="polite">
+              {loading ? "Calculating" : result ? `${result.label}: ${result.value} ${result.unit}` : ""}
+            </p>
+            {result
+              ? <Result key={run} calc={calc} result={result} units={units} />
+              : <Waiting slug={slug} done={done} total={total} next={next?.label} loading={loading} />}
           </section>
         </div>
 
@@ -353,6 +397,16 @@ export default function Calculator({ slug }) {
           <h2 className="clc-how__title">How it works</h2>
           <p>{calc.how}</p>
           {calc.note && <p className="clc-how__note">{calc.note}</p>}
+          {calc.sources && (
+            <>
+              <h3 className="clc-how__label">Based on</h3>
+              <ul className="clc-how__sources">
+                {calc.sources.map(([name, url]) => (
+                  <li key={name}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <p className="clc-how__small">
             For adults only, as a guide. If you are pregnant, have a health condition or have had an
             eating disorder, speak to your GP or a dietitian first.
