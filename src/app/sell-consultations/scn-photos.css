@@ -1,0 +1,36 @@
+/* Photos on the Sell Consultations page.
+   Every class starts with "sph-", so nothing else on the page is affected. */
+.sph-story, .sph-story *, .sph-cards, .sph-cards *, .sph-wide, .sph-wide * { box-sizing: border-box; }
+.sph-img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; color: transparent; }
+
+/* photo + three points */
+.sph-story { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; margin: 0 0 40px; border-radius: 20px; overflow: hidden; background: #fff; color: #252421; text-align: left; }
+.sph-story__photo { min-height: 380px; position: relative; background: #e9e2d3; }
+.sph-story__photo .sph-img { position: absolute; inset: 0; }
+.sph-story--flip .sph-story__photo { order: 2; }
+.sph-story__body { display: flex; flex-direction: column; justify-content: center; padding: 40px 44px; }
+.sph-story .sph-title { margin: 0 0 12px; font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(26px, 2.6vw, 36px); font-weight: 400; line-height: 1.12; letter-spacing: -0.02em; color: #0b0b0a; }
+.sph-story .sph-text, .sph-card .sph-text { margin: 0; font-size: 16px; line-height: 1.6; color: #5f5b53; max-width: none; }
+.sph-story .sph-points { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sph-story .sph-points li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.sph-story .sph-points li::before { content: none; }
+.sph-mark { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #f0e6cf; color: #75581f; font-size: 15px; font-weight: 700; }
+
+/* cards with a photo on top */
+.sph-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.sph-card { margin: 0; border-radius: 18px; overflow: hidden; background: #fff; color: #252421; text-align: left; }
+.sph-card__photo { aspect-ratio: 3 / 2; background: #e9e2d3; }
+.sph-card__body { padding: 22px 24px 26px; }
+.sph-card__title { display: block; margin: 0 0 8px; font-size: 19px; font-weight: 700; line-height: 1.25; color: #0b0b0a; }
+
+/* one wide photo */
+.sph-wide { height: 360px; margin: 48px 0 20px; border-radius: 20px; overflow: hidden; background: #e9e2d3; }
+
+@media (max-width: 800px) {
+  .sph-story { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
+  .sph-story--flip .sph-story__photo { order: 0; }
+  .sph-story__photo { min-height: 0; aspect-ratio: 3 / 2; }
+  .sph-story__body { padding: 24px 22px 28px; }
+  .sph-cards { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sph-wide { height: 220px; margin-top: 36px; }
+}

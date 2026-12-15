@@ -14,6 +14,7 @@ import {
 } from "../components/falcoon-pricing";
 import "./pricing-v2.css";
 import "./pricing-extra.css";
+import { PhotoStory, ProductPhoto } from "./PricingPhotos";
 import { dmSans, fraunces } from "./fonts";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
@@ -189,6 +190,7 @@ export default function PricingPage() {
           <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Products, scroll sideways on small screens">
             {SERVICES.map((s) => (
               <article className="pv-service" key={s.id} aria-labelledby={`pv-s-${s.id}`}>
+                <ProductPhoto id={s.id} />
                 <p className="pv-for">{s.for}</p>
                 <h3 id={`pv-s-${s.id}`}>{s.name}</h3>
                 {s.builds.map((b) => (
@@ -239,6 +241,14 @@ export default function PricingPage() {
             <li>Pay a year upfront: {gbp(ANNUAL.saving)} off the build and 12 months of Care for the price of {ANNUAL.monthsPaid}.</li>
             <li>Already pay for Google Workspace? Care is {gbp(CARE_WITHOUT_WORKSPACE)}/month.</li>
           </ul>
+
+          <PhotoStory
+            gap
+            photo="care"
+            title="Never think about the tech."
+            text="With Care, we look after everything each month."
+            points={["Hosting, domain and email in one bill", "Monitoring and fixes included", "Edits every month"]}
+          />
 
           {/* Third-party costs: folded away, one tap to open */}
           <details className="pvx-costs" id="uk-costs">

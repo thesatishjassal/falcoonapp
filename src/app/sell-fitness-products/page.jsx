@@ -2,6 +2,7 @@ import "../sell-fitness-products.css";
 import "./sfp-visuals.css";
 import "./sales.css";
 import ProductHero from "./ProductHero";
+import { PhotoStory, PhotoCards } from "./SfpPhotos";
 import SvMotion from "./SvMotion";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
@@ -118,10 +119,11 @@ const CHORES = [
   ["Tracking sales in your notes app", "Every order in one sheet, plus a weekly report"],
 ];
 
+/* first value = the photo name in SfpPhotos.jsx */
 const WHO = [
-  ["dumbbell", "Online PTs and coaches", "Sell training plans and programmes to followers without a call or a DM for every sale."],
-  ["leaf", "Nutrition coaches", "Turn meal plans and recipe books into products people can buy and download any time."],
-  ["box", "Coaches with their own range", "Sell supplements or merch with a proper store and a fulfilment partner doing the shipping."],
+  ["trainer", "Online PTs and coaches", "Sell training plans and programmes to followers without a call or a DM for every sale."],
+  ["nutrition", "Nutrition coaches", "Turn meal plans and recipe books into products people can buy and download any time."],
+  ["range", "Coaches with their own range", "Sell supplements or merch with a proper store and a fulfilment partner doing the shipping."],
 ];
 
 const PROCESS = [
@@ -279,6 +281,13 @@ export default function SellFitnessProductsPage() {
             title={<>What it does for <em>your business.</em></>}
             lead="This isn't just a shop page. It's the selling, the delivery and the follow-up, running on their own." />
 
+          <PhotoStory
+            photo="sleep"
+            title="You sleep. Your store doesn't."
+            text="Orders at 11pm run from start to finish without you."
+            points={["Buyers pay at checkout", "Money goes to your Stripe", "Downloads send themselves"]}
+          />
+
           <ul className="sp-value__grid">
             {VALUE.map(([icon, title, text, pill], i) => (
               <li className="sp-vcard" key={title} data-sv style={{ "--i": i % 3 }}>
@@ -312,17 +321,7 @@ export default function SellFitnessProductsPage() {
 
           <div className="sp-who">
             <h3 className="sp-who__title">Who it's for</h3>
-            <ul className="sp-who__grid">
-              {WHO.map(([icon, title, text], i) => (
-                <li className="sp-who__card" key={title} data-sv style={{ "--i": i }}>
-                  <span className="sp-who__icon"><Icon name={icon} size={24} /></span>
-                  <div>
-                    <b className="sp-who__name">{title}</b>
-                    <p className="sp-who__text">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <PhotoCards items={WHO} />
           </div>
         </div>
       </section>
@@ -333,6 +332,14 @@ export default function SellFitnessProductsPage() {
           <Head id="system-title" label="03 · What buyers see"
             title={<>Browse, buy, <em>download.</em></>}
             lead="An example for a coach selling a training plan, a recipe book and protein." />
+          <PhotoStory
+            flip
+            numbered
+            photo="buyer"
+            title="Buying from you is this simple."
+            text="No DMs, no bank transfer, no waiting for you to reply."
+            points={["Choose a product", "Pay by card, Apple Pay or Google Pay", "Get the download straight away"]}
+          />
           <BuyerScreens />
         </div>
       </section>
@@ -353,6 +360,13 @@ export default function SellFitnessProductsPage() {
             ))}
           </ul>
 
+          <PhotoStory
+            gap
+            photo="parcel"
+            title="Selling tubs or merch? You don't pack a thing."
+            text="With Store Launch, your fulfilment partner ships every order."
+            points={["Orders reach your partner on their own", "Buyers get tracking", "A reorder reminder follows"]}
+          />
           <div className="sv-privbox" id="safeguards">
             <h3>Honest by <em>design.</em></h3>
             <ul className="sv-priv">

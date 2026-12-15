@@ -1,0 +1,6 @@
+/* Photos on the about page.
+   Every class starts with "abp-", so nothing else on the page is affected. */
+.abp-photo { box-sizing: border-box; width: 100%; overflow: hidden; border-radius: 14px; background: #e9e2d3; }
+.abp-photo--card { aspect-ratio: 16 / 10; margin: 0 0 22px; }
+.abp-photo--story { aspect-ratio: 3 / 2; margin: 28px 0 0; }
+.abp-photo .abp-img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; color: transparent; }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import "./home-v2.css";
 import HvToolLogo from "./components/HvToolLogo";
 import HeroStory from "./components/HeroStory";
+import { PhotoStory } from "./components/HomePhotos";
 import { SERVICES, CARES, MIN_BUILD, MIN_TERM_MONTHS, ADS, gbp } from "./components/falcoon-pricing";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
@@ -474,6 +475,12 @@ export default function HomePage() {
             <h2 id="hv-val-h">What changes <em>for you.</em></h2>
             <p className="hv-lead">Whatever you sell, the same things get easier: getting paid, answering people and keeping your diary full.</p>
           </div>
+          <PhotoStory
+            photo="evening"
+            title="You do the work you love. The rest runs itself."
+            text="Less time on messages and admin, more time for clients and for you."
+            points={["People book or buy on their own", "Money goes to your own account", "Reminders and follow-ups go out"]}
+          />
           <ul className="hv-value">
             {VALUE.map(([ic, t, x, pill]) => (
               <li className="hv-vcard" key={t}>
@@ -505,6 +512,15 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <PhotoStory
+            flip
+            gap
+            numbered
+            photo="setup"
+            title="Your part is this small."
+            text="About 20 minutes in total. We do everything else."
+            points={["Fill in one form", "Verify payments on your phone", "Approve your preview"]}
+          />
         </div>
       </section>
 
@@ -543,6 +559,17 @@ export default function HomePage() {
           <ul className="hv-promise" aria-label="Our promises">
             {SAFEGUARDS.map(([ic, t]) => <li key={t}><Icon name={ic} size={18} />{t}</li>)}
           </ul>
+          <PhotoStory
+            gap
+            photo="call"
+            title="Not sure which one fits? Let's talk."
+            text="Book a free call before you buy anything."
+            points={["See which product suits you", "Know the price before you start", "No obligation to buy"]}
+          >
+            <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
+              <Icon name="call" size={17} /> Book a free call
+            </a>
+          </PhotoStory>
         </div>
       </section>
 

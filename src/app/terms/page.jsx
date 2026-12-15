@@ -1,20 +1,6 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+// Fonts are stored in components/fonts, so the build never contacts Google.
+import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
 import "./terms.css";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
 
 const DESCRIPTION =
   "The terms that apply when you use Falcoon's website and funnel-building services.";

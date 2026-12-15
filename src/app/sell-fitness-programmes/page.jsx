@@ -1,6 +1,7 @@
 import "../sell-fitness-programmes.css";
 import "./sales.css";
 import ProgrammeHero from "./ProgrammeHero";
+import { PhotoStory, PhotoCards } from "./PrgPhotos";
 import SvMotion from "./SvMotion";
 import { dmSans, fraunces } from "./fonts";
 
@@ -128,10 +129,11 @@ const CHORES = [
   ["Writing welcome messages by hand", "New clients get a welcome and check-in times"],
 ];
 
+/* first value = the photo name in PrgPhotos.jsx */
 const WHO = [
-  ["laptop", "Online coaches", "Selling a 12-week or monthly programme and tired of selling it one DM at a time."],
-  ["dumbbell", "PTs moving online", "Ready to add online clients without spending evenings on admin and messages."],
-  ["users", "Coaches with a growing following", "Getting enquiries but losing too many of them between the first message and the call."],
+  ["online", "Online coaches", "Selling a 12-week or monthly programme and tired of selling it one DM at a time."],
+  ["moving", "PTs moving online", "Ready to add online clients without spending evenings on admin and messages."],
+  ["following", "Coaches with a growing following", "Getting enquiries but losing too many of them between the first message and the call."],
 ];
 
 const JOURNEY = [
@@ -307,6 +309,13 @@ export default function SellFitnessProgrammesPage() {
             title={<>What it does for <em>your coaching.</em></>}
             lead="This isn't just a landing page. It's the replies, the qualifying, the booking and the follow-up, running on their own." />
 
+          <PhotoStory
+            photo="session"
+            title="You're mid-session. Your leads still get a reply."
+            text="With Client System Launch, WhatsApp answers while you coach."
+            points={["Common questions answered", "Goals and availability asked", "Good fits book a call"]}
+          />
+
           <ul className="sp-value__grid">
             {VALUE.map(([icon, title, text, pill], i) => (
               <li className="sp-vcard" key={title} data-sv style={{ "--i": i % 3 }}>
@@ -340,17 +349,7 @@ export default function SellFitnessProgrammesPage() {
 
           <div className="sp-who">
             <h3 className="sp-who__title">Who it's for</h3>
-            <ul className="sp-who__grid">
-              {WHO.map(([icon, title, text], i) => (
-                <li className="sp-who__card" key={title} data-sv style={{ "--i": i }}>
-                  <span className="sp-who__icon"><Icon name={icon} size={24} /></span>
-                  <div>
-                    <b className="sp-who__name">{title}</b>
-                    <p className="sp-who__text">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <PhotoCards items={WHO} />
           </div>
         </div>
       </section>
@@ -381,6 +380,14 @@ export default function SellFitnessProgrammesPage() {
           <Head dark id="show-title" label="04 · What leads see"
             title={<>One page. One offer. <em>One clear step.</em></>}
             lead="An example for a coach selling a 12-week programme at £249 a month." />
+          <PhotoStory
+            flip
+            numbered
+            photo="follower"
+            title="Easy for your followers too."
+            text="They do it all on their phone, in a chat they already use."
+            points={["Tap the link in your bio", "Ask a question on WhatsApp", "Pick a time for a free call"]}
+          />
           <p className="pgv-swipe pgv-swipe-dk" aria-hidden="true">Swipe <span>→</span></p>
           <div className="prg-grid3 pgv-rail pgv-show" tabIndex={0} role="group" aria-label="Example screens, scroll sideways on small screens">
             <figure>
@@ -449,6 +456,14 @@ export default function SellFitnessProgrammesPage() {
             ))}
           </ul>
 
+          <PhotoStory
+            gap
+            tall
+            photo="client"
+            title="They join. You start coaching."
+            text="With Client System Launch, new clients are set up for you, all online."
+            points={["Monthly payment by card or Direct Debit", "Welcome message and access sent", "Check-in times shared"]}
+          />
           <div className="sp-safe" id="safeguards">
             <h3 className="sp-safe__title">Honest by <em>design.</em></h3>
             <ul className="pgv-grid pgv-grid-4">

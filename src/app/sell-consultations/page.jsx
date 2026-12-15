@@ -5,6 +5,7 @@ import ScnMotion from "../components/ScnMotion";
 import SvMotion from "./SvMotion";
 import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import ConsultHero from "./ConsultHero";
+import { PhotoStory, PhotoCards } from "./ScnPhotos";
 import { dmSans, fraunces } from "./fonts";
 
 const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
@@ -143,10 +144,11 @@ const CHORES = [
   ["Losing your fee to a no-show", "You've been paid before the session starts"],
 ];
 
+/* first value = the photo name in ScnPhotos.jsx */
 const WHO = [
-  ["seed", "Newly qualified counsellors", "Start private practice looking established, without having to learn websites or payments."],
-  ["briefcase", "Busy private practices", "Stop losing hours to admin and fees to no-shows, and free up time for more clients."],
-  ["laptop", "Online therapists and coaches", "Take paid sessions from anywhere in the UK, on Google Meet or Zoom."],
+  ["newly", "Newly qualified counsellors", "Start private practice looking established, without having to learn websites or payments."],
+  ["busy", "Busy private practices", "Stop losing hours to admin and fees to no-shows, and free up time for more clients."],
+  ["online", "Online therapists and coaches", "Take paid sessions from anywhere in the UK, on Google Meet or Zoom."],
 ];
 
 const PROCESS = [
@@ -310,6 +312,13 @@ export default function SellConsultationsPage() {
             title={<>What it does for <em>your practice.</em></>}
             lead="This isn't just a website. It's the admin, the chasing and the worry about empty sessions, taken off your plate." />
 
+          <PhotoStory
+            photo="evening"
+            title="Your evening is yours again."
+            text="While you switch off, your page keeps working."
+            points={["Clients book themselves in", "Payment lands in your Stripe", "Links and reminders go out"]}
+          />
+
           <ul className="sp-value__grid">
             {VALUE.map(([icon, title, text, pill], i) => (
               <li className="sp-vcard" key={title} data-sv style={{ "--i": i % 3 }}>
@@ -345,17 +354,7 @@ export default function SellConsultationsPage() {
           {/* Who it's for */}
           <div className="sp-who">
             <h3 className="sp-who__title">Who it's for</h3>
-            <ul className="sp-who__grid">
-              {WHO.map(([icon, title, text], i) => (
-                <li className="sp-who__card" key={title} data-sv style={{ "--i": i }}>
-                  <span className="sp-who__icon"><Icon name={icon} size={24} /></span>
-                  <div>
-                    <b className="sp-who__name">{title}</b>
-                    <p className="sp-who__text">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <PhotoCards items={WHO} />
           </div>
         </div>
       </section>
@@ -366,6 +365,14 @@ export default function SellConsultationsPage() {
           <Head id="system-title" label="03 · What your clients see"
             title={<>Three screens. <em>That's it.</em></>}
             lead="Simple for your clients, so more of them finish booking." />
+          <PhotoStory
+            flip
+            numbered
+            photo="phone"
+            title="Your client does it all on their phone."
+            text="No calls, no bank details, no waiting for you to reply."
+            points={["Pick a time that suits them", "Pay your session fee", "Get the video link by email"]}
+          />
           <ClientScreens />
         </div>
       </section>
@@ -386,6 +393,14 @@ export default function SellConsultationsPage() {
             ))}
           </ul>
 
+          <div style={{ marginTop: 48 }}>
+            <PhotoStory
+              photo="build"
+              title="We build it. You approve it."
+              text="You see a full preview before anything goes live."
+              points={["Your page written and designed", "Payments, calendar and reminders connected", "Two rounds of changes included"]}
+            />
+          </div>
           <div className="sv-privbox" id="privacy">
             <h3>Built for <em>counselling.</em></h3>
             <ul className="sv-priv">

@@ -1,22 +1,8 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+// Fonts are stored in components/fonts, so the build never contacts Google.
+import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
 import "./team.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
 
 const DESCRIPTION =
   "Meet the Falcoon team: the strategist, designer, developer and sales lead who build funnels for UK fitness professionals.";
@@ -34,32 +20,49 @@ export const metadata = {
   },
 };
 
+/*
+  Team photos: save a square photo of the real person in public/team/ and set
+  photo: "/team/satish.jpg". While photo is empty, their initials show instead.
+*/
 const TEAM = [
   {
     id: "satish",
     name: "Satish Jassal",
     role: "Founder & Strategy Engineer",
     bio: "Plans the funnel first: audience, offer and the numbers that need to work.",
+    photo: "",
   },
   {
     id: "parmod",
     name: "Parmod Aheer",
     role: "Graphic Designer & UI/UX Designer",
     bio: "Designs landing pages people read to the end, and buy from.",
+    photo: "",
   },
   {
     id: "hoshima",
     name: "Hoshima Mahey",
     role: "Sr. Sales Executive",
     bio: "Walks new clients through what their funnel needs before we build.",
+    photo: "",
   },
   {
     id: "ashima-dev",
     name: "Ashima",
     role: "Full Stack Developer",
     bio: "Builds checkout, hosting and integrations so every funnel loads fast and never drops a sale.",
+    photo: "",
   },
 ];
+
+const PHOTO_STYLE = {
+  display: "block",
+  width: "100%",
+  height: "auto",
+  aspectRatio: "1",
+  objectFit: "cover",
+  borderRadius: "inherit",
+};
 
 function TeamCard({ member }) {
   const initials = member.name
@@ -71,7 +74,7 @@ function TeamCard({ member }) {
   return (
     <article className="tm-card">
       <div className="tm-avatar" aria-hidden="true">
-        {initials}
+        {member.photo ? <img src={member.photo} alt="" style={PHOTO_STYLE} /> : initials}
       </div>
       <h2 className="tm-name">{member.name}</h2>
       <div className="tm-role">{member.role}</div>

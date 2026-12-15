@@ -1,23 +1,9 @@
 import Link from "next/link";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
 import "./about.css";
+import AboutPhoto from "./AboutPhoto";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
 
 const DESCRIPTION =
   "Falcoon builds done-for-you funnels for UK fitness coaches, programme creators and counsellors, with fixed pricing and no hidden fees.";
@@ -196,6 +182,7 @@ export default function AboutUs() {
             <h2 id="abt-story-h">
               Our <em>story.</em>
             </h2>
+            <AboutPhoto name="story" />
           </div>
           <div>
             <p className="abt-lead">
@@ -246,6 +233,7 @@ export default function AboutUs() {
           <div className="abt-cols">
             {SERVICES.map(([k, t, x, href, label]) => (
               <article key={t}>
+                <AboutPhoto name={k} />
                 <Ico>{ICONS[k]}</Ico>
                 <h3>{t}</h3>
                 <p>{x}</p>
@@ -278,6 +266,7 @@ export default function AboutUs() {
               Built for UK professionals who sell their{" "}
               <em>time and expertise.</em>
             </h2>
+            <AboutPhoto name="who" />
           </div>
           <div>
             <p className="abt-lead">

@@ -1,0 +1,14 @@
+/* Photo in the FAQ contact box */
+.fq-card .fqp-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 280px;
+  margin: 0 0 22px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #e9e2d3;
+  color: transparent;
+}
