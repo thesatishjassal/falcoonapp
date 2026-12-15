@@ -58,7 +58,7 @@ const FAQS = [
     id: "cost",
     cat: "pay",
     q: "How much does it cost?",
-    a: "The core build is £499 one-time, with hosting and your domain free for the first year. Add-ons such as booking, WhatsApp automation or a product store start from £29, and optional support is from £39 a month.",
+    a: "Builds are a one-time £499 or £699, depending on the plan. Consultation funnels can also be paid at £99 a month with nothing upfront. Optional monthly Care starts from £49 and covers hosting, domain renewal, email, automations and fixes.",
     link: ["See full pricing", "/pricing"],
   },
   {
@@ -71,19 +71,19 @@ const FAQS = [
     id: "contract",
     cat: "pay",
     q: "Is there a contract?",
-    a: "The core build is a one-time payment with no recurring core fee. Support is optional, from £39 a month. Ask us about support terms on your call.",
+    a: "A one-time build has no ongoing contract. Monthly plans have a minimum term, shown with each plan's price, and then run month to month.",
   },
   {
     id: "automate",
     cat: "tools",
     q: "Can I automate WhatsApp, email and reminders?",
-    a: "Yes. We can set up WhatsApp replies, qualifying questions, call booking, email and SMS reminders, and follow-ups for leads who go quiet. Each is a one-time add-on, and tool subscriptions are billed by their providers.",
+    a: "Yes. We can set up WhatsApp replies, qualifying questions, call booking, reminders and follow-ups for leads who go quiet. What's included depends on your plan. Some costs, such as Calendly, Shopify and WhatsApp messages, are billed to you by those companies.",
   },
   {
     id: "page",
     cat: "tools",
     q: "Will I get a custom landing page or funnel?",
-    a: "Yes. Your core build includes a landing page, checkout page and thank-you page, with copy written for your niche and designed mobile-first.",
+    a: "Yes. We design your page for mobile first and write the copy for your niche. Booking, checkout or both are added to suit your plan.",
   },
   {
     id: "leads",
@@ -95,7 +95,7 @@ const FAQS = [
     id: "support",
     cat: "results",
     q: "What support do you provide?",
-    a: "Setup is done for you, including connecting your tools and testing. If you'd like help after launch, optional support starts from £39 a month.",
+    a: "Setup is done for you, including connecting your tools and testing. After launch, optional Care is from £49 a month, or £39 if you already pay for Google Workspace. It covers hosting, monitoring, fixes and 30 minutes of edits a month.",
   },
 ];
 
