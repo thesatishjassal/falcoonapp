@@ -85,6 +85,10 @@ export function getCustomerTemplate({ firstName }) {
           Need a quicker response? Reply to this email or message us on
           <a href="${BRAND.whatsapp}" style="color:${BRAND.goldD};font-weight:700;text-decoration:underline;">WhatsApp</a>.
         </p>
+        <p style="margin:14px 0 0 0;font-family:${BRAND.sans};font-size:14px;line-height:1.7;color:${BRAND.muted};">
+          For sales enquiries or questions, write to
+          <a href="mailto:${BRAND.salesEmail}" style="color:${BRAND.goldD};font-weight:700;text-decoration:underline;">${BRAND.salesEmail}</a>.
+        </p>
         <p style="margin:24px 0 0 0;font-family:${BRAND.serif};font-size:20px;color:${BRAND.black};">
           &mdash; The Falcoon Team
         </p>

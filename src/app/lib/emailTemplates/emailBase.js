@@ -22,6 +22,7 @@ export const BRAND = {
   line: "#E4E0D6", // hairline on light
   lineDark: "#3A3935", // hairline on black
   calendly: "https://calendly.com/thesatishjassal/free-strategy-call-uk",
+  salesEmail: "hoshima@falcoon.in", // sales enquiries + Q&A
   whatsapp: "https://wa.me/919988738420", // TODO: replace with your WhatsApp number
   serif: "'Fraunces',Georgia,'Times New Roman',serif",
   sans: "'DM Sans',Arial,Helvetica,sans-serif",
