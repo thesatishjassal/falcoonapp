@@ -1,28 +1,61 @@
 "use client";
 // Save as: src/app/calculators/[[...tool]]/Calculator.jsx
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GROUPS, ROLES, firstFor, forRole, getCalculator } from "./calculators";
 import { Picture, Scene, ToolIcon } from "./Pictures";
+import { IN, LB, equivalent, readDuration, readEntry, readPair, splitDuration, splitPair } from "./units";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 /* Keeps answers while the visitor moves between calculators, so they type height and
-   weight once. It lives in memory only: nothing is stored or sent anywhere. */
-const memory = { values: {}, units: "metric", role: "all" };
+   weight once. Results also fill in later calculators (Daily calories into Macros, Body fat
+   into Daily calories). It lives in memory only: nothing is stored or sent anywhere. */
+const memory = { values: {}, carried: {}, units: null, role: "all" };
 const UNITS = [["metric", "kg, cm"], ["uk", "st, ft"], ["us", "lb, ft"]];
+const PAIR_NAMES = { weight: [["st", "stones"], ["lb", "pounds"]], height: [["ft", "feet"], ["in", "inches"]] };
+const WAIT = 350; /* ms after the last key press before the result updates */
 
-const toNumber = (text) => (String(text).trim() === "" ? null : Number(text));
 const round1 = (x) => Math.round(x * 10) / 10;
-const LB = 0.45359237;
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Split a metric value into the two boxes used for stones/pounds and feet/inches */
-const SPLIT = {
-  weight: { units: ["st", "lb"], names: ["stones", "pounds"], per: 14, size: LB },
-  height: { units: ["ft", "in"], names: ["feet", "inches"], per: 12, size: 2.54 },
+/* First visit: pick units from the browser language. en-GB gets stones and feet, en-US pounds. */
+function guessUnits() {
+  const lang = (navigator.languages?.[0] || navigator.language || "").toLowerCase();
+  if (lang.endsWith("-us")) return "us";
+  if (lang.endsWith("-gb")) return "uk";
+  return "metric";
+}
+
+/* What kind of answer a field takes, so the right reader is used */
+const kindOf = (f) =>
+  ["height", "weight", "length"].includes(f.type) ? f.type
+  : f.id === "age" ? "age"
+  : f.unit === "kg" ? "kg"
+  : f.unit === "minutes" ? "minutes"
+  : "number";
+
+const startValue = (f, remembered) => {
+  const first = f.initial ?? null;
+  const base = first !== null && f.type === "number" ? Number(first) : first;
+  return remembered ? memory.values[f.id] ?? memory.carried[f.id]?.value ?? base : base;
 };
+
+function validate(calc, values) {
+  const fields = calc.fields.filter((f) => !f.when || f.when(values));
+  let errors = {};
+  for (const f of fields) {
+    const v = values[f.id];
+    if (f.optional && (v === null || v === undefined)) continue;
+    const outside = f.min !== undefined && (Number.isNaN(v) || v < f.min - 0.01 || v > f.max + 0.01);
+    const notWhole = ["age", "reps", "steps"].includes(f.id) && v !== null && !Number.isInteger(v);
+    if (v === null || v === "" || outside || notWhole) errors[f.id] = notWhole && !outside ? "Enter a whole number." : f.error;
+  }
+  if (!Object.keys(errors).length) errors = calc.check?.(values) ?? {};
+  return { fields, errors };
+}
 
 function show(value, units) {
   if (value === null || typeof value !== "object") return value;
@@ -32,16 +65,19 @@ function show(value, units) {
     if (units === "us") return `${list.map((kg) => Math.round(kg / LB)).join(" to ")} lb`;
     return list.map((kg) => { const lb = Math.round(kg / LB); return `${Math.floor(lb / 14)} st ${lb % 14} lb`; }).join(" to ");
   }
-  return units === "metric" ? `${round1(value.cm)} cm` : `${round1(value.cm / 2.54)} in`;
+  return units === "metric" ? `${round1(value.cm)} cm` : `${round1(value.cm / IN)} in`;
 }
 
 /* ---------- Inputs ---------- */
-function NumberBox({ id, unit, name, value, onChange, invalid, describedBy, step = "any" }) {
+/* Text boxes (not type="number") so people can type 5'10, 11st 4, 10k or 25:30 */
+function NumberBox({ id, unit, name, value, onChange, onBlur, invalid, describedBy, inputRef }) {
   return (
     <span className={`clc-box${invalid ? " clc-box--error" : ""}`}>
       <input
-        id={id} className="clc-box__input" type="number" inputMode="decimal" step={step} min="0"
-        value={value} onChange={(e) => onChange(e.target.value)} onWheel={(e) => e.currentTarget.blur()}
+        ref={inputRef} id={id} className="clc-box__input" type="text" inputMode="decimal"
+        autoComplete="off" spellCheck={false} enterKeyHint="next"
+        value={value} onChange={(e) => onChange(e.target.value)} onBlur={onBlur}
+        onFocus={(e) => e.currentTarget.select()}
         aria-label={name} aria-invalid={invalid || undefined} aria-describedby={describedBy}
       />
       <span className="clc-box__unit" aria-hidden="true">{unit}</span>
@@ -49,48 +85,78 @@ function NumberBox({ id, unit, name, value, onChange, invalid, describedBy, step
   );
 }
 
-function PairBox({ id, label, split, value, onChange, ...rest }) {
-  const [pair, setPair] = useState(() => {
-    if (value == null) return ["", ""];
-    const small = Math.round(value / split.size);
-    return [String(Math.floor(small / split.per)), String(small % split.per)];
-  });
-  const update = (i, text) => {
+function PairBox({ id, label, kind, value, onChange, onNote, ...rest }) {
+  const names = PAIR_NAMES[kind];
+  const second = useRef(null);
+  const [pair, setPair] = useState(() => (value == null || !Number.isFinite(value) ? ["", ""] : splitPair(value, kind)));
+
+  const update = (i, raw) => {
+    /* "5'10" or "5ft10" typed straight through: the 5 jumps to inches, so drop the ' or ft that follows */
+    const text = i === 1 && kind === "height" ? raw.replace(/^\s*(?:['’′]|f(?:t|e{1,2}t?|o{1,2}t?)?)\s*/i, "") : raw;
     const next = pair.map((p, j) => (i === j ? text : p));
     setPair(next);
-    const [big, small] = next.map(toNumber);
-    onChange(big === null ? null : (big * split.per + (small ?? 0)) * split.size);
+    onNote(null);
+    onChange(readPair(next[0], next[1], kind).value);
+    /* nobody is 10 ft tall, so one digit of feet means they're done: move to inches */
+    if (i === 0 && kind === "height" && /^[4-7]$/.test(text) && text.length > pair[0].length) second.current?.focus();
   };
+
+  /* when focus leaves both boxes: 5 ft 14 in becomes 6 ft 2 in, 11.5 st becomes 11 st 7 lb */
+  const tidyUp = (e) => {
+    if (e.currentTarget.contains(e.relatedTarget)) return;
+    const r = readPair(pair[0], pair[1], kind);
+    if (!Number.isFinite(r.value) || r.value <= 0) return;
+    const next = splitPair(r.value, kind, 1);
+    if (next[0] !== pair[0] || next[1] !== pair[1]) setPair(next);
+    if (r.note) onNote(r.note);
+  };
+
   return (
-    <span className="clc-pair">
+    <span className="clc-pair" onBlur={tidyUp}>
       {[0, 1].map((i) => (
-        <NumberBox key={i} id={i ? undefined : id} unit={split.units[i]} name={`${label}, ${split.names[i]}`} value={pair[i]} onChange={(t) => update(i, t)} {...rest} />
+        <NumberBox
+          key={i} id={i ? undefined : id} inputRef={i ? second : undefined}
+          unit={names[i][0]} name={`${label}, ${names[i][1]}`} value={pair[i]} onChange={(t) => update(i, t)} {...rest}
+        />
       ))}
     </span>
   );
 }
 
-function SingleBox({ factor = 1, value, onChange, ...rest }) {
-  const [text, setText] = useState(() => (value == null ? "" : String(round1(value / factor))));
-  return (
-    <NumberBox {...rest} value={text} onChange={(t) => { setText(t); const n = toNumber(t); onChange(n === null ? null : n * factor); }} />
-  );
+function SingleBox({ kind, boxUnit, factor = 1, value, onChange, onNote, ...rest }) {
+  const [text, setText] = useState(() => (value == null || !Number.isFinite(value) ? "" : String(round1(value / factor))));
+  const change = (t) => {
+    setText(t);
+    onNote(null);
+    onChange(readEntry(t, kind, boxUnit).value);
+  };
+  /* after typing 5.10, 1.78, 154lb, 10k or 1990, show the number the sum actually uses */
+  const tidyUp = () => {
+    const r = readEntry(text, kind, boxUnit);
+    if (!Number.isFinite(r.value)) return;
+    if (r.note || !/^\d*\.?\d+$/.test(text.trim())) setText(String(round1(r.value / factor)));
+    if (r.note) onNote(r.note);
+  };
+  return <NumberBox {...rest} value={text} onChange={change} onBlur={tidyUp} />;
 }
 
-function DurationBox({ id, value, onChange, ...rest }) {
-  const [parts, setParts] = useState(() => {
-    if (value == null) return ["", "", ""];
-    const s = Math.round(value * 60);
-    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(String);
-  });
+function DurationBox({ id, value, onChange, onNote, ...rest }) {
+  const [parts, setParts] = useState(() => (value == null || !Number.isFinite(value) ? ["", "", ""] : splitDuration(value)));
   const update = (i, text) => {
     const next = parts.map((p, j) => (i === j ? text : p));
     setParts(next);
-    const [h, m, s] = next.map(toNumber);
-    onChange(h === null && m === null && s === null ? null : (h ?? 0) * 60 + (m ?? 0) + (s ?? 0) / 60);
+    onChange(readDuration(...next).value);
+  };
+  /* 90 min becomes 1 hr 30 min; 25:30 typed in one box is spread across the boxes */
+  const tidyUp = (e) => {
+    if (e.currentTarget.contains(e.relatedTarget)) return;
+    const r = readDuration(...parts);
+    if (!Number.isFinite(r.value) || r.value <= 0) return;
+    const next = splitDuration(r.value);
+    if (next.some((p, j) => p !== parts[j])) setParts(next);
   };
   return (
-    <span className="clc-pair clc-pair--three">
+    <span className="clc-pair clc-pair--three" onBlur={tidyUp}>
       {["hours", "minutes", "seconds"].map((name, i) => (
         <NumberBox key={name} id={i === 1 ? id : undefined} unit={["hr", "min", "sec"][i]} name={name} value={parts[i]} onChange={(t) => update(i, t)} {...rest} />
       ))}
@@ -98,22 +164,34 @@ function DurationBox({ id, value, onChange, ...rest }) {
   );
 }
 
-function Field({ field, value, units, error, onChange }) {
+function Field({ field, value, units, error, carried, onChange, onTouch }) {
+  const [note, setNote] = useState(null);
   const id = `clc-${field.id}`;
-  const hintId = field.hint ? `${id}-hint` : undefined;
+  const kind = kindOf(field);
+  const fits = typeof value === "number" && Number.isFinite(value) && (field.min === undefined || (value >= field.min - 0.01 && value <= field.max + 0.01));
+  const eq = fits ? equivalent(kind, value, units) : null;
+  const auto = note ? `${note}.` : eq ? `That's ${eq}.` : null;
+  const hint = carried ? `Filled in from your ${carried} result. Change it if you like.` : field.hint;
+
+  const hintId = hint ? `${id}-hint` : undefined;
+  const autoId = auto ? `${id}-auto` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
-  const common = { id, invalid: Boolean(error), describedBy };
+  const describedBy = [hintId, autoId, errorId].filter(Boolean).join(" ") || undefined;
+  const common = { id, invalid: Boolean(error), describedBy, onNote: setNote };
+  /* errors wait until the visitor leaves the question, not while they are still typing */
+  const leave = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) onTouch(); };
+
   const extras = (
     <>
-      {field.hint && <p id={hintId} className="clc-field__hint">{field.hint}</p>}
+      {hint && <p id={hintId} className={`clc-field__hint${carried ? " clc-field__hint--carried" : ""}`}>{hint}</p>}
+      {auto && <p id={autoId} className="clc-field__auto">{auto}</p>}
       {error && <p id={errorId} className="clc-field__error">{error}</p>}
     </>
   );
 
   if (field.type === "choice") {
     return (
-      <fieldset className="clc-field" aria-describedby={describedBy}>
+      <fieldset className="clc-field" aria-describedby={describedBy} onBlur={leave}>
         <legend className="clc-field__label">{field.label}</legend>
         <div className="clc-choice">
           {field.options.map(([key, label], i) => (
@@ -140,18 +218,18 @@ function Field({ field, value, units, error, onChange }) {
   } else if (field.type === "duration") {
     input = <DurationBox {...common} value={value} onChange={onChange} />;
   } else if ((units === "uk" && field.type === "weight") || (units !== "metric" && field.type === "height")) {
-    input = <PairBox key={units} {...common} label={field.label} split={SPLIT[field.type]} value={value} onChange={onChange} />;
+    input = <PairBox key={units} {...common} label={field.label} kind={field.type} value={value} onChange={onChange} />;
   } else if (units === "us" && field.type === "weight") {
-    input = <SingleBox key="us" {...common} unit="lb" factor={LB} value={value} onChange={onChange} />;
+    input = <SingleBox key="us" {...common} kind="weight" boxUnit="lb" unit="lb" factor={LB} value={value} onChange={onChange} />;
   } else if (units !== "metric" && field.type === "length") {
-    input = <SingleBox key="in" {...common} unit="in" factor={2.54} value={value} onChange={onChange} />;
+    input = <SingleBox key="in" {...common} kind="length" boxUnit="in" unit="in" factor={IN} value={value} onChange={onChange} />;
   } else {
     const unit = field.unit ?? (field.type === "weight" ? "kg" : "cm");
-    input = <SingleBox key="metric" {...common} unit={unit} value={value} onChange={onChange} />;
+    input = <SingleBox key="metric" {...common} kind={kind} boxUnit={unit} unit={unit} value={value} onChange={onChange} />;
   }
 
   return (
-    <div className="clc-field">
+    <div className="clc-field" onBlur={leave}>
       <label className="clc-field__label" htmlFor={id}>{field.label}{field.optional && <span className="clc-field__optional"> (optional)</span>}</label>
       {input}
       {extras}
@@ -160,12 +238,12 @@ function Field({ field, value, units, error, onChange }) {
 }
 
 /* ---------- Result panel ---------- */
-/* Before the result: blank, filling in, ready, then loading */
+/* Before the result: blank, filling in, then working it out */
 function Waiting({ slug, done, total, next, loading }) {
   let title = "Your result will appear here";
-  let text = total === 1 ? "Just one quick answer." : `Just ${total} quick answers.`;
+  let text = total === 1 ? "Answer one quick question. Your result shows as you type." : `Answer ${total} quick questions. Your result shows as you type.`;
   if (loading) [title, text] = ["Working it out", "Checking the numbers for you."];
-  else if (done === total) [title, text] = ["All set", "Press Calculate to see your result."];
+  else if (done === total) [title, text] = ["Nearly there", "Check the answer marked in red."];
   else if (done > 0) [title, text] = [`${done} of ${total} done`, `Next: ${next}`];
   return (
     <div className="clc-wait">
@@ -176,7 +254,7 @@ function Waiting({ slug, done, total, next, loading }) {
   );
 }
 
-function Result({ calc, result, units }) {
+function Result({ calc, result, units, stale }) {
   const [copied, setCopied] = useState(false);
   const say = (value) => show(value, units);
   const copy = async () => {
@@ -190,7 +268,8 @@ function Result({ calc, result, units }) {
     }
   };
   return (
-    <div className="clc-answer">
+    <div className={`clc-answer${stale ? " clc-answer--stale" : ""}`}>
+      {stale && <p className="clc-result__stale">Finish your answers to update this.</p>}
       <p className="clc-result__label">{result.label}</p>
       <p className={`clc-result__value${result.small || String(result.value).length > 9 ? " clc-result__value--small" : ""}`}>
         {result.value} {result.unit && <span className="clc-result__unit">{result.unit}</span>}
@@ -205,7 +284,7 @@ function Result({ calc, result, units }) {
         </dl>
       )}
       <div className="clc-result__actions">
-        <button type="button" className="clc-copy" onClick={copy}>{copied ? "Copied" : "Copy result"}</button>
+        <button type="button" className="clc-copy" onClick={copy} disabled={stale}>{copied ? "Copied" : "Copy result"}</button>
         {calc.slug === "calories" && <Link className="clc-result__link" href="/calculators/macros">Split into macros</Link>}
       </div>
     </div>
@@ -217,85 +296,122 @@ export default function Calculator({ slug }) {
   const calc = getCalculator(slug);
   const router = useRouter();
   const resultRef = useRef(null);
-  const [units, setUnits] = useState(memory.units);
+  const [units, setUnits] = useState(memory.units ?? "metric");
   const [role, setRole] = useState(memory.role);
-  const [loading, setLoading] = useState(false);
-  const [run, setRun] = useState(0); /* goes up on each Calculate, so the picture plays again */
-  const timer = useRef(null);
+  const [values, setValues] = useState(() => Object.fromEntries(calc.fields.map((f) => [f.id, startValue(f, true)])));
+  const [live, setLive] = useState(values); /* values after the visitor pauses typing */
+  const [touched, setTouched] = useState({});
   const [pressed, setPressed] = useState(false);
+  const [seen, setSeen] = useState(false); /* the first result has played its intro */
+  const [last, setLast] = useState(null); /* last good result, kept while an answer is being changed */
+  const [run, setRun] = useState(0); /* goes up so the picture plays again */
   const [resetKey, setResetKey] = useState(0);
-  const [values, setValues] = useState(() =>
-    Object.fromEntries(calc.fields.map((f) => {
-      const first = f.initial ?? null;
-      return [f.id, memory.values[f.id] ?? (first !== null && f.type === "number" ? Number(first) : first)];
-    })),
-  );
+  const [resultInView, setResultInView] = useState(true);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  /* first visit: choose units from the browser language */
+  useEffect(() => {
+    if (memory.units) return;
+    memory.units = guessUnits();
+    setUnits(memory.units);
+  }, []);
+
+  /* update the result a moment after the last key press, not on every key */
+  useEffect(() => {
+    const t = setTimeout(() => setLive(values), WAIT);
+    return () => clearTimeout(t);
+  }, [values]);
 
   const groups = GROUPS.map((g) => [g, forRole(role).filter((c) => c.group === g)]).filter(([, tools]) => tools.length);
-  const fields = calc.fields.filter((f) => !f.when || f.when(values));
   const hasUnits = calc.fields.some((f) => ["weight", "height", "length"].includes(f.type));
-
-  const set = (id, value) => {
-    memory.values[id] = value;
-    setValues((v) => ({ ...v, [id]: value }));
-  };
-  const changeUnits = (next) => {
-    memory.units = next;
-    setUnits(next);
-  };
-
-  let errors = {};
-  for (const f of fields) {
-    const v = values[f.id];
-    if (f.optional && (v === null || v === undefined)) continue;
-    const outside = f.min !== undefined && (Number.isNaN(v) || v < f.min - 0.01 || v > f.max + 0.01);
-    const notWhole = ["age", "reps", "steps"].includes(f.id) && v !== null && !Number.isInteger(v);
-    if (v === null || v === "" || outside || notWhole) errors[f.id] = notWhole && !outside ? "Enter a whole number." : f.error;
-  }
-  if (!Object.keys(errors).length) errors = calc.check?.(values) ?? {};
+  const { fields, errors } = validate(calc, values);
   const ready = Object.keys(errors).length === 0;
-  const result = pressed && ready && !loading ? calc.run(values) : null;
+  const result = useMemo(() => {
+    const check = validate(calc, live);
+    return Object.keys(check.errors).length ? null : calc.run(live);
+  }, [calc, live]);
+
+  /* a new result: pass it on to later calculators, and play the intro the first time */
+  useEffect(() => {
+    if (!result) return;
+    for (const [id, c] of Object.entries(result.carry ?? {})) {
+      memory.carried[id] = c;
+      delete memory.values[id];
+    }
+    setLast(result);
+    if (seen) return;
+    const t = setTimeout(() => { setSeen(true); setRun((n) => n + 1); }, calm() ? 150 : 700);
+    return () => clearTimeout(t);
+  }, [result, seen]);
+
+  /* on phones the result is below the form: know when it is off screen */
+  useEffect(() => {
+    const box = resultRef.current;
+    if (!box || !("IntersectionObserver" in window)) return;
+    const watch = new IntersectionObserver(([entry]) => setResultInView(entry.isIntersecting), { threshold: 0.15 });
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, []);
 
   /* progress counts only the questions that start empty */
   const needed = fields.filter((f) => f.initial === undefined && !f.optional);
   const next = needed.find((f) => errors[f.id]);
   const total = Math.max(needed.length, 1);
   const done = needed.length ? needed.filter((f) => !errors[f.id]).length : 1;
+  const shown = seen ? result ?? last : null;
+
+  const set = (id, value) => {
+    memory.values[id] = value;
+    delete memory.carried[id];
+    setValues((v) => ({ ...v, [id]: value }));
+  };
+  const touch = (id) => setTouched((t) => (t[id] ? t : { ...t, [id]: true }));
+  const changeUnits = (choice) => {
+    memory.units = choice;
+    setUnits(choice);
+  };
+
+  const toResult = () => {
+    const box = resultRef.current;
+    if (box) box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  };
 
   const submit = (e) => {
     e.preventDefault();
     setPressed(true);
+    setLive(values);
     if (!ready) {
       const first = fields.find((f) => errors[f.id]);
       document.getElementById(`clc-${first.id}`)?.focus();
       return;
     }
-    /* a short pause so the loading picture can be seen; shorter if motion is turned off */
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setLoading(true);
-    setRun((n) => n + 1);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setLoading(false);
-      /* on long forms the top of the result can be above the screen, so bring it back */
-      requestAnimationFrame(() => {
-        const box = resultRef.current;
-        if (box && box.getBoundingClientRect().top < 60) box.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-      });
-    }, calm ? 200 : 1100);
-    /* on phones the result is below the form, so bring it into view */
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
+    if (seen) setRun((n) => n + 1);
+    requestAnimationFrame(() => {
+      const top = resultRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 60 || top > window.innerHeight - 120) toResult();
+    });
+  };
+
+  /* Enter (or Next on a phone keyboard) goes to the next empty question instead of submitting */
+  const enterMovesOn = (e) => {
+    if (e.key !== "Enter" || e.target.tagName !== "INPUT" || e.target.type === "radio") return;
+    const boxes = [...e.currentTarget.querySelectorAll("input:not([type=radio]), select")];
+    const following = boxes.slice(boxes.indexOf(e.target) + 1).find((el) => el.value === "");
+    if (following) {
+      e.preventDefault();
+      following.focus();
     }
   };
+
   const clear = () => {
     memory.values = {};
-    setValues(Object.fromEntries(calc.fields.map((f) => [f.id, f.initial === undefined ? null : f.type === "number" ? Number(f.initial) : f.initial])));
+    memory.carried = {};
+    const fresh = Object.fromEntries(calc.fields.map((f) => [f.id, startValue(f, false)]));
+    setValues(fresh);
+    setLive(fresh);
+    setTouched({});
     setPressed(false);
-    setLoading(false);
-    clearTimeout(timer.current);
+    setSeen(false);
+    setLast(null);
     setResetKey((k) => k + 1);
   };
 
@@ -361,7 +477,7 @@ export default function Calculator({ slug }) {
         </header>
 
         <div className="clc-tool">
-          <form className="clc-form" onSubmit={submit} noValidate>
+          <form className="clc-form" onSubmit={submit} onKeyDown={enterMovesOn} noValidate>
             {hasUnits && (
               <fieldset className="clc-units">
                 <legend className="clc-sr">Units</legend>
@@ -374,10 +490,15 @@ export default function Calculator({ slug }) {
               </fieldset>
             )}
             {fields.map((f) => (
-              <Field key={`${f.id}-${resetKey}`} field={f} value={values[f.id]} units={units} error={pressed ? errors[f.id] : undefined} onChange={(v) => set(f.id, v)} />
+              <Field
+                key={`${f.id}-${resetKey}`} field={f} value={values[f.id]} units={units}
+                error={pressed || touched[f.id] ? errors[f.id] : undefined}
+                carried={memory.values[f.id] === undefined ? memory.carried[f.id]?.from : undefined}
+                onChange={(v) => set(f.id, v)} onTouch={() => touch(f.id)}
+              />
             ))}
             <div className="clc-form__actions">
-              <button className="clc-button" type="submit" disabled={loading}>{loading ? "Calculating…" : "Calculate"}</button>
+              <button className="clc-button" type="submit">{shown ? "See result" : "Calculate"}</button>
               <button className="clc-clear" type="button" onClick={clear}>Clear</button>
             </div>
             <p className="clc-form__private">Your answers stay on this page. We don&apos;t save or send them.</p>
@@ -385,11 +506,11 @@ export default function Calculator({ slug }) {
 
           <section className="clc-result" ref={resultRef} aria-label="Result">
             <p className="clc-sr" aria-live="polite">
-              {loading ? "Calculating" : result ? `${result.label}: ${result.value} ${result.unit}` : ""}
+              {shown && result ? `${result.label}: ${result.value} ${result.unit}` : ""}
             </p>
-            {result
-              ? <Result key={run} calc={calc} result={result} units={units} />
-              : <Waiting slug={slug} done={done} total={total} next={next?.label} loading={loading} />}
+            {shown
+              ? <Result key={run} calc={calc} result={shown} units={units} stale={!result} />
+              : <Waiting slug={slug} done={done} total={total} next={next?.label} loading={Boolean(result) || ready} />}
           </section>
         </div>
 
@@ -417,6 +538,17 @@ export default function Calculator({ slug }) {
           Run a fitness business? <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a free audit</a> of your website.
         </p>
       </div>
+
+      {/* Phones: the result is below the form, so show a peek of it at the bottom of the screen */}
+      {shown && result && !resultInView && (
+        <button type="button" className="clc-peek" onClick={toResult}>
+          <span className="clc-peek__text">
+            <span className="clc-peek__label">{result.label}</span>
+            <span className="clc-peek__value">{result.value} {result.unit}</span>
+          </span>
+          <span className="clc-peek__go" aria-hidden="true">↓</span>
+        </button>
+      )}
     </div>
   );
 }

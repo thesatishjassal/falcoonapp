@@ -28,8 +28,8 @@ const sex = {
   id: "sex", type: "choice", label: "Sex", hint: "The formula uses different numbers for each.",
   options: [["female", "Female"], ["male", "Male"]], error: "Choose one to use the right formula.",
 };
-const age = { id: "age", type: "number", label: "Age", unit: "years", min: 18, max: 100, error: "Enter an age from 18 to 100. These sums are for adults." };
-const height = { id: "height", type: "height", label: "Height", min: 120, max: 230, error: "Enter a height from 120 to 230 cm (3 ft 11 in to 7 ft 6 in)." };
+const age = { id: "age", type: "number", label: "Age", unit: "years", min: 18, max: 100, hint: "Or type the year you were born.", error: "Enter an age from 18 to 100. These sums are for adults." };
+const height = { id: "height", type: "height", label: "Height", hint: "Type it any way, like 178, 1.78 or 5'10.", min: 120, max: 230, error: "Enter a height from 120 to 230 cm (3 ft 11 in to 7 ft 6 in)." };
 const weight = { id: "weight", type: "weight", label: "Weight", min: 35, max: 300, error: "Enter a weight from 35 to 300 kg (5 st 8 lb to 47 st)." };
 const activity = {
   id: "activity", type: "select", label: "How active are you?", initial: "1.375",
@@ -97,6 +97,8 @@ export const CALCULATORS = [
           ["To build muscle", `${n0(near(keep * 1.1, 10))} a day`],
           ["Your body at rest", `${n0(near(bmr, 10))} a day`],
         ],
+        /* fills in Daily calories on the Macros calculator */
+        carry: keep >= 1200 && keep <= 6000 ? { calories: { value: near(keep, 10), from: "Daily calories" } } : undefined,
         warn: canLose ? null : "We have not shown a fat-loss target because it would be too low for your details. Speak to your GP or a dietitian before cutting calories.",
       };
     },
@@ -172,7 +174,7 @@ export const CALCULATORS = [
   {
     slug: "steps", group: "Every day", name: "Steps",
     intro: "Turn your steps into distance and calories.",
-    fields: [{ id: "steps", type: "number", label: "Steps", unit: "steps", min: 100, max: 100000, error: "Enter 100 to 100,000 steps." }, height, weight],
+    fields: [{ id: "steps", type: "number", label: "Steps", unit: "steps", min: 100, max: 100000, hint: "Typing 10k works too.", error: "Enter 100 to 100,000 steps." }, height, weight],
     run: (v) => {
       const km = (v.steps * v.height * 0.414) / 100000;
       return { label: "You walked about", value: n1(km), unit: "km", picture: { type: "path", from: "Start", to: `${n1(km)} km`, caption: `${n0(v.steps)} steps` }, rows: [["In miles", n1(km / 1.609344)], ["Calories burned", `about ${n0(near((3.8 * v.weight * v.steps) / 6000, 5))}`], ["Walking time", `about ${n0(v.steps / 100)} min`]] };
@@ -213,6 +215,8 @@ export const CALCULATORS = [
       const weekly = level === 2 ? 75 : 150;
       return {
         label: "You burned about", value: n0(near(perMin * v.minutes, 5)), unit: "calories",
+        /* fills in exercise minutes on the Water calculator */
+        carry: v.minutes <= 300 ? { exercise: { value: v.minutes, from: "Calories burned" } } : undefined,
         picture: { type: "flames", level, caption: ["Light activity", "Moderate activity", "Vigorous activity"][level] },
         rows: [
           ["Every 10 minutes", `about ${n0(perMin * 10)}`], ["Above resting", `about ${n0(near(((met - 1) * v.weight * v.minutes) / 60, 5))}`],
@@ -264,8 +268,10 @@ export const CALCULATORS = [
     intro: "Your pace per km and mile, and times for other races.",
     fields: [
       { id: "distance", type: "select", label: "Distance", initial: "5", options: [["1.609344", "1 mile"], ["5", "5 km"], ["10", "10 km"], ["21.0975", "Half marathon"], ["42.195", "Marathon"]] },
-      { id: "time", type: "duration", label: "Your time", min: 2, max: 1440, error: "Enter your time, for example 25 minutes." },
+      { id: "time", type: "duration", label: "Your time", min: 2, max: 1440, hint: "You can also type it in one box, like 25:30 or 1:45:00.", error: "Enter your time, for example 25 minutes." },
     ],
+    /* catches 1:45 typed for a half marathon, which reads as 1 min 45 sec */
+    check: (v) => (v.time / Number(v.distance) < 2.6 ? { time: "That is faster than the world record. For hours, type it like 1:45:00." } : null),
     run: (v) => {
       const d = Number(v.distance), pace = v.time / d;
       const others = [[5, "5 km"], [10, "10 km"], [21.0975, "Half marathon"], [42.195, "Marathon"]].filter(([x]) => x !== d);
@@ -347,7 +353,9 @@ export const CALCULATORS = [
         ? 495 / (1.0324 - 0.19077 * L(v.waist - v.neck) + 0.15456 * L(v.height)) - 450
         : 495 / (1.29579 - 0.35004 * L(v.waist + v.hip - v.neck) + 0.221 * L(v.height)) - 450;
       if (!(bf >= 3 && bf <= 65)) return { label: "We could not estimate this", value: "Check sizes", unit: "", warn: "These measurements give a result that isn't realistic. Measure again and keep the tape level." };
-      return { label: "Estimated body fat", value: n1(bf), unit: "%", picture: { type: "dots", value: Math.round(bf), caption: `About ${Math.round(bf)} in every 100` }, rows: [["Likely range", `${n0(Math.max(bf - 4, 2))} to ${n0(bf + 4)}%`]] };
+      /* fills in the optional body fat question on Daily calories */
+      const carry = bf >= 5 && bf <= 60 ? { bodyFat: { value: Math.round(bf * 10) / 10, from: "Body fat" } } : undefined;
+      return { carry, label: "Estimated body fat", value: n1(bf), unit: "%", picture: { type: "dots", value: Math.round(bf), caption: `About ${Math.round(bf)} in every 100` }, rows: [["Likely range", `${n0(Math.max(bf - 4, 2))} to ${n0(bf + 4)}%`]] };
     },
     how: "Uses the US Navy tape method, which is usually within 3 to 4 points of a proper scan. Use it to follow your own change over time.",
     sources: [["US Navy body fat equations, Hodgdon and Beckett (1984)"]],

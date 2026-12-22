@@ -3,28 +3,24 @@ import "./sales.css";
 import ProgrammeHero from "./ProgrammeHero";
 import { PhotoStory, PhotoCards } from "./PrgPhotos";
 import SvMotion from "./SvMotion";
+import { BUY, checkoutHref } from "../checkout/plans";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {
   title: "Sell Fitness Programmes Online | Falcoon",
   description:
-    "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £499 one-time.",
+    "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
 };
 
 /* ------------------------------------------------------------------ */
 /* THE TWO ACTIONS                                                     */
 /* Book a call: your free strategy call.                               */
-/* Buy now: hero buttons scroll to pricing; each plan's button opens   */
-/* its Stripe Payment Link. Until a link is added, it opens the call   */
-/* booking page instead, so no button is ever dead.                    */
+/* Buy now: hero buttons scroll to pricing. Each plan's button opens   */
+/* /checkout with this product and that plan already chosen.           */
+/* Checkout prices are set in app/checkout/plans.js.                   */
 /* ------------------------------------------------------------------ */
 const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const BUY_LINKS = {
-  programme: "", // Stripe Payment Link: Programme Launch, £499 one-time
-  system: "", //    Stripe Payment Link: Client System Launch, £699 one-time
-};
-/* Your Care price, e.g. "£79/month". Leave empty to hide the price. */
-const CARE_PRICE = "";
+const PRODUCT_ID = "programmes";
 
 /* ------------------------------------------------------------------ */
 /* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
@@ -77,7 +73,7 @@ function CtaPair({ dark = false, center = false }) {
   return (
     <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
       <a className="sp-btn sp-btn--buy" href="#pricing">
-        <Icon name="card" size={18} /> Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
+        <Icon name="card" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
       <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
         <Icon name="phone" size={18} /> Book a free call
@@ -148,12 +144,12 @@ const JOURNEY = [
 const INCLUDED = [
   ["page", "Landing page", "One page for your programme, with one clear button."],
   ["pen", "Offer positioning", "Who it's for, what they get and what it costs."],
-  ["dm", "WhatsApp replies", "Instant answers, day and night (Client System)."],
+  ["dm", "WhatsApp replies", "Instant answers, day and night."],
   ["qualify", "Qualifying questions", "Goals, experience and availability, before any call."],
   ["calendar", "Call booking", "With reminders 24 hours and 2 hours before."],
-  ["refresh", "Quiet-lead follow-ups", "Up to 3 nudges, then it stops (Client System)."],
-  ["card", "Programme checkout", "One-off or monthly payments (Client System)."],
-  ["wave", "Welcome onboarding", "Welcome, access and check-in times (Client System)."],
+  ["refresh", "Quiet-lead follow-ups", "Up to 3 nudges, then it stops."],
+  ["card", "Programme checkout", "One-off or monthly payments."],
+  ["wave", "Welcome onboarding", "Welcome, access and check-in times."],
   ["table", "Lead tracker", "Every lead, call and new client in one sheet."],
   ["play", "Handover video", "A short walkthrough and a one-page guide."],
 ];
@@ -168,40 +164,55 @@ const SAFEGUARDS = [
 ];
 
 const PROCESS = [
-  ["card", "Buy now or book a call", "Pick your launch online, or talk it through with us on a free call first."],
+  ["card", ...BUY.step],
   ["form", "Do 3 small things", "Fill in one form, verify Stripe on your phone and forward one WhatsApp code. About 20 minutes, no meetings."],
   ["rocket", "Approve and go live", "We build and test every path: new lead, qualified, booked, no-show, paid. You approve the preview, then it goes live."],
 ];
 
-/* Two builds. Care is an optional monthly add-on to either. */
+/* Founding offer: the struck-through price is what you will
+   really charge after the first 5 customers. When they are sold, set
+   active to false and raise the prices in PLANS (price and bill), FAQ and
+   app/checkout/plans.js. */
+const FOUNDING = {
+  active: true,
+  text: "Introductory offer for our first 5 customers. After that, new customers pay the higher price shown. You keep your £99 page care price for 12 months.",
+};
+
+/* was = price after the offer, shown struck through during the founding offer.
+   price + unit = the big price. monthly = the line under it.
+   bill = the breakdown: what is paid once and what is paid monthly.
+   cta: "buy" = Buy now (opens /checkout), "call" = Book a free call. */
 const PLANS = [
   {
-    id: "programme", name: "Programme Launch", tagline: "A clear page that books calls.", price: "£499", unit: "one-time", badge: "Start here",
-    features: ["Landing page for your programme", "Offer positioning, written for you", "Qualifying questions", "Call booking with reminders", "Lead tracker and handover video"],
-    note: "No WhatsApp automation. You reply to messages yourself.",
+    id: "solo", name: "Solo", tagline: "Your programme page, built and looked after.", was: "£149", price: "£99", unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
+    bill: [["Pay once", "£0"], ["Page care", "£99 a month"]],
+    features: ["Landing page for your programme", "Your offer written in plain words", "WhatsApp replies and follow-ups", "Call booking with reminders", "Checkout: card or Direct Debit", "Hosting, domain and email included", "Page edits every month (30 minutes)"],
+    note: "3-month minimum, then month to month.",
   },
   {
-    id: "system", name: "Client System Launch", tagline: "The full follower-to-client system.", price: "£699", unit: "one-time", badge: "Full system", popular: true,
-    features: ["Everything in Programme Launch", "WhatsApp replies, day and night", "Follow-ups for quiet leads", "Programme checkout: card or Direct Debit", "Welcome onboarding for new clients"],
-    note: "WhatsApp messages are charged by Meta, a few pence each.",
+    id: "ads", name: "Solo + Ads", tagline: "Your programme page, plus ads to bring people to it.", was: "£499", price: "£349", unit: "one-time", monthly: "then from £198 a month", badge: "Get more enquiries", popular: true, cta: "buy",
+    bill: [["Pay once: ads setup", "£349"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
+    features: ["Everything in Solo", "Facebook and Google Ads set up for you", "Ads checked and improved every month", "Monthly report on your ads and leads"],
+    note: "Ad budget is extra. 3-month minimum, then month to month.",
+  },
+  {
+    id: "complete", name: "Complete", tagline: "Sell programmes, products and consultations.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £198 a month", badge: "All 3 pages", cta: "buy",
+    bill: [["Pay once: development and ads setup", "£499"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
+    features: ["Everything in Solo + Ads", "Landing page for your digital product", "Booking page for your consultations", "Page care covers all 3 pages"],
+    note: "Ad budget is extra. 3-month minimum, then month to month.",
   },
 ];
 
-const CARE = {
-  title: "Add Care (optional)",
-  text: "We run it all each month: Google Workspace email and login, hosting and domain renewal, Make.com automations, monitoring, fixes and edits, and a monthly leads and sales report.",
-};
-
 const PLAN_EXTRAS = [
-  ["chart", "Want ads? Meta and Google Ads setup is £149 one-time. Your ad budget is paid directly to Meta or Google."],
-  ["card", "Fixed prices in GBP. No hidden fees."],
+  ["chart", "Your ad budget is separate. You choose it and pay Facebook or Google directly."],
+  ["card", "Fixed prices in GBP, before VAT. No hidden fees."],
 ];
 
 const DIRECT_COSTS = [
   ["Card or Direct Debit fees", "about 1.5% + 20p", "About £3.94 on a £249 monthly payment."],
   ["Calendly Standard", "about $12/month", "Only if you charge for calls. Free discovery calls don't need it."],
   ["WhatsApp messages", "pennies each", "Paid to Meta. Follow-ups cost a little more than reminders."],
-  ["Ad budget", "you choose", "Only if you run ads. Paid to Meta or Google."],
+  ["Ad budget", "you choose", "Only on Solo + Ads and Complete. Paid straight to Facebook or Google."],
 ];
 
 const PROMISES = [
@@ -211,14 +222,16 @@ const PROMISES = [
 ];
 
 const FAQ = [
-  ["Buy now or book a call: which should I choose?", "If you already know whether you want the page and booking only, or the full WhatsApp system, Buy now and we'll send your setup form straight away. If you're not sure, book the free call. There's no obligation."],
-  ["Is £499 a monthly fee?", "No. Programme Launch is £499 one-time and Client System Launch is £699 one-time. Care plans are optional and cover running everything each month."],
-  ["Programme Launch or Client System Launch?", "Programme Launch gives you the page, offer, qualifying questions, call booking and a lead tracker. Client System Launch adds WhatsApp replies, follow-ups for quiet leads, programme checkout and welcome onboarding."],
-  ["Is WhatsApp automation included?", "Yes, in Client System Launch. Messages are charged by Meta at a few pence each, paid by you."],
+  BUY.faq,
+  ["What do I pay once, and what do I pay monthly?", "You pay once for building: £349 for ads setup, or £499 for your product and consultation pages plus ads setup. Solo has nothing to pay upfront. You pay monthly for running it: £99 for page care, and £99 for each ad platform we manage."],
+  ["What will my first bill be?", "Solo is £99. Solo + Ads is £448: £349 setup plus your first £99 of page care. Complete is £598: £499 plus £99. Once your ads are live, you pay £198 a month with one ad platform, or £297 with both Facebook and Google. Prices are before VAT, and your ad budget is separate."],
+  ["Can I stop the ads and keep my page?", "Yes. After the 3-month minimum you can stop ads management at any time and keep your page for £99 a month."],
+  ["Which plan do I need?", "Choose Solo if you already get enquiries and need a system that replies, books calls and takes payment. Choose Solo + Ads if you want more people to find you. Choose Complete if you also sell a digital product and consultations."],
+  ["Is WhatsApp automation included?", "Yes, in every plan. Messages are charged by Meta at a few pence each, paid by you."],
   ["Can you promise a number of clients?", "No. Results depend on your offer, your traffic and how you follow up. We build the system that makes every lead easier to convert."],
   ["Can I sell monthly programmes?", "Yes. Clients can pay monthly by card or Direct Debit. Checkout shows the price, terms and how to cancel, and failed payments get a friendly update link."],
   ["Do I need to be technical?", "No. We set up a new login for you and connect every tool. You fill in one form, verify Stripe on your phone and forward one WhatsApp code."],
-  ["Do I need to pay for other tools?", "Card or Direct Debit fees on each payment, WhatsApp messages if you use them, and Calendly Standard only if you charge for calls. With Care, everything else is in your one monthly bill."],
+  ["Do I need to pay for other tools?", "Card or Direct Debit fees on each payment, WhatsApp messages if you use them, and Calendly Standard only if you charge for calls. If you run ads, you also pay your ad budget. Everything else is in your monthly page care."],
 ];
 
 /* Add real quotes as you get them; the section only appears once this
@@ -227,7 +240,7 @@ const TESTIMONIALS = [
   // { quote: "…", name: "Sam", role: "Online coach, Bristol" },
 ];
 
-const buyHref = (id) => BUY_LINKS[id] || BOOK_URL;
+const buyHref = (id) => checkoutHref(PRODUCT_ID, id);
 
 /* ------------------------------------------------------------------ */
 
@@ -312,7 +325,7 @@ export default function SellFitnessProgrammesPage() {
           <PhotoStory
             photo="session"
             title="You're mid-session. Your leads still get a reply."
-            text="With Client System Launch, WhatsApp answers while you coach."
+            text="WhatsApp answers while you coach."
             points={["Common questions answered", "Goals and availability asked", "Good fits book a call"]}
           />
 
@@ -461,7 +474,7 @@ export default function SellFitnessProgrammesPage() {
             tall
             photo="client"
             title="They join. You start coaching."
-            text="With Client System Launch, new clients are set up for you, all online."
+            text="New clients are set up for you, all online."
             points={["Monthly payment by card or Direct Debit", "Welcome message and access sent", "Check-in times shared"]}
           />
           <div className="sp-safe" id="safeguards">
@@ -508,18 +521,36 @@ export default function SellFitnessProgrammesPage() {
       <section className="prg-sec sp-sec sp-pricing" id="pricing" aria-labelledby="pricing-title">
         <div className="prg-c">
           <Head id="pricing-title" label="07 · Pricing"
-            title={<>One fixed price. <em>Yours to keep.</em></>}
-            lead="Pay once for the build. Add monthly Care only if you want us to run it." />
+            title={<>Three plans. <em>Pick what you need.</em></>}
+            lead="Building is paid once. Running it is paid monthly. You see both prices before you start." />
 
-          <div className="sp-plans sp-plans--two">
+          {FOUNDING.active && (
+            <p className="sp-founding" style={{ textAlign: "center", fontWeight: 600, margin: "0 auto 28px", maxWidth: 720 }}>{FOUNDING.text}</p>
+          )}
+
+          <div className="sp-plans">
             {PLANS.map((p, i) => (
               <article key={p.id} className={`sp-plan${p.popular ? " sp-plan--pop" : ""}`} aria-labelledby={`plan-${p.id}`} data-sv style={{ "--i": i }}>
                 {p.badge && <span className="sp-plan__badge">{p.badge}</span>}
                 <h3 className="sp-plan__name" id={`plan-${p.id}`}>{p.name}</h3>
                 <p className="sp-plan__tag">{p.tagline}</p>
                 <p className="sp-plan__price">
+                  {FOUNDING.active && p.was && (
+                    <span style={{ display: "block", fontSize: 15, opacity: 0.75 }}>
+                      Price after this offer <s>{p.was}</s>
+                    </span>
+                  )}
                   <b>{p.price}</b> <span>{p.unit}</span>
+                  {p.monthly && <span className="sp-plan__mo" style={{ display: "block" }}>{p.monthly}</span>}
                 </p>
+                <dl style={{ margin: "0 0 18px", padding: "10px 0", borderTop: "1px solid rgba(128,128,128,.3)", borderBottom: "1px solid rgba(128,128,128,.3)", fontSize: 15 }}>
+                  {p.bill.map(([what, cost]) => (
+                    <div key={what} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
+                      <dt>{what}</dt>
+                      <dd style={{ margin: 0, fontWeight: 700, textAlign: "right" }}>{cost}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <ul className="sp-plan__feat">
                   {p.features.map((f) => (
                     <li key={f}><Icon name="check" size={17} />{f}</li>
@@ -527,22 +558,21 @@ export default function SellFitnessProgrammesPage() {
                 </ul>
                 <p className="sp-plan__note">{p.note}</p>
                 <div className="sp-plan__actions">
-                  <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}
-                    {...(BUY_LINKS[p.id] ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                    Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
-                  </a>
-                  <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                  {p.cta === "buy" ? (
+                    <>
+                      <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}>
+                        {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                      </a>
+                      <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                    </>
+                  ) : (
+                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+                      Book a free call <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
-          </div>
-
-          <div className="sp-care" data-sv>
-            <span className="sp-care__icon"><Icon name="heart" size={24} /></span>
-            <div className="sp-care__body">
-              <b className="sp-care__title">{CARE.title}{CARE_PRICE && <span className="sp-care__price">{CARE_PRICE}</span>}</b>
-              <p className="sp-care__text">{CARE.text}</p>
-            </div>
           </div>
 
           <ul className="sp-extras">
@@ -609,7 +639,7 @@ export default function SellFitnessProgrammesPage() {
         <div className="prg-c sp-final__in">
           <span className="sp-final__icon" aria-hidden="true"><Icon name="users" size={30} /></span>
           <h2 className="sp-final__title" id="cta-title">Let&apos;s build your <em>client system.</em></h2>
-          <p className="sp-final__lead">Buy now and get your setup form today, or book a free call and we&apos;ll recommend the right launch and map out your page, offer and follow-ups.</p>
+          <p className="sp-final__lead">{BUY.final}, or book a free call and we&apos;ll recommend the right plan and map out your page, offer and follow-ups.</p>
           <CtaPair dark center />
           <p className="sp-final__team">Built and looked after by the Falcoon team. <a href="/team">Meet the people behind it</a></p>
         </div>
@@ -621,7 +651,7 @@ export default function SellFitnessProgrammesPage() {
           <Icon name="phone" size={20} /><span>Free call</span>
         </a>
         <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">
-          Buy now · from £499 <span className="sp-btn__arrow" aria-hidden="true">→</span>
+          See plans · from £99 <span className="sp-btn__arrow" aria-hidden="true">→</span>
         </a>
       </nav>
     </div>

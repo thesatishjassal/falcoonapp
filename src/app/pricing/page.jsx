@@ -1,17 +1,4 @@
-import {
-  CHECKED,
-  VAT_NOTE,
-  SERVICES,
-  CARES,
-  CARE_WITHOUT_WORKSPACE,
-  ANNUAL,
-  MIN_TERM_MONTHS,
-  ADS,
-  MIN_BUILD,
-  PAYMENT_FEES,
-  TOOL_COSTS,
-  gbp,
-} from "../components/falcoon-pricing";
+import { CHECKED, VAT_NOTE, SERVICES, PAYMENT_FEES, gbp } from "../components/falcoon-pricing";
 import "./pricing-v2.css";
 import "./pricing-extra.css";
 import { PhotoStory, ProductPhoto } from "./PricingPhotos";
@@ -19,18 +6,39 @@ import { dmSans, fraunces } from "./fonts";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
-const CARE = CARES.find((c) => c.id === "care");
-const GROWTH = CARES.find((c) => c.id === "growth");
-const MAX_BUILD = Math.max(...SERVICES.flatMap((s) => s.builds.map((b) => b.price)));
+// The one Falcoon plan. Change the price, term or features here only.
+const PLAN = {
+  name: "Falcoon plan",
+  monthly: 99,
+  minMonths: 3,
+  // Paste your £99/month subscription payment link here.
+  // While this is empty, every main button books a free call instead.
+  paymentLink: "",
+  features: [
+    "Booking page, built for you",
+    "Payments into your own account",
+    "Automatic booking reminders",
+    "Lead follow-up",
+    "Your own dashboard",
+    "Domain and hosting",
+    "Small edits",
+    "Monthly report of leads, bookings and money taken",
+  ],
+};
+const PRICE = gbp(PLAN.monthly);
+const MIN_TOTAL = gbp(PLAN.monthly * PLAN.minMonths);
+const BUY = PLAN.paymentLink
+  ? { href: PLAN.paymentLink, label: `Start for ${PRICE}/month` }
+  : { href: CALENDLY, label: "Book a free call to start" };
 
-const DESCRIPTION = `Done-for-you funnels for UK counsellors, fitness coaches and programme creators. Builds from ${gbp(MIN_BUILD)} one-time, optional Care from ${gbp(CARE.monthly)} a month, and every other cost shown up front.`;
+const DESCRIPTION = `Done-for-you funnels for UK counsellors, fitness coaches and programme creators. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
 
 export const metadata = {
-  title: `Pricing from ${gbp(MIN_BUILD)} | Falcoon`,
+  title: `Pricing: ${PRICE} a month | Falcoon`,
   description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: `Falcoon Pricing: Funnels from ${gbp(MIN_BUILD)} One-Time`,
+    title: `Falcoon Pricing: ${PRICE} a Month, No Setup Fee`,
     description: DESCRIPTION,
     url: "/pricing",
     locale: "en_GB",
@@ -41,28 +49,24 @@ export const metadata = {
 
 const FAQS = [
   {
-    q: `Is ${gbp(MIN_BUILD)} a monthly fee?`,
-    a: `No. Every build is a one-time payment: ${gbp(MIN_BUILD)} or ${gbp(MAX_BUILD)} depending on the package. Care plans are optional and cover running everything each month.`,
+    q: `Is there anything to pay on top of ${PRICE} a month?`,
+    a: "There are no setup or service fees from Falcoon. Your payment provider takes its own fee on each payment you receive, and if you run ads, you pay for the ad spend.",
   },
   {
     q: "Which product do I need?",
     a: "Counsellors and coaches selling sessions need Sell Consultations. Choose Sell Fitness Products for plans, ebooks or supplements, and Sell Fitness Programmes if you sell coaching through discovery calls.",
   },
   {
-    q: "Buy now or book a call: which should I choose?",
-    a: "If you know which product and package you want, press Buy now and you'll get your setup form straight away. If you're not sure, book the free call. There's no obligation.",
+    q: `What does the ${PRICE} plan include?`,
+    a: "Your booking page, payments into your own account, reminders, lead follow-up, a dashboard, domain, hosting, small edits and a monthly report of leads, bookings and money taken.",
   },
   {
-    q: `What do Care (${gbp(CARE.monthly)}) and Growth Care (${gbp(GROWTH.monthly)}) include?`,
-    a: `Care covers Google Workspace email, hosting, domain renewal, Make.com automations, monitoring, fixes, 30 minutes of edits a month and a monthly report. Growth Care adds 2 hours of edits, new pages or products as you grow, and a regular funnel review. Both have a ${MIN_TERM_MONTHS}-month minimum, then run month to month.`,
+    q: "How long is the minimum term?",
+    a: `${PLAN.minMonths} months, so the minimum total is ${MIN_TOTAL}. After that it runs month to month.`,
   },
   {
-    q: "What if I don't take Care?",
-    a: "You get the full build and a handover video, then you run the tools yourself and pay hosting, domain, email and Make.com directly to those companies.",
-  },
-  {
-    q: "Is there a discount for paying yearly?",
-    a: `Yes. Pay a year of Care upfront and get ${gbp(ANNUAL.saving)} off the build, plus 12 months of Care for the price of ${ANNUAL.monthsPaid}.`,
+    q: "How quickly will I be live?",
+    a: "Within 48 hours of you sending us your completed setup form.",
   },
   { q: "Do prices include VAT?", a: VAT_NOTE },
   {
@@ -81,27 +85,18 @@ const jsonLd = {
       areaServed: { "@type": "Country", name: "United Kingdom" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Falcoon packages (GBP)",
+        name: "Falcoon plan (GBP)",
         itemListElement: [
-          ...SERVICES.flatMap((s) =>
-            s.builds.map((b) => ({
-              "@type": "Offer",
-              name: `${b.name} (${s.name})`,
-              price: String(b.price),
-              priceCurrency: "GBP",
-            })),
-          ),
-          ...CARES.filter((c) => c.monthly > 0).map((c) => ({
+          {
             "@type": "Offer",
-            name: c.name,
+            name: PLAN.name,
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: String(c.monthly),
+              price: String(PLAN.monthly),
               priceCurrency: "GBP",
               unitText: "MONTH",
             },
-          })),
-          { "@type": "Offer", name: ADS.name, price: String(ADS.price), priceCurrency: "GBP" },
+          },
         ],
       },
     },
@@ -142,31 +137,31 @@ export default function PricingPage() {
             Know your cost <em>before you ask.</em>
           </h1>
           <p className="pv-lead">
-            One fixed build price, optional monthly Care, and every other cost shown up front. {VAT_NOTE}
+            One plan at {PRICE} a month, with no setup or service fees. {VAT_NOTE}
           </p>
           <ol className="pv-glance">
             <li>
               <span className="pv-pnum" aria-hidden="true">1</span>
               <div>
-                <h2>Build</h2>
-                <p className="pv-big">{gbp(MIN_BUILD)} or {gbp(MAX_BUILD)}</p>
-                <p>One-time, depending on the package.</p>
+                <h2>Monthly</h2>
+                <p className="pv-big">{PRICE}</p>
+                <p>One plan. The same price for every product.</p>
               </div>
             </li>
             <li>
               <span className="pv-pnum" aria-hidden="true">2</span>
               <div>
-                <h2>Monthly Care</h2>
-                <p className="pv-big">{gbp(CARE.monthly)} or {gbp(GROWTH.monthly)}</p>
-                <p>Optional. We run and look after everything.</p>
+                <h2>Setup</h2>
+                <p className="pv-big">{gbp(0)}</p>
+                <p>No setup or service fees.</p>
               </div>
             </li>
             <li>
               <span className="pv-pnum" aria-hidden="true">3</span>
               <div>
-                <h2>Extras</h2>
-                <p className="pv-big">{gbp(ADS.price)}</p>
-                <p>Ads setup, if you want it. Pay a year of Care upfront and save {gbp(ANNUAL.saving)}.</p>
+                <h2>Minimum term</h2>
+                <p className="pv-big">{PLAN.minMonths} months</p>
+                <p>{MIN_TOTAL} minimum total, then month to month.</p>
               </div>
             </li>
           </ol>
@@ -183,8 +178,8 @@ export default function PricingPage() {
         <div className="pv-c">
           <div className="pv-head pv-center">
             <p className="pv-label">Products</p>
-            <h2 id="pv-pk-h">Pick your product. <em>One fixed price.</em></h2>
-            <p className="pv-lead">Everything a funnel needs is already inside each build. Buy now, or open the product to see how it works.</p>
+            <h2 id="pv-pk-h">Pick your product. <em>One simple price.</em></h2>
+            <p className="pv-lead">Every product is {PRICE} a month with everything included. Open one to see how it works.</p>
           </div>
           <p className="pv-swipe" aria-hidden="true">Swipe to compare <span>→</span></p>
           <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Products, scroll sideways on small screens">
@@ -193,19 +188,15 @@ export default function PricingPage() {
                 <ProductPhoto id={s.id} />
                 <p className="pv-for">{s.for}</p>
                 <h3 id={`pv-s-${s.id}`}>{s.name}</h3>
-                {s.builds.map((b) => (
-                  <div className="pv-build" key={b.id}>
-                    <p className="pv-build-top">
-                      <b>{b.name}</b>
-                      <span>{gbp(b.price)} <small>one-time</small></span>
-                    </p>
-                    <ul>{b.points.map((p) => <li key={p}><Tick />{p}</li>)}</ul>
-                  </div>
-                ))}
+                <div className="pv-build">
+                  <p className="pv-build-top">
+                    <b>{PLAN.name}</b>
+                    <span>{PRICE} <small>/month</small></span>
+                  </p>
+                </div>
                 <div className="pvx-actions">
-                  {/* Buy now goes to the product page's plans, where the payment links live */}
-                  <a className="pv-btn pv-btn-gold pvx-buy" href={`${s.href}#pricing`}>
-                    Buy now <span aria-hidden="true">→</span>
+                  <a className="pv-btn pv-btn-gold pvx-buy" href={BUY.href} target="_blank" rel="noopener noreferrer">
+                    {BUY.label} <span aria-hidden="true">→</span>
                   </a>
                   <a className="pv-link" href={s.href}>View product <span aria-hidden="true">→</span></a>
                 </div>
@@ -215,39 +206,28 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* CARE */}
+      {/* THE PLAN (old #care links land here too) */}
       <section className="pv-sec" id="care" aria-labelledby="pv-care-h">
         <div className="pv-c">
           <div className="pv-head pv-center">
-            <p className="pv-label">Monthly Care</p>
-            <h2 id="pv-care-h">One bill. <em>Zero tech.</em></h2>
-            <p className="pv-lead">Optional, the same on every product. {MIN_TERM_MONTHS}-month minimum, then month to month.</p>
+            <p className="pv-label">What&apos;s included</p>
+            <h2 id="pv-care-h">One plan. <em>Zero tech.</em></h2>
+            <p className="pv-lead">No setup fee. {PLAN.minMonths}-month minimum ({MIN_TOTAL} total), then month to month.</p>
           </div>
-          <div className="pv-cares">
-            {CARES.map((c) => (
-              <article key={c.id} className={`pv-care${c.popular ? " pv-care-pop" : ""}`} aria-labelledby={`pv-c-${c.id}`}>
-                {c.popular && <span className="pv-pop">Most popular</span>}
-                <h3 id={`pv-c-${c.id}`}>{c.name}</h3>
-                <p className="pv-care-price">{c.monthly ? <>{gbp(c.monthly)}<small>/month</small></> : "£0"}</p>
-                {c.features.length ? (
-                  <ul>{c.features.map((f) => <li key={f}><Tick />{f}</li>)}</ul>
-                ) : (
-                  <p className="pv-care-note">{c.note}</p>
-                )}
-              </article>
-            ))}
+          <div className="pv-cares" style={{ display: "grid", gridTemplateColumns: "minmax(0, 520px)", justifyContent: "center" }}>
+            <article className="pv-care pv-care-pop" aria-labelledby="pv-plan-h">
+              <h3 id="pv-plan-h">{PLAN.name}</h3>
+              <p className="pv-care-price">{PRICE}<small>/month</small></p>
+              <ul>{PLAN.features.map((f) => <li key={f}><Tick />{f}</li>)}</ul>
+            </article>
           </div>
-          <ul className="pv-terms">
-            <li>Pay a year upfront: {gbp(ANNUAL.saving)} off the build and 12 months of Care for the price of {ANNUAL.monthsPaid}.</li>
-            <li>Already pay for Google Workspace? Care is {gbp(CARE_WITHOUT_WORKSPACE)}/month.</li>
-          </ul>
 
           <PhotoStory
             gap
             photo="care"
             title="Never think about the tech."
-            text="With Care, we look after everything each month."
-            points={["Hosting, domain and email in one bill", "Monitoring and fixes included", "Edits every month"]}
+            text="We build your funnel and look after it every month."
+            points={["Domain and hosting in one bill", "Small edits included", "A clear report every month"]}
           />
 
           {/* Third-party costs: folded away, one tap to open */}
@@ -255,7 +235,7 @@ export default function PricingPage() {
             <summary className="pvx-costs-q">
               <span>
                 <b>Are there any other costs?</b>
-                <small>Payment fees and tools, billed to you directly. UK rates, checked {CHECKED}.</small>
+                <small>Payment fees, and ad spend if you run ads. UK rates, checked {CHECKED}.</small>
               </span>
             </summary>
             <div className="pvx-costs-body">
@@ -271,14 +251,8 @@ export default function PricingPage() {
                 </dl>
               </div>
               <div>
-                <h3>Tools</h3>
-                <dl className="pvx-ledger">
-                  {TOOL_COSTS.map((t) => (
-                    <div key={t.name}>
-                      <dt>{t.name}<small>{t.cost}</small></dt>
-                    </div>
-                  ))}
-                </dl>
+                <h3>Ads</h3>
+                <p>Optional. Ad spend is not included in the plan.</p>
               </div>
             </div>
             <p className="pvx-costs-note">These companies bill you directly, never through Falcoon. Rates change, so confirm them with each provider before you set your own prices.</p>
@@ -305,7 +279,7 @@ export default function PricingPage() {
       <section className="pvx-final" aria-labelledby="pvx-final-h">
         <div className="pv-c pvx-final-in">
           <h2 id="pvx-final-h">Ready when <em>you are.</em></h2>
-          <p>Pick your product and buy today, or book a free call and we&apos;ll recommend the right package.</p>
+          <p>One plan, {PRICE} a month. Pick your product, or book a free call and we&apos;ll help you choose.</p>
           <div className="pvx-final-ctas">
             <a className="pv-btn pv-btn-gold" href="#packages">Choose your product <span aria-hidden="true">→</span></a>
             <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
@@ -315,7 +289,7 @@ export default function PricingPage() {
 
       {/* Mobile sticky bar */}
       <nav className="pv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>Free call</b><span>No obligation</span></a>
+        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free call</span></a>
         <a className="pv-btn pv-btn-gold" href="#packages">Choose product <span aria-hidden="true">→</span></a>
       </nav>
     </div>

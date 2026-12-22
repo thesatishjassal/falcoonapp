@@ -4,29 +4,25 @@ import "./sales.css";
 import ProductHero from "./ProductHero";
 import { PhotoStory, PhotoCards } from "./SfpPhotos";
 import SvMotion from "./SvMotion";
+import { BUY, checkoutHref } from "../checkout/plans";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {
-  title: "Sell Fitness Products Online | Store and Checkout | Falcoon",
+  title: "Sell Digital Fitness Products Online | Falcoon",
   description:
-    "Sell supplements, plans and digital fitness products 24/7. Falcoon builds your checkout, instant delivery and upsells for UK fitness coaches. From £499 one-time.",
+    "Sell training plans, ebooks and recipe books 24/7. Falcoon builds your sales page, checkout and instant delivery for UK fitness coaches. From £99 a month.",
 };
 
 /* ------------------------------------------------------------------ */
 /* THE TWO ACTIONS                                                     */
 /* Book a call: your free strategy call.                               */
-/* Buy now: hero buttons scroll to pricing; each plan's button opens   */
-/* its Stripe Payment Link. Until a link is added, it opens the call   */
-/* booking page instead, so no button is ever dead.                    */
+/* Buy now: hero buttons scroll to pricing. Each plan's button opens   */
+/* /checkout with this product and that plan already chosen.           */
+/* Checkout prices are set in app/checkout/plans.js.                   */
 /* ------------------------------------------------------------------ */
 const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const BUY_LINKS = {
-  digital: "", // Stripe Payment Link: Digital Launch, £499 one-time
-  store: "", //   Stripe Payment Link: Store Launch, £699 one-time
-};
-/* Your Care price, e.g. "£49/month". Leave empty to hide the price. */
-const CARE_PRICE = "";
+const PRODUCT_ID = "products";
 
 /* ------------------------------------------------------------------ */
 /* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
@@ -74,7 +70,7 @@ function CtaPair({ dark = false, center = false }) {
   return (
     <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
       <a className="sp-btn sp-btn--buy" href="#pricing">
-        <Icon name="card" size={18} /> Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
+        <Icon name="card" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
       <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
         <Icon name="phone" size={18} /> Book a free call
@@ -97,25 +93,23 @@ const AT_A_GLANCE = [
   ["moon", "Checkout 24/7", "Buyers pay the moment they're ready"],
   ["download", "Instant delivery", "Downloads arrive in seconds"],
   ["layers", "Bigger baskets", "One-tap add-ons at checkout"],
-  ["shield", "You own it all", "Stripe, Shopify and domain in your name"],
+  ["shield", "You own it all", "Stripe, domain and email in your name"],
 ];
 
 /* THE VALUE: what changes for the coach, and how it helps */
 const VALUE = [
   ["moon", "Sales while you sleep", "Followers buy at 11pm, straight after your reel, not when you're back online. Checkout never closes, so no sale waits for your reply.", "Open 24/7"],
   ["chat", "No more selling in DMs", "Stop sending prices, bank details and PDFs one message at a time. Your link explains, takes payment and delivers.", "Checkout, not chat"],
-  ["layers", "Bigger baskets", "Offer the recipe book with the plan, or a shaker with the protein. One-tap add-ons at checkout raise the value of every order.", "Bumps and bundles"],
+  ["layers", "Bigger baskets", "Offer the recipe book with the plan, or bundle two plans together. One-tap add-ons at checkout raise the value of every order.", "Bumps and bundles"],
   ["download", "Delivered in seconds", "Plans and ebooks arrive by secure download as soon as payment clears. No manual emails, no “did you get it?”", "Instant delivery"],
-  ["refresh", "Customers who come back", "A reorder reminder goes out before their tub runs out, so repeat orders happen without you chasing anyone.", "Reorder reminders"],
-  ["star", "Look like a real brand", "Your own domain, a clean store and a smooth checkout make buying from you feel as safe as buying from a big shop.", "Your name, your store"],
+  ["chart", "Know what sells", "Every order lands in one sheet, with a weekly report, so you can see which plan or ebook people buy and what to make next.", "Orders and reports"],
+  ["star", "Look like a real brand", "Your own domain, a clean sales page and a smooth checkout make buying from you feel as safe as buying from a big shop.", "Your name, your brand"],
 ];
 
 const CHORES = [
   ["Replying to “How much is the plan?”", "Your sales page shows the price and what's inside"],
   ["Sending bank details and checking transfers", "Card, PayPal, Apple Pay or Google Pay at checkout"],
   ["Emailing PDFs to each buyer", "A secure download arrives the moment they pay"],
-  ["Packing and posting orders yourself", "Orders go to your fulfilment partner, with tracking"],
-  ["Messaging people to buy again", "Reorder reminders go out on their own"],
   ["Tracking sales in your notes app", "Every order in one sheet, plus a weekly report"],
 ];
 
@@ -123,13 +117,13 @@ const CHORES = [
 const WHO = [
   ["trainer", "Online PTs and coaches", "Sell training plans and programmes to followers without a call or a DM for every sale."],
   ["nutrition", "Nutrition coaches", "Turn meal plans and recipe books into products people can buy and download any time."],
-  ["range", "Coaches with their own range", "Sell supplements or merch with a proper store and a fulfilment partner doing the shipping."],
+  ["range", "Coaches with several products", "Sell plans, ebooks and recipe books from one page, with bundles that raise the value of each order."],
 ];
 
 const PROCESS = [
-  ["card", "Buy now or book a call", "Pick Digital or Store Launch online, or talk it through with us on a free call first."],
+  ["card", ...BUY.step],
   ["form", "Fill in one short form", "About 20 minutes of your time: one form and verifying payments on your phone. No meetings, no passwords to hand over."],
-  ["rocket", "Approve and go live", "You review the full store before launch. Then buyers can check out 24/7."],
+  ["rocket", "Approve and go live", "You review the full page and checkout before launch. Then buyers can check out 24/7."],
 ];
 
 const INCLUDED = [
@@ -137,67 +131,82 @@ const INCLUDED = [
   ["card", "Fast checkout", "Card, PayPal, Apple Pay and Google Pay."],
   ["download", "Instant delivery", "A secure download the moment they pay."],
   ["layers", "Bumps and bundles", "One-tap add-ons that grow every basket."],
-  ["store", "Product store", "Shopify, up to 10 products (Store Launch)."],
-  ["truck", "Fulfilment link", "Orders sent to your partner, with tracking."],
-  ["refresh", "Reorder reminders", "A nudge before their tub runs out."],
+  ["key", "Domain and email", "Like hello@yourbrand.co.uk, in your name."],
+  ["shield", "Hosting and fixes", "We keep your page running and fix problems."],
+  ["form", "Page edits", "30 minutes of changes every month."],
   ["chart", "Orders and reports", "Every order in one sheet, plus a weekly report."],
 ];
 
-const TOOLS = ["Stripe", "Shopify", "PayPal", "Apple Pay", "Google Pay", "Make.com", "Google Drive", "Mailchimp", "WhatsApp"];
+const TOOLS = ["Stripe", "PayPal", "Apple Pay", "Google Pay", "Make.com", "Google Drive", "Mailchimp", "WhatsApp"];
 
 const SAFEGUARDS = [
-  ["lock", "Your money, your account", "Payments go straight to your Stripe or Shopify. We never hold your money."],
+  ["lock", "Your money, your account", "Payments go straight to your Stripe. We never hold your money."],
   ["download", "Download consent", "Checkout asks buyers to agree to instant access, as UK rules expect for digital products."],
   ["star", "Real reviews only", "We only show reviews from genuine customers. Never invented ones."],
-  ["shield", "Your claims stay yours", "We build the store. Product and health claims remain your responsibility."],
+  ["shield", "Your claims stay yours", "We build the page. Product and health claims remain your responsibility."],
 ];
 
-/* Two builds. Care is an optional monthly add-on to either. */
-const PLANS = [
-  {
-    id: "digital", name: "Digital Launch", tagline: "For plans, ebooks and programmes.", price: "£499", unit: "one-time", badge: "No store fee",
-    features: ["Sales page, written and designed", "Fast checkout: card, PayPal, Apple Pay, Google Pay", "Instant, secure downloads", "Order bumps and bundles", "Every order in one sheet"],
-    note: "Uses Stripe checkout, so there's no monthly platform fee.",
-  },
-  {
-    id: "store", name: "Store Launch", tagline: "For supplements, merch or a mix.", price: "£699", unit: "one-time", badge: "Physical + digital", popular: true,
-    features: ["Everything in Digital Launch", "Shopify store, up to 10 products", "Fulfilment partner connected, with tracking", "Reorder reminders"],
-    note: "Shopify Basic is £19–£25/month, paid by you to Shopify.",
-  },
-];
-
-const CARE = {
-  title: "Add Care (optional)",
-  text: "We run it all for you each month: hosting, domain renewal, Google Workspace, Make.com automations, monitoring, fixes, 30 minutes of edits and a monthly sales report. 3-month minimum, then month to month.",
+/* Founding offer: the struck-through price is what you will
+   really charge after the first 5 customers. When they are sold, set
+   active to false and raise the prices in PLANS (price and bill), FAQ and
+   app/checkout/plans.js. */
+const FOUNDING = {
+  active: true,
+  text: "Introductory offer for our first 5 customers. After that, new customers pay the higher price shown. You keep your £99 page care price for 12 months.",
 };
 
+/* was = price after the offer, shown struck through during the founding offer.
+   price + unit = the big price. monthly = the line under it.
+   bill = the breakdown: what is paid once and what is paid monthly.
+   cta: "buy" = Buy now (opens /checkout), "call" = Book a free call. */
+const PLANS = [
+  {
+    id: "solo", name: "Solo", tagline: "Your product page, built and looked after.", was: "£149", price: "£99", unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
+    bill: [["Pay once", "£0"], ["Page care", "£99 a month"]],
+    features: ["Sales page for your digital products", "Checkout: card, PayPal, Apple Pay, Google Pay", "Instant, secure downloads", "Order bumps and bundles", "Every order in one sheet", "Hosting, domain and email included", "Page edits every month (30 minutes)"],
+    note: "3-month minimum, then month to month.",
+  },
+  {
+    id: "ads", name: "Solo + Ads", tagline: "Your product page, plus ads to bring people to it.", was: "£499", price: "£349", unit: "one-time", monthly: "then from £198 a month", badge: "Get more buyers", popular: true, cta: "buy",
+    bill: [["Pay once: ads setup", "£349"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
+    features: ["Everything in Solo", "Facebook and Google Ads set up for you", "Ads checked and improved every month", "Monthly report on your ads and sales"],
+    note: "Ad budget is extra. 3-month minimum, then month to month.",
+  },
+  {
+    id: "complete", name: "Complete", tagline: "Sell products, programmes and consultations.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £198 a month", badge: "All 3 pages", cta: "buy",
+    bill: [["Pay once: development and ads setup", "£499"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
+    features: ["Everything in Solo + Ads", "Landing page for your programme", "Booking page for your consultations", "Page care covers all 3 pages"],
+    note: "Ad budget is extra. 3-month minimum, then month to month.",
+  },
+];
+
 const PLAN_EXTRAS = [
-  ["chart", "Want ads? Meta and Google Ads setup is £149 one-time. Your ad budget is paid directly to Meta or Google."],
-  ["card", "Fixed prices in GBP. No hidden fees."],
+  ["chart", "Your ad budget is separate. You choose it and pay Facebook or Google directly."],
+  ["card", "Fixed prices in GBP, before VAT. No hidden fees."],
 ];
 
 const DIRECT_COSTS = [
   ["Card fees", "about 1.5% + 20p", "Per standard UK card payment. About 94p on a £49 plan."],
-  ["Shopify Basic", "£19–£25/month", "Store Launch only. £19 billed yearly, £25 monthly."],
-  ["Fulfilment partner", "their rates", "Physical products only. Paid to your partner."],
-  ["Ad budget", "you choose", "Only if you run ads. Paid to Meta or Google."],
+  ["Ad budget", "you choose", "Only on Solo + Ads and Complete. Paid straight to Facebook or Google."],
 ];
 
 const PROMISES = [
-  ["shield", "Approve it before it goes live", "You review the full store and checkout before any buyer sees it."],
-  ["key", "Your accounts, your money", "Stripe, Shopify, domain and email are in your name. Payments go straight to you."],
-  ["heart", "Leave whenever you like", "Care is month to month after 3 months. If you leave, we hand everything over."],
+  ["shield", "Approve it before it goes live", "You review the full page and checkout before any buyer sees it."],
+  ["key", "Your accounts, your money", "Stripe, domain and email are in your name. Payments go straight to you."],
+  ["heart", "Leave whenever you like", "Month to month after the 3-month minimum. If you leave, we hand everything over."],
 ];
 
 const FAQ = [
-  ["Buy now or book a call: which should I choose?", "If you already know whether you sell digital products only or physical ones too, Buy now and we'll send your setup form straight away. If you're not sure which plan fits, book the free call. There's no obligation."],
-  ["Is £499 a monthly fee?", "No. Digital Launch is £499 one-time and Store Launch is £699 one-time. Care is optional and covers running everything each month."],
-  ["Digital Launch or Store Launch?", "Digital Launch is for plans, ebooks and programmes, with no store subscription needed. Choose Store Launch for supplements, merch, or a mix of digital and physical products."],
-  ["Do I need Shopify?", "Only for Store Launch. Digital Launch uses Stripe checkout with no monthly platform fee. Shopify Basic is £19/month billed yearly or £25 monthly, paid by you to Shopify."],
-  ["Do you ship my supplements?", "No. We don't stock or ship products. We connect your store to a fulfilment partner, who ships every order and sends tracking."],
+  BUY.faq,
+  ["What do I pay once, and what do I pay monthly?", "You pay once for building: £349 for ads setup, or £499 for your programme and consultation pages plus ads setup. Solo has nothing to pay upfront. You pay monthly for running it: £99 for page care, and £99 for each ad platform we manage."],
+  ["What will my first bill be?", "Solo is £99. Solo + Ads is £448: £349 setup plus your first £99 of page care. Complete is £598: £499 plus £99. Once your ads are live, you pay £198 a month with one ad platform, or £297 with both Facebook and Google. Prices are before VAT, and your ad budget is separate."],
+  ["Can I stop the ads and keep my page?", "Yes. After the 3-month minimum you can stop ads management at any time and keep your page for £99 a month."],
+  ["Which plan do I need?", "Choose Solo if you already have followers who want to buy and need a page that sells and delivers. Choose Solo + Ads if you want more people to find you. Choose Complete if you also sell a programme and consultations."],
+  ["Do I need Shopify?", "No. You sell through Stripe checkout, so there's no monthly store fee."],
+  ["Can I sell supplements or merch?", "No. We build for digital products only, such as training plans, ebooks, meal plans and recipe books."],
   ["Do I need to be technical?", "No. We set up a new login for you and connect every tool. Your part is about 20 minutes: fill in one form and verify payments on your phone. No meetings, no passwords to hand over."],
-  ["Who owns the store and accounts?", "You do. Your Stripe, Shopify, domain and email are in your name. If you leave Care, we hand everything over."],
-  ["What does Care include?", "Hosting, domain renewal, Google Workspace, Make.com automations, monitoring, fixes, 30 minutes of edits a month and a monthly sales report. 3-month minimum, then month to month."],
+  ["Who owns the page and accounts?", "You do. Your Stripe, domain and email are in your name. If you leave, we hand everything over."],
+  ["What does page care include?", "Hosting, domain renewal, email, automations, monitoring, fixes, 30 minutes of edits a month and a monthly sales report. 3-month minimum, then month to month."],
 ];
 
 /* Add real quotes as you get them; the section only appears once this
@@ -206,7 +215,7 @@ const TESTIMONIALS = [
   // { quote: "…", name: "Jordan", role: "Online PT, Manchester" },
 ];
 
-const buyHref = (id) => BUY_LINKS[id] || BOOK_URL;
+const buyHref = (id) => checkoutHref(PRODUCT_ID, id);
 
 /* ------------------------------------------------------------------ */
 
@@ -234,8 +243,8 @@ export default function SellFitnessProductsPage() {
               Sell products while you <em>sleep.</em>
             </h1>
             <p className="sp-hero__lead">
-              Plans, ebooks and supplements, sold 24/7. Buyers pay at checkout, digital products
-              deliver themselves, and physical orders go straight to your fulfilment partner.
+              Training plans, ebooks and recipe books, sold 24/7. Buyers pay at checkout and
+              their download arrives straight away, without a single DM from you.
             </p>
             <CtaPair dark />
             <ul className="sp-trust" aria-label="Why it's safe">
@@ -283,7 +292,7 @@ export default function SellFitnessProductsPage() {
 
           <PhotoStory
             photo="sleep"
-            title="You sleep. Your store doesn't."
+            title="You sleep. Your page doesn't."
             text="Orders at 11pm run from start to finish without you."
             points={["Buyers pay at checkout", "Money goes to your Stripe", "Downloads send themselves"]}
           />
@@ -331,7 +340,7 @@ export default function SellFitnessProductsPage() {
         <div className="sfp-c">
           <Head id="system-title" label="03 · What buyers see"
             title={<>Browse, buy, <em>download.</em></>}
-            lead="An example for a coach selling a training plan, a recipe book and protein." />
+            lead="An example for a coach selling a training plan and a recipe book." />
           <PhotoStory
             flip
             numbered
@@ -360,13 +369,6 @@ export default function SellFitnessProductsPage() {
             ))}
           </ul>
 
-          <PhotoStory
-            gap
-            photo="parcel"
-            title="Selling tubs or merch? You don't pack a thing."
-            text="With Store Launch, your fulfilment partner ships every order."
-            points={["Orders reach your partner on their own", "Buyers get tracking", "A reorder reminder follows"]}
-          />
           <div className="sv-privbox" id="safeguards">
             <h3>Honest by <em>design.</em></h3>
             <ul className="sv-priv">
@@ -411,18 +413,36 @@ export default function SellFitnessProductsPage() {
       <section className="sfp-sec sp-sec sp-pricing" id="pricing" aria-labelledby="pricing-title">
         <div className="sfp-c">
           <Head id="pricing-title" label="06 · Pricing"
-            title={<>One fixed price. <em>Yours to keep.</em></>}
-            lead="Pay once for the build. Add monthly Care only if you want us to run it." />
+            title={<>Three plans. <em>Pick what you need.</em></>}
+            lead="Building is paid once. Running it is paid monthly. You see both prices before you start." />
 
-          <div className="sp-plans sp-plans--two">
+          {FOUNDING.active && (
+            <p className="sp-founding" style={{ textAlign: "center", fontWeight: 600, margin: "0 auto 28px", maxWidth: 720 }}>{FOUNDING.text}</p>
+          )}
+
+          <div className="sp-plans">
             {PLANS.map((p, i) => (
               <article key={p.id} className={`sp-plan${p.popular ? " sp-plan--pop" : ""}`} aria-labelledby={`plan-${p.id}`} data-sv style={{ "--i": i }}>
                 {p.badge && <span className="sp-plan__badge">{p.badge}</span>}
                 <h3 className="sp-plan__name" id={`plan-${p.id}`}>{p.name}</h3>
                 <p className="sp-plan__tag">{p.tagline}</p>
                 <p className="sp-plan__price">
+                  {FOUNDING.active && p.was && (
+                    <span style={{ display: "block", fontSize: 15, opacity: 0.75 }}>
+                      Price after this offer <s>{p.was}</s>
+                    </span>
+                  )}
                   <b>{p.price}</b> <span>{p.unit}</span>
+                  {p.monthly && <span className="sp-plan__mo" style={{ display: "block" }}>{p.monthly}</span>}
                 </p>
+                <dl style={{ margin: "0 0 18px", padding: "10px 0", borderTop: "1px solid rgba(128,128,128,.3)", borderBottom: "1px solid rgba(128,128,128,.3)", fontSize: 15 }}>
+                  {p.bill.map(([what, cost]) => (
+                    <div key={what} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
+                      <dt>{what}</dt>
+                      <dd style={{ margin: 0, fontWeight: 700, textAlign: "right" }}>{cost}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <ul className="sp-plan__feat">
                   {p.features.map((f) => (
                     <li key={f}><Icon name="check" size={17} />{f}</li>
@@ -430,22 +450,21 @@ export default function SellFitnessProductsPage() {
                 </ul>
                 <p className="sp-plan__note">{p.note}</p>
                 <div className="sp-plan__actions">
-                  <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}
-                    {...(BUY_LINKS[p.id] ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                    Buy now <span className="sp-btn__arrow" aria-hidden="true">→</span>
-                  </a>
-                  <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                  {p.cta === "buy" ? (
+                    <>
+                      <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}>
+                        {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                      </a>
+                      <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                    </>
+                  ) : (
+                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+                      Book a free call <span className="sp-btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
-          </div>
-
-          <div className="sp-care" data-sv>
-            <span className="sp-care__icon"><Icon name="heart" size={24} /></span>
-            <div className="sp-care__body">
-              <b className="sp-care__title">{CARE.title}{CARE_PRICE && <span className="sp-care__price">{CARE_PRICE}</span>}</b>
-              <p className="sp-care__text">{CARE.text}</p>
-            </div>
           </div>
 
           <ul className="sp-extras">
@@ -456,13 +475,13 @@ export default function SellFitnessProductsPage() {
 
           <details className="sp-costs">
             <summary className="sp-costs__q">Are there any other costs?</summary>
-            <p className="sp-costs__lead">Only these, paid to the provider in your name, because they handle your money or your stock.</p>
+            <p className="sp-costs__lead">Only these, paid to the provider in your name, because they handle your money.</p>
             <ul className="sp-costs__list">
               {DIRECT_COSTS.map(([name, price, note]) => (
                 <li className="sp-costs__item" key={name}><b>{price}</b><span>{name}</span><small>{note}</small></li>
               ))}
             </ul>
-            <p className="sp-costs__lead">List prices checked November 2026 and may change. Card fee is Stripe's standard UK rate; Shopify Payments rates differ by plan.</p>
+            <p className="sp-costs__lead">List prices checked November 2026 and may change. Card fee is Stripe's standard UK rate.</p>
           </details>
 
           <ul className="sp-promise">
@@ -512,7 +531,7 @@ export default function SellFitnessProductsPage() {
         <div className="sfp-c sp-final__in">
           <span className="sp-final__icon" aria-hidden="true"><Icon name="basket" size={30} /></span>
           <h2 className="sp-final__title" id="cta-title">Ready to sell <em>while you sleep?</em></h2>
-          <p className="sp-final__lead">Buy now and get your setup form today, or book a free call and we'll recommend Digital or Store Launch and map out your checkout and upsells.</p>
+          <p className="sp-final__lead">{BUY.final}, or book a free call and we'll recommend the right plan and map out your checkout and upsells.</p>
           <CtaPair dark center />
           <p className="sp-final__team">Built and looked after by the Falcoon team. <a href="/team">Meet the people behind it</a></p>
         </div>
@@ -524,7 +543,7 @@ export default function SellFitnessProductsPage() {
           <Icon name="phone" size={20} /><span>Free call</span>
         </a>
         <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">
-          Buy now · from £499 <span className="sp-btn__arrow" aria-hidden="true">→</span>
+          See plans · from £99 <span className="sp-btn__arrow" aria-hidden="true">→</span>
         </a>
       </nav>
     </div>
