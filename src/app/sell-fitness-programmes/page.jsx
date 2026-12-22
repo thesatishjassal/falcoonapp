@@ -17,7 +17,7 @@ export const metadata = {
 /* Book a call: your free strategy call.                               */
 /* Buy now: hero buttons scroll to pricing. Each plan's button opens   */
 /* /checkout with this product and that plan already chosen.           */
-/* Checkout prices are set in app/checkout/plans.js.                   */
+/* Checkout prices are set in app/api/plans.js.                   */
 /* ------------------------------------------------------------------ */
 const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const PRODUCT_ID = "programmes";
@@ -172,7 +172,7 @@ const PROCESS = [
 /* Founding offer: the struck-through price is what you will
    really charge after the first 5 customers. When they are sold, set
    active to false and raise the prices in PLANS (price and bill), FAQ and
-   app/checkout/plans.js. */
+   app/api/plans.js. */
 const FOUNDING = {
   active: true,
   text: "Introductory offer for our first 5 customers. After that, new customers pay the higher price shown. You keep your £99 page care price for 12 months.",
