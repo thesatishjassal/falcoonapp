@@ -3,7 +3,7 @@ import "./sales.css";
 import ProgrammeHero from "./ProgrammeHero";
 import { PhotoStory, PhotoCards } from "./PrgPhotos";
 import SvMotion from "./SvMotion";
-import { BUY, checkoutHref } from "../api/quote/plans";
+import { BUY, checkoutHref } from "../checkout/plans";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {

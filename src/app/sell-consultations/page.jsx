@@ -3,7 +3,7 @@ import "./scn-visuals.css";
 import "./sales.css";
 import ScnMotion from "../components/ScnMotion";
 import SvMotion from "./SvMotion";
-import { BUY, checkoutHref } from "../api/quote/plans";
+import { BUY, checkoutHref } from "../checkout/plans";
 import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import ConsultHero from "./ConsultHero";
 import { PhotoStory, PhotoCards } from "./ScnPhotos";

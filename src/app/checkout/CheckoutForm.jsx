@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Quotation from "./Quotation";
-import { ADS_PER_PLATFORM, MIN_MONTHS, PAGE_CARE, PAYMENTS_LIVE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "../api/quote/plans";
+import { ADS_PER_PLATFORM, MIN_MONTHS, PAGE_CARE, PAYMENTS_LIVE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "./plans";
 
 const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 

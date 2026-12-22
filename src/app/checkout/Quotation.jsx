@@ -1,6 +1,6 @@
 "use client";
 
-import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "../api/quote/plans";
+import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "./plans";
 
 const WHATSAPP = "917888467258";
 const EMAIL = "hello@falcoon.in";

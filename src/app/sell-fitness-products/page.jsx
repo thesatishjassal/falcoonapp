@@ -4,7 +4,7 @@ import "./sales.css";
 import ProductHero from "./ProductHero";
 import { PhotoStory, PhotoCards } from "./SfpPhotos";
 import SvMotion from "./SvMotion";
-import { BUY, checkoutHref } from "../api/quote/plans";
+import { BUY, checkoutHref } from "../checkout/plans";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
 

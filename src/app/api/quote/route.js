@@ -1,7 +1,5 @@
 import { randomInt } from "node:crypto";
-import { PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "./plans";
-
-/* Gives each quotation a number and emails the request to Falcoon.
+import { PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "../../checkout/plans";/* Gives each quotation a number and emails the request to Falcoon.
 
    Environment variables:
    RESEND_API_KEY  sends the email. Without it the quotation still works, and the
