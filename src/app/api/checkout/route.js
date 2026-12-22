@@ -1,4 +1,4 @@
-import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "../../checkout/plans";
+import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "../quote/plans";
 
 /* Creates a Stripe Checkout session and returns its address.
    Prices come from plans.js on the server. Amounts sent by a browser are ignored.

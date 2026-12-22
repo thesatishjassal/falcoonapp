@@ -1,6 +1,6 @@
 import "./checkout.css";
 import CheckoutForm from "./CheckoutForm";
-import { PAYMENTS_LIVE, readChoice } from "./plans";
+import { PAYMENTS_LIVE, readChoice } from "../api/quote/plans";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {

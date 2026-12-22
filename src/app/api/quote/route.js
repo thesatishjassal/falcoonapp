@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "../../checkout/plans";
+import { PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "./plans";
 
 /* Gives each quotation a number and emails the request to Falcoon.
 
