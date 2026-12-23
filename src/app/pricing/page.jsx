@@ -1,10 +1,21 @@
 import { CHECKED, VAT_NOTE, SERVICES, PAYMENT_FEES, gbp } from "../components/falcoon-pricing";
 import "./pricing-v2.css";
 import "./pricing-extra.css";
+
 import { PhotoStory, ProductPhoto } from "./PricingPhotos";
 import { dmSans, fraunces } from "./fonts";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+
+// Products on sale now. The others show as disabled "Coming soon" cards.
+// To launch one, add its id: "products" or "programmes".
+const LIVE_PRODUCTS = ["consultations"];
+const isLive = (s) => LIVE_PRODUCTS.includes(s.id);
+const CARDS = [...SERVICES.filter(isLive), ...SERVICES.filter((s) => !isLive(s))];
+
+// Same figures as /sell-consultations. Change both together.
+const INTRO = { customers: 5, laterMonthly: 149, keepMonths: 12 };
+const ADS = { setup: 349, monthly: 99 };
 
 // The one Falcoon plan. Change the price, term or features here only.
 const PLAN = {
@@ -15,11 +26,11 @@ const PLAN = {
   // While this is empty, every main button books a free call instead.
   paymentLink: "",
   features: [
-    "Booking page, built for you",
+    "Landing page for your consultation, built for you",
     "Payments into your own account",
     "Automatic booking reminders",
     "Lead follow-up",
-    "Your own dashboard",
+    "A dashboard for you and one for your clients",
     "Domain and hosting",
     "Small edits",
     "Monthly report of leads, bookings and money taken",
@@ -31,7 +42,7 @@ const BUY = PLAN.paymentLink
   ? { href: PLAN.paymentLink, label: `Start for ${PRICE}/month` }
   : { href: CALENDLY, label: "Book a free call to start" };
 
-const DESCRIPTION = `Done-for-you funnels for UK counsellors, fitness coaches and programme creators. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
+const DESCRIPTION = `Done-for-you consultation booking and payments for UK counsellors, therapists and coaches. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
 
 export const metadata = {
   title: `Pricing: ${PRICE} a month | Falcoon`,
@@ -50,15 +61,23 @@ export const metadata = {
 const FAQS = [
   {
     q: `Is there anything to pay on top of ${PRICE} a month?`,
-    a: "There are no setup or service fees from Falcoon. Your payment provider takes its own fee on each payment you receive, and if you run ads, you pay for the ad spend.",
+    a: "There are no setup or service fees from Falcoon. Your payment provider takes its own fee on each payment you receive. Ads are optional and cost extra.",
   },
   {
-    q: "Which product do I need?",
-    a: "Counsellors and coaches selling sessions need Sell Consultations. Choose Sell Fitness Products for plans, ebooks or supplements, and Sell Fitness Programmes if you sell coaching through discovery calls.",
+    q: "Which products can I buy now?",
+    a: "Sell Consultations, for anyone selling paid one-to-one sessions. Sell Fitness Products and Sell Fitness Programmes are coming soon.",
   },
   {
     q: `What does the ${PRICE} plan include?`,
-    a: "Your booking page, payments into your own account, reminders, lead follow-up, a dashboard, domain, hosting, small edits and a monthly report of leads, bookings and money taken.",
+    a: "A landing page for your consultation, payments into your own account, reminders, lead follow-up, a dashboard for you and one for your clients, domain, hosting, small edits and a monthly report of leads, bookings and money taken.",
+  },
+  {
+    q: `Will the price stay at ${PRICE}?`,
+    a: `${PRICE} a month is an introductory price for our first ${INTRO.customers} customers, and you keep it for ${INTRO.keepMonths} months. After those ${INTRO.customers}, new customers pay ${gbp(INTRO.laterMonthly)} a month.`,
+  },
+  {
+    q: "What do ads cost?",
+    a: `Ads are optional. Setup is ${gbp(ADS.setup)} one-time, then management is ${gbp(ADS.monthly)} a month for each platform, on top of your ${PRICE} plan. You pay your ad budget straight to Meta or Google.`,
   },
   {
     q: "How long is the minimum term?",
@@ -80,7 +99,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Done-for-you funnels for UK counsellors and fitness coaches",
+      name: "Done-for-you consultation booking and payments for UK counsellors, therapists and coaches",
       provider: { "@type": "ProfessionalService", name: "Falcoon" },
       areaServed: { "@type": "Country", name: "United Kingdom" },
       hasOfferCatalog: {
@@ -145,7 +164,7 @@ export default function PricingPage() {
               <div>
                 <h2>Monthly</h2>
                 <p className="pv-big">{PRICE}</p>
-                <p>One plan. The same price for every product.</p>
+                <p>One plan for selling your consultations.</p>
               </div>
             </li>
             <li>
@@ -166,7 +185,7 @@ export default function PricingPage() {
             </li>
           </ol>
           <div className="pv-hero-ctas">
-            <a className="pv-btn pv-btn-gold" href="#packages">Choose your product <span aria-hidden="true">→</span></a>
+            <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
             <a className="pv-btn pv-btn-ghost" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
           </div>
         </div>
@@ -178,28 +197,34 @@ export default function PricingPage() {
         <div className="pv-c">
           <div className="pv-head pv-center">
             <p className="pv-label">Products</p>
-            <h2 id="pv-pk-h">Pick your product. <em>One simple price.</em></h2>
-            <p className="pv-lead">Every product is {PRICE} a month with everything included. Open one to see how it works.</p>
+            <h2 id="pv-pk-h">Sell consultations. <em>One simple price.</em></h2>
+            <p className="pv-lead">{PRICE} a month with everything included. Two more products are coming soon.</p>
           </div>
-          <p className="pv-swipe" aria-hidden="true">Swipe to compare <span>→</span></p>
+          <p className="pv-swipe" aria-hidden="true">Swipe to see more <span>→</span></p>
           <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Products, scroll sideways on small screens">
-            {SERVICES.map((s) => (
-              <article className="pv-service" key={s.id} aria-labelledby={`pv-s-${s.id}`}>
+            {CARDS.map((s) => (
+              <article className={`pv-service${isLive(s) ? "" : " pvs-soon"}`} key={s.id} aria-labelledby={`pv-s-${s.id}`}>
                 <ProductPhoto id={s.id} />
                 <p className="pv-for">{s.for}</p>
                 <h3 id={`pv-s-${s.id}`}>{s.name}</h3>
-                <div className="pv-build">
-                  <p className="pv-build-top">
-                    <b>{PLAN.name}</b>
-                    <span>{PRICE} <small>/month</small></span>
-                  </p>
-                </div>
-                <div className="pvx-actions">
-                  <a className="pv-btn pv-btn-gold pvx-buy" href={BUY.href} target="_blank" rel="noopener noreferrer">
-                    {BUY.label} <span aria-hidden="true">→</span>
-                  </a>
-                  <a className="pv-link" href={s.href}>View product <span aria-hidden="true">→</span></a>
-                </div>
+                {isLive(s) ? (
+                  <>
+                    <div className="pv-build">
+                      <p className="pv-build-top">
+                        <b>{PLAN.name}</b>
+                        <span>{PRICE} <small>/month</small></span>
+                      </p>
+                    </div>
+                    <div className="pvx-actions">
+                      <a className="pv-btn pv-btn-gold pvx-buy" href={BUY.href} target="_blank" rel="noopener noreferrer">
+                        {BUY.label} <span aria-hidden="true">→</span>
+                      </a>
+                      <a className="pv-link" href={s.href}>View product <span aria-hidden="true">→</span></a>
+                    </div>
+                  </>
+                ) : (
+                  <button type="button" className="pvs-btn" disabled>Coming soon</button>
+                )}
               </article>
             ))}
           </div>
@@ -212,7 +237,7 @@ export default function PricingPage() {
           <div className="pv-head pv-center">
             <p className="pv-label">What&apos;s included</p>
             <h2 id="pv-care-h">One plan. <em>Zero tech.</em></h2>
-            <p className="pv-lead">No setup fee. {PLAN.minMonths}-month minimum ({MIN_TOTAL} total), then month to month.</p>
+            <p className="pv-lead">No setup fee. {PLAN.minMonths}-month minimum ({MIN_TOTAL} total), then month to month. Introductory price for our first {INTRO.customers} customers, then {gbp(INTRO.laterMonthly)} a month for new customers.</p>
           </div>
           <div className="pv-cares" style={{ display: "grid", gridTemplateColumns: "minmax(0, 520px)", justifyContent: "center" }}>
             <article className="pv-care pv-care-pop" aria-labelledby="pv-plan-h">
@@ -226,7 +251,7 @@ export default function PricingPage() {
             gap
             photo="care"
             title="Never think about the tech."
-            text="We build your funnel and look after it every month."
+            text="We build your page and look after it every month."
             points={["Domain and hosting in one bill", "Small edits included", "A clear report every month"]}
           />
 
@@ -235,7 +260,7 @@ export default function PricingPage() {
             <summary className="pvx-costs-q">
               <span>
                 <b>Are there any other costs?</b>
-                <small>Payment fees, and ad spend if you run ads. UK rates, checked {CHECKED}.</small>
+                <small>Payment fees, and ads if you want them. UK rates, checked {CHECKED}.</small>
               </span>
             </summary>
             <div className="pvx-costs-body">
@@ -252,10 +277,10 @@ export default function PricingPage() {
               </div>
               <div>
                 <h3>Ads</h3>
-                <p>Optional. Ad spend is not included in the plan.</p>
+                <p>Optional. {gbp(ADS.setup)} one-time setup, then {gbp(ADS.monthly)} a month for each platform. Your ad budget is separate and goes straight to Meta or Google.</p>
               </div>
             </div>
-            <p className="pvx-costs-note">These companies bill you directly, never through Falcoon. Rates change, so confirm them with each provider before you set your own prices.</p>
+            <p className="pvx-costs-note">Payment fees and ad budget are billed by those companies, never through Falcoon. Rates change, so confirm them with each provider before you set your own prices.</p>
           </details>
         </div>
       </section>
@@ -279,9 +304,9 @@ export default function PricingPage() {
       <section className="pvx-final" aria-labelledby="pvx-final-h">
         <div className="pv-c pvx-final-in">
           <h2 id="pvx-final-h">Ready when <em>you are.</em></h2>
-          <p>One plan, {PRICE} a month. Pick your product, or book a free call and we&apos;ll help you choose.</p>
+          <p>One plan, {PRICE} a month. See what you get, or book a free call and we&apos;ll answer your questions.</p>
           <div className="pvx-final-ctas">
-            <a className="pv-btn pv-btn-gold" href="#packages">Choose your product <span aria-hidden="true">→</span></a>
+            <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
             <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
           </div>
         </div>
@@ -290,7 +315,7 @@ export default function PricingPage() {
       {/* Mobile sticky bar */}
       <nav className="pv-mbar" aria-label="Quick actions">
         <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free call</span></a>
-        <a className="pv-btn pv-btn-gold" href="#packages">Choose product <span aria-hidden="true">→</span></a>
+        <a className="pv-btn pv-btn-gold" href="#care">What&apos;s included <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   );

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./header.css";
 
+
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const fraunces = Fraunces({
@@ -43,6 +44,26 @@ const ICONS = {
     </>
   ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  /* explore */
+  faq: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.200.9-1.200 1.800M12 16.500h.01" />
+    </>
+  ),
+  support: <path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" />,
+  about: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
+  team: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.500 20a6.500 6.500 0 0 1 13 0M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800" />
+    </>
+  ),
   /* calculators */
   flame: <path d="M12 3c.8 3.6 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.1 1-3.6 2.2-4.6.1 1.6.8 2.6 1.8 2.9C10 8.8 10.6 5.5 12 3z" />,
   pie: (
@@ -121,21 +142,25 @@ function Logo() {
   );
 }
 
+/* status: "live" = link, "soon" = "Coming soon" label with no link. Keep in step with the homepage. */
 const PRODUCTS = [
   {
     href: "/sell-consultations",
+    status: "live",
     icon: "consult",
     title: "Sell Consultations",
     text: "Clients book and pay before they talk to you.",
   },
   {
     href: "/sell-fitness-products",
+    status: "soon",
     icon: "products",
     title: "Sell Fitness Products",
     text: "Sell supplements, plans and digital products 24/7.",
   },
   {
     href: "/sell-fitness-programmes",
+    status: "soon",
     icon: "programmes",
     title: "Sell Fitness Programmes",
     text: "A system that brings clients daily, not randomly.",
@@ -167,15 +192,30 @@ const CALCULATORS = [
   ]],
 ];
 
-const LINKS = [
-  ["/pricing", "Pricing"],
-  ["/faq", "FAQ"],
-  ["/help", "Support"],
-  ["/about", "About"],
-  ["/team", "Team"],
+/* [address, name, icon, short description] */
+const EXPLORE = [
+  ["/about", "About", "about", "Who we are and what we do."],
+  ["/team", "Team", "team", "Meet the people behind Falcoon."],
+  ["/faq", "FAQ", "faq", "Quick answers to common questions."],
+  ["/help", "Sxupport", "support", "Get help from our team."],
 ];
 
 const CTA = "Book free audit";
+
+/* A product that isn't on sale yet: same look as a menu item, but not a link. */
+function SoonItem({ product, drawer }) {
+  return (
+    <div aria-disabled="true" className={`hdr__item hdr__item--soon${drawer ? " hdr__item--drawer" : ""}`}>
+      <span className="hdr__item-icon">
+        <Icon name={product.icon} size={19} />
+      </span>
+      <span className="hdr__item-copy">
+        <strong className="hdr__item-title">{product.title}</strong>
+        <span className="hdr__soon">Coming soon</span>
+      </span>
+    </div>
+  );
+}
 
 /* One dropdown in the desktop bar. Opens on mouse hover, click, tap or keyboard. */
 function Dropdown({ id, label, wide, active, open, setOpen, children }) {
@@ -224,8 +264,9 @@ function Dropdown({ id, label, wide, active, open, setOpen, children }) {
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [menu, setMenu] = useState(null); /* open desktop menu: "products", "calculators" or null */
+  const [menu, setMenu] = useState(null); /* open desktop menu: "products", "calculators", "explore" or null */
   const [calcsOpen, setCalcsOpen] = useState(false); /* calculators list in the phone menu */
+  const [exploreOpen, setExploreOpen] = useState(false); /* explore list in the phone menu */
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
@@ -239,6 +280,7 @@ export default function Header() {
   /* "/help" must not light up on "/helpcenter", so match whole path parts */
   const isActive = (href) => pathname === href || Boolean(pathname?.startsWith(`${href}/`));
   const productsActive = PRODUCTS.some((p) => isActive(p.href));
+  const exploreActive = EXPLORE.some(([href]) => isActive(href));
   const calcsActive = isActive("/calculators");
   /* "/calculators" on its own opens Daily calories */
   const calcProps = (slug) => ({
@@ -304,6 +346,7 @@ export default function Header() {
   useEffect(() => {
     closeMenu();
     setCalcsOpen(Boolean(pathname?.startsWith("/calculators")));
+    setExploreOpen(EXPLORE.some(([href]) => pathname === href || pathname?.startsWith(`${href}/`)));
   }, [pathname]);
 
   return (
@@ -322,7 +365,7 @@ export default function Header() {
           <nav className="hdr__nav" aria-label="Main navigation">
             <Dropdown id="products" label="Products" active={productsActive} open={menu === "products"} setOpen={setMenu}>
               <div className="hdr__menu-in">
-                {PRODUCTS.map((p) => (
+                {PRODUCTS.map((p) => p.status !== "live" ? <SoonItem key={p.href} product={p} /> : (
                   <Link key={p.href} href={p.href} className="hdr__item" onClick={closeMenu} {...linkProps(p.href)}>
                     <span className="hdr__item-icon">
                       <Icon name={p.icon} size={19} />
@@ -337,7 +380,7 @@ export default function Header() {
                   </Link>
                 ))}
                 <Link href="/pricing" className="hdr__menu-foot" onClick={closeMenu}>
-                  Not sure which one? <b>Compare prices</b>
+                  What does it cost? <b>See prices</b>
                 </Link>
               </div>
             </Dropdown>
@@ -360,11 +403,25 @@ export default function Header() {
               </div>
             </Dropdown>
 
-            {LINKS.map(([href, label]) => (
-              <Link key={href} href={href} className="hdr__link" {...linkProps(href)}>
-                {label}
-              </Link>
-            ))}
+            {/* <Link href="/pricing" className="hdr__link" onClick={closeMenu} {...linkProps("/pricing")}>
+              Pricing
+            </Link> */}
+
+            <Dropdown id="explore" label="Explore" active={exploreActive} open={menu === "explore"} setOpen={setMenu}>
+              <div className="hdr__menu-in">
+                {EXPLORE.map(([href, label, icon, text]) => (
+                  <Link key={href} href={href} className="hdr__item" onClick={closeMenu} {...linkProps(href)}>
+                    <span className="hdr__item-icon">
+                      <Icon name={icon} size={19} />
+                    </span>
+                    <span className="hdr__item-copy">
+                      <strong className="hdr__item-title">{label}</strong>
+                      <span className="hdr__item-text">{text}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Dropdown>
           </nav>
 
           <a href={CALENDLY} className="hdr__btn" target="_blank" rel="noopener noreferrer">
@@ -396,7 +453,7 @@ export default function Header() {
       <div className={`hdr__drawer${isOpen ? " hdr__drawer--open" : ""}`} id="hdr-drawer" aria-hidden={!isOpen} inert={!isOpen ? true : undefined}>
         <nav className="hdr__drawer-nav" aria-label="Mobile navigation">
           <p className="hdr__drawer-label">Products</p>
-          {PRODUCTS.map((p) => (
+          {PRODUCTS.map((p) => p.status !== "live" ? <SoonItem key={p.href} product={p} drawer /> : (
             <Link key={p.href} href={p.href} className="hdr__item hdr__item--drawer" onClick={closeMenu} {...linkProps(p.href)}>
               <span className="hdr__item-icon">
                 <Icon name={p.icon} size={19} />
@@ -436,12 +493,32 @@ export default function Header() {
                 </div>
               ))}
             </div>
-            {LINKS.map(([href, label]) => (
-              <Link key={href} href={href} className="hdr__drawer-link" onClick={closeMenu} {...linkProps(href)}>
-                {label}
-                <Icon name="arrow" size={18} />
-              </Link>
-            ))}
+            {/* <Link href="/pricing" className="hdr__drawer-link" onClick={closeMenu} {...linkProps("/pricing")}>
+              Pricing
+              <Icon name="arrow" size={18} />
+            </Link> */}
+            <button
+              type="button"
+              className="hdr__drawer-link hdr__drawer-toggle"
+              onClick={() => setExploreOpen((prev) => !prev)}
+              aria-expanded={exploreOpen}
+              aria-controls="hdr-drawer-explore"
+            >
+              Explore
+              <span className="hdr__caret" aria-hidden="true" />
+            </button>
+            <div className="hdr__drawer-calcs" id="hdr-drawer-explore" hidden={!exploreOpen}>
+              <div className="hdr__drawer-grid">
+                {EXPLORE.map(([href, label, icon]) => (
+                  <Link key={href} href={href} className="hdr__calc" onClick={closeMenu} {...linkProps(href)}>
+                    <span className="hdr__calc-icon">
+                      <Icon name={icon} size={18} />
+                    </span>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </nav>
 

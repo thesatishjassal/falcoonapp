@@ -1,5 +1,6 @@
 import "../checkout.css";
 import { dmSans, fraunces } from "../fonts";
+import { getPaid } from "../stripe";
 
 export const metadata = {
   title: { absolute: "Thank you | Falcoon" },
@@ -10,31 +11,19 @@ export const metadata = {
    While it is empty, the page says you will email the form. */
 const SETUP_FORM_URL = "";
 
-/* Asks Stripe, so the page only says "paid" when it is true. */
-async function isPaid(id) {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key || typeof id !== "string" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return false;
-  try {
-    const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}`, {
-      headers: { Authorization: `Bearer ${key}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return false;
-    const session = await res.json();
-    return session.status === "complete" && session.payment_status === "paid";
-  } catch {
-    return false;
-  }
-}
-
 export default async function SuccessPage({ searchParams }) {
   const params = await searchParams;
-  const paid = await isPaid(params?.session_id);
+  const paid = await getPaid(params?.session_id);
 
   return (
     <div className={`co ${dmSans.variable} ${fraunces.variable}`}>
       <div className="co-done">
-        {paid ? (
+        {paid === "custom" ? (
+          <>
+            <h1 className="co__title">Thank you. Payment received.</h1>
+            <p>We've got your payment and will match it to your quotation or invoice. If we need anything else, we'll email you.</p>
+          </>
+        ) : paid ? (
           <>
             <h1 className="co__title">Thank you. You're in.</h1>
             <p>Your payment went through. Here's what happens next:</p>

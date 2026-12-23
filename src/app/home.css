@@ -3309,3 +3309,30 @@
 a.scn-btn {
   background: var(--gold-l);
 }
+/* "Coming soon" states for the homepage. Loaded after home-v2.css. */
+.hv .hv-svc-soon { position: relative; }
+.hv .hv-svc-soon:hover { transform: none; }
+.hv .hv-svc-soon .hv-mock { opacity: 0.4; filter: grayscale(1); }
+
+.hv .hv-soon-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1d1d1b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hv .hv-soon-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 500;
+}
+

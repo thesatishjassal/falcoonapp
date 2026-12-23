@@ -548,4 +548,20 @@
   .hdr *::after {
     transition: none !important;
   }
+}/* "Coming soon" products in the header menus. Loaded after header.css. */
+.hdr .hdr__item--soon { cursor: default; pointer-events: none; }
+.hdr .hdr__item--soon .hdr__item-icon { opacity: 0.5; }
+
+.hdr .hdr__soon {
+  display: block;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #241f1c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
 }

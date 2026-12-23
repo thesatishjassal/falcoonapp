@@ -1,18 +1,23 @@
 /* ------------------------------------------------------------------ */
 /* PAYMENTS ON OR OFF                                                  */
-/* false = customers get a quotation. No payment is taken.             */
-/* true  = customers pay by card on Stripe (needs STRIPE_SECRET_KEY).  */
-/* This one setting also changes the buttons and wording on the three  */
+/* true  = customers can pay by card on Stripe, or get a quotation.    */
+/*         The card button only appears once STRIPE_SECRET_KEY is set. */
+/* false = quotation only. No payment is taken anywhere.               */
+/* This one setting also changes the buttons and wording on the        */
 /* product pages.                                                      */
 /* ------------------------------------------------------------------ */
-export const PAYMENTS_LIVE = false;
+export const PAYMENTS_LIVE = true;
+
+/* Custom payments at /pay: the smallest and largest amount, in pounds */
+export const CUSTOM_MIN = 1;
+export const CUSTOM_MAX = 5000;
 
 export const BUY = PAYMENTS_LIVE
   ? {
-      label: "Buy now",
-      step: ["Buy now or book a call", "Buy online, or talk through the right plan with us on a free call."],
-      faq: ["Buy now or book a call: which should I choose?", "If you know which plan suits you, Buy now. You'll see what you pay today and each month before you pay. If you're not sure, book the free call. There's no obligation."],
-      final: "Buy now and get your setup form today",
+      label: "Get started",
+      step: ["Choose your plan or book a call", "Pay by card or get a quotation online, or talk through the right plan with us on a free call."],
+      faq: ["Pay by card, quotation or free call: which should I choose?", "If you're ready, choose your plan and pay by card. You'll see what you pay today and each month first. If you'd like the price in writing, get a quotation instead. If you're not sure, book the free call. There's no obligation."],
+      final: "Choose your plan online",
     }
   : {
       label: "Get my quotation",
@@ -34,8 +39,8 @@ export const MIN_MONTHS = 3;
 
 export const PRODUCTS = {
   consultations: { name: "Consultations", text: "Clients book and pay you online", page: "/sell-consultations" },
-  products: { name: "Digital products", text: "Sell plans, ebooks and recipe books", page: "/sell-fitness-products" },
-  programmes: { name: "Programmes", text: "Sell your coaching programme", page: "/sell-fitness-programmes" },
+  // products: { name: "Digital products", text: "Sell plans, ebooks and recipe books", page: "/sell-fitness-products" },
+  // programmes: { name: "Programmes", text: "Sell your coaching programme", page: "/sell-fitness-programmes" },
 };
 
 export const PLANS = {
@@ -63,6 +68,15 @@ export function readChoice(input = {}) {
     ads: PLANS[planId].ads ? (ads.length ? ads : ["facebook"]) : [],
     ref: String(first(input.ref) ?? "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40),
   };
+}
+
+/* Reads an amount such as "349" or "349.50" and returns pence, or null.
+   Used by the /pay page and checked again on the server. */
+export function readPence(value) {
+  const text = String(value ?? "").trim().replace(/^£/, "").replace(/,/g, "");
+  if (!/^\d{1,6}(\.\d{1,2})?$/.test(text)) return null;
+  const pence = Math.round(Number(text) * 100);
+  return pence >= CUSTOM_MIN * 100 && pence <= CUSTOM_MAX * 100 ? pence : null;
 }
 
 /* What the customer pays today, and every month after. */
