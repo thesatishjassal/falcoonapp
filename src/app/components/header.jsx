@@ -197,7 +197,7 @@ const EXPLORE = [
   ["/about", "About", "about", "Who we are and what we do."],
   ["/team", "Team", "team", "Meet the people behind Falcoon."],
   ["/faq", "FAQ", "faq", "Quick answers to common questions."],
-  ["/help", "Sxupport", "support", "Get help from our team."],
+  ["/help", "Support", "support", "Get help from our team."],
 ];
 
 const CTA = "Book free audit";
