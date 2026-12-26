@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { SALES_EMAIL } from "../lib/contact-links";
 
 /* Same release name as VERSION in stripe.js. Stripe asks sites to load this
    from their address, not to copy it. */
@@ -253,7 +254,7 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
         {stage === "unsure" && (
           <div className="co-modal__msg co-modal__msg--text" role="alert">
             <p><b>Your payment is still being confirmed.</b></p>
-            <p>Please don't pay again. Email <a href="mailto:hello@falcoon.in">hello@falcoon.in</a> and we'll check it for you.</p>
+            <p>Please don't pay again. Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a> and we'll check it for you.</p>
           </div>
         )}
 

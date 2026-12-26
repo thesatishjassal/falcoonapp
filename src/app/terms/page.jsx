@@ -1,5 +1,6 @@
 // Fonts are stored in components/fonts, so the build never contacts Google.
 import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
+import { LEGAL_EMAIL, LEGAL_EMAIL_LINK } from "../lib/contact-links";
 import "./terms.css";
 
 const DESCRIPTION =
@@ -112,8 +113,8 @@ export default function TermsPage() {
                 {s.contact && (
                   <p>
                     For any questions, contact us at{" "}
-                    <a href="mailto:thesatishjassal@gmail.com">
-                      thesatishjassal@gmail.com
+                    <a href={LEGAL_EMAIL_LINK}>
+                      {LEGAL_EMAIL}
                     </a>
                     .
                   </p>

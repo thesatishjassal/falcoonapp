@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BOOKING_URL } from "../lib/contact-links";
 
 const CORE_ONE_TIME = 499;
-
-const CALENDLY_URL =
-  "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 /* ─────────────────────────────────────────────
    UK CITIES
@@ -751,7 +749,7 @@ export default function PricingPage() {
   };
 
   const openCalendly = () => {
-    window.open(CALENDLY_URL, "_blank", "noopener,noreferrer");
+    window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
   };
 
   const filteredCities = useMemo(() => {

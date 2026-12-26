@@ -5,9 +5,9 @@ import { PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "../../checkout
    RESEND_API_KEY  sends the email. Without it the quotation still works, and the
                    page asks the customer to send it on WhatsApp or by email
    QUOTE_FROM      optional. Must use a domain verified in Resend
-   QUOTE_TO        optional. Defaults to hello@falcoon.in */
-const FROM = process.env.QUOTE_FROM || "Falcoon quotations <quotes@falcoon.in>";
-const TO = process.env.QUOTE_TO || "hello@falcoon.in";
+   QUOTE_TO        optional. Defaults to the public sales email */
+const FROM = process.env.QUOTE_FROM || `Falcoon quotations <${process.env.NEXT_PUBLIC_SALES_EMAIL}>`;
+const TO = process.env.QUOTE_TO || process.env.NEXT_PUBLIC_SALES_EMAIL;
 
 const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 const fail = (error, status) => Response.json({ error }, { status });

@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DM_Sans, Fraunces } from "next/font/google";
+import {
+  BOOKING_URL,
+  FAQ_PHONE_LABEL,
+  FAQ_PHONE_URL,
+  SALES_EMAIL,
+  WHATSAPP_URL,
+} from "../lib/contact-links";
 import "./faq.css";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-// Keep these in one place and make sure the displayed and dialled numbers match.
-const PHONE_DISPLAY = "+91 7888 467258";
-const PHONE_TEL = "+917888467258";
-const WHATSAPP = "917888467258";
-const EMAIL = "hello@falcoon.in";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -237,7 +237,7 @@ export default function FAQPage() {
               Book a free website audit and we&apos;ll answer them on a call.
             </p>
             <a
-              href={CALENDLY}
+              href={BOOKING_URL}
               className="fq-btn"
               target="_blank"
               rel="noopener"
@@ -252,24 +252,24 @@ export default function FAQPage() {
             <ul className="fq-contact">
               <li>
                 <a
-                  href={`https://wa.me/${WHATSAPP}`}
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener"
                 >
                   <small>WhatsApp</small>
-                  <span>{PHONE_DISPLAY}</span>
+                  <span>{FAQ_PHONE_LABEL}</span>
                 </a>
               </li>
               <li>
-                <a href={`tel:${PHONE_TEL}`}>
+                <a href={FAQ_PHONE_URL}>
                   <small>Call</small>
-                  <span>{PHONE_DISPLAY}</span>
+                  <span>{FAQ_PHONE_LABEL}</span>
                 </a>
               </li>
               <li>
-                <a href={`mailto:${EMAIL}`}>
+                <a href={`mailto:${SALES_EMAIL}`}>
                   <small>Email</small>
-                  <span>{EMAIL}</span>
+                  <span>{SALES_EMAIL}</span>
                 </a>
               </li>
             </ul>

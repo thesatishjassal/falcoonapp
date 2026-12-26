@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { BOOKING_URL, SALES_EMAIL, SALES_EMAIL_LINK, X_URL } from "../lib/contact-links";
 import "./footer.css";
 
 const SITE = "https://falcoon.in";
-const EMAIL = "hello@falcoon.in";
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const X_URL = "https://x.com/falcoon_in";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -47,7 +45,7 @@ const jsonLd = {
   "@id": `${SITE}/#organization`,
   name: "Falcoon",
   url: SITE,
-  email: EMAIL,
+  email: SALES_EMAIL,
   description:
     "Websites, funnels and automation systems built for UK fitness professionals.",
   areaServed: { "@type": "Country", name: "United Kingdom" },
@@ -55,7 +53,7 @@ const jsonLd = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: EMAIL,
+    email: SALES_EMAIL,
     areaServed: "GB",
     availableLanguage: "English",
     url: `${SITE}/contact`,
@@ -192,12 +190,12 @@ export default function Footer() {
           {/* CONTACT */}
           <div className="ftr-contact">
             <h2 className="ftr-heading">Get in touch</h2>
-            <a href={`mailto:${EMAIL}`} className="ftr-mail">
+            <a href={SALES_EMAIL_LINK} className="ftr-mail">
               <Mail />
-              {EMAIL}
+              {SALES_EMAIL}
             </a>
             <a
-              href={CALENDLY}
+              href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="ftr-btn"

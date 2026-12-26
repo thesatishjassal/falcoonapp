@@ -1,8 +1,7 @@
 // Fonts are stored in components/fonts, so the build never contacts Google.
 import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
+import { BOOKING_URL } from "../lib/contact-links";
 import "./team.css";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const DESCRIPTION =
   "Meet the Falcoon team: the strategist, designer, developer and sales lead who build funnels for UK fitness professionals.";
@@ -120,7 +119,7 @@ export default function TeamPage() {
           </h2>
           <p>Fixed pricing. No hidden fees.</p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="tm-btn"
             target="_blank"
             rel="noopener noreferrer"

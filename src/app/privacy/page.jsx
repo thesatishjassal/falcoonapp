@@ -1,7 +1,6 @@
 import { DM_Sans, Fraunces } from "next/font/google";
+import { LEGAL_EMAIL, LEGAL_EMAIL_LINK } from "../lib/contact-links";
 import "./privacy.css";
-
-const EMAIL = "thesatishjassal@gmail.com";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -181,7 +180,7 @@ export default function PrivacyPage() {
                   <>
                     <p>
                       To use your rights or ask a question about this policy,
-                      email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                      email <a href={LEGAL_EMAIL_LINK}>{LEGAL_EMAIL}</a>.
                     </p>
                     <p>
                       If you are unhappy with how we handle your data, you can

@@ -1,7 +1,4 @@
-const CALENDLY_URL =
-  "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-
-const WHATSAPP_URL = "https://wa.me/917888467258";
+import { BOOKING_URL, WHATSAPP_URL } from "../contact-links";
 
 const LOGO_URL =
   "https://d3v0px0pttie1i.cloudfront.net/uploads/branding/logo/8969127b-f40f-4ec1-beef-4e20cdc207b4/d189eed8.png";
@@ -556,7 +553,7 @@ export function getProposalCustomerTemplate({
               <td style="padding:20px 32px 0;">
 
                 <a
-                  href="${CALENDLY_URL}"
+                  href="${BOOKING_URL}"
                   style="
                     display:inline-block;
                     padding:13px 22px;

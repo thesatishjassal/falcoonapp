@@ -2,9 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dmSans, fraunces } from "../fonts";
 import { POSTS, AUTHOR, getPost, formatDate } from "../../../../posts";
+import { BOOKING_URL } from "../../lib/contact-links";
 import "../blog.css";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -140,7 +139,7 @@ export default async function PostPage({ params }) {
           </h2>
           <p>Fixed pricing, no hidden fees, no obligation.</p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="bl-btn"
             target="_blank"
             rel="noopener noreferrer"

@@ -3,12 +3,11 @@ import "./home-v2.css";
 import HvToolLogo from "./components/HvToolLogo";
 import { PhotoStory } from "./components/HomePhotos";
 import { gbp } from "./components/falcoon-pricing";
+import { BOOKING_URL } from "./lib/contact-links";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 /*
   PRICES: the same as falcoon.in/sell-consultations. Change both together.
@@ -29,7 +28,7 @@ const PLANS_URL = "/sell-consultations#pricing";
 const LIVE = false;
 const START = LIVE
   ? { label: "Get my quotation", href: PLANS_URL }
-  : { label: "Get early access", href: CALENDLY, target: "_blank", rel: "noopener noreferrer" };
+  : { label: "Get early access", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer" };
 
 function StartButton({ className = "", children }) {
   const { label, ...link } = START;
@@ -667,7 +666,7 @@ export default function HomePage() {
               <h3>Fully custom design</h3>
               <p className="hv-pbig"><small>From </small>£{CUSTOM_FROM.toLocaleString("en-GB")}</p>
               <p>For practices that want something designed from scratch. We agree the details and price with you on a call.</p>
-              <a href={CALENDLY} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk it through <span aria-hidden="true">→</span></a>
+              <a href={BOOKING_URL} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk it through <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <p className="hc-offer">
@@ -683,7 +682,7 @@ export default function HomePage() {
             text="Book a free call before you commit to anything."
             points={["See how it would work for you", "Know the price before you start", "No obligation to buy"]}
           >
-            <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
+            <a href={BOOKING_URL} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
               <Icon name="call" size={17} /> Book a free call
             </a>
           </PhotoStory>
@@ -747,7 +746,7 @@ export default function HomePage() {
 
       {/* Mobile sticky bar */}
       <nav className="hv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+        <a href={BOOKING_URL} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
           <Icon name="call" size={19} /><span>Free call</span>
         </a>
         <StartButton className="hv-mbar-buy">{START.label} · {PRICE}</StartButton>

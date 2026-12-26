@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import PayModal from "./PayModal";
 import Quotation from "./Quotation";
 import { ADS_PER_PLATFORM, MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote, readChoice } from "./plans";
-
-const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+import { BOOKING_URL } from "../lib/contact-links";
 
 /* If the server can't be reached, the quotation is made here in the browser,
    so the customer is never stuck. "sent: false" makes the page ask them to
@@ -233,7 +232,7 @@ export default function CheckoutForm({ initial, cancelled, canPay, publishableKe
           </span>
         </label>}
 
-        {error && <p className="co__error" role="alert">{error} <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">Or book a free call</a></p>}
+        {error && <p className="co__error" role="alert">{error} <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Or book a free call</a></p>}
 
         {canPay && (
           <>
@@ -244,7 +243,7 @@ export default function CheckoutForm({ initial, cancelled, canPay, publishableKe
         <button className={canPay ? "co-btn co-btn--wide" : "co-pay"} type="submit" name="action" value="quote" disabled={Boolean(busy)}>{busy === "quote" ? "One moment…" : canPay ? "Get a quotation instead" : "Get my quotation"}</button>
         <p className="co-sum__small co-sum__center">{canPay ? "" : "No payment now. "}We use your details only for your order or quotation. <a href="/privacy">Privacy</a></p>
         {canPay && <a className="co-call" href="/pay">Agreed a different price? Pay a custom amount</a>}
-        <a className="co-call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">Not sure? Book a free call first</a>
+        <a className="co-call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Not sure? Book a free call first</a>
       </aside>
     </form>
     </>

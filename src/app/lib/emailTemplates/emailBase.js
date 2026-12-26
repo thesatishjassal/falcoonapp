@@ -6,6 +6,12 @@
 // where supported (Apple Mail etc.) and fall back to Georgia / Arial.
 // ─────────────────────────────────────────────────────────────
 
+import {
+  BOOKING_URL,
+  EMAIL_TEMPLATE_SALES_EMAIL,
+  EMAIL_TEMPLATE_WHATSAPP_URL,
+} from "../contact-links";
+
 export const BRAND = {
   name: "Falcoon",
   black: "#0B0B0A",
@@ -21,9 +27,9 @@ export const BRAND = {
   onDark: "#A9A7A1", // muted text on black
   line: "#E4E0D6", // hairline on light
   lineDark: "#3A3935", // hairline on black
-  calendly: "https://calendly.com/thesatishjassal/free-strategy-call-uk",
-  salesEmail: "hoshima@falcoon.in", // sales enquiries + Q&A
-  whatsapp: "https://wa.me/919988738420", // TODO: replace with your WhatsApp number
+  calendly: BOOKING_URL,
+  salesEmail: EMAIL_TEMPLATE_SALES_EMAIL,
+  whatsapp: EMAIL_TEMPLATE_WHATSAPP_URL,
   serif: "'Fraunces',Georgia,'Times New Roman',serif",
   sans: "'DM Sans',Arial,Helvetica,sans-serif",
 };

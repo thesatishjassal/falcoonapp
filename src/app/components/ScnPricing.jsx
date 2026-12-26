@@ -1,4 +1,6 @@
 "use client";
+
+import { SALES_EMAIL } from "../lib/contact-links";
 import { useState, useMemo, useEffect, useRef } from "react";
 
 /* ---- EDIT THESE ----
@@ -108,7 +110,7 @@ export default function ScnPricing() {
       setDone(true);
     } catch {
       setErr(
-        "We couldn't send that. Try again, or email hello@falcoon.in with your details.",
+        `We couldn't send that. Try again, or email ${SALES_EMAIL} with your details.`,
       );
     }
     setBusy(false);

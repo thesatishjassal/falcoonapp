@@ -1,6 +1,7 @@
 import "../checkout.css";
 import { dmSans, fraunces } from "../fonts";
 import { getPaid } from "../stripe";
+import { SALES_EMAIL } from "../../lib/contact-links";
 
 export const metadata = {
   title: { absolute: "Thank you | Falcoon" },
@@ -40,7 +41,7 @@ export default async function SuccessPage({ searchParams }) {
             <p>We can't confirm it on this page yet. If you've paid, please don't pay again. Email us and we'll check it for you.</p>
           </>
         )}
-        <p className="co__hint">Questions? Email <a href="mailto:hello@falcoon.in">hello@falcoon.in</a>.</p>
+        <p className="co__hint">Questions? Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a>.</p>
       </div>
     </div>
   );

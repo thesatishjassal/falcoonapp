@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
+import { BOOKING_URL } from "../lib/contact-links";
 import "./about.css";
 import AboutPhoto from "./AboutPhoto";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const DESCRIPTION =
   "Falcoon builds done-for-you funnels for UK fitness coaches, programme creators and counsellors, with fixed pricing and no hidden fees.";
@@ -144,7 +143,7 @@ export default function AboutUs() {
             </p>
             <div className="abt-btns">
               <a
-                href={CALENDLY}
+                href={BOOKING_URL}
                 className="abt-btn"
                 target="_blank"
                 rel="noopener"
@@ -296,7 +295,7 @@ export default function AboutUs() {
             Book a free audit and we&apos;ll show you the funnel for your offer.
           </p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="abt-btn abt-d"
             target="_blank"
             rel="noopener"

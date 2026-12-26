@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { BOOKING_URL } from "../lib/contact-links";
 
 export default function OrderSummary({
   selections,
@@ -95,7 +96,7 @@ export default function OrderSummary({
           className="summary__btn summary__btn--primary"
           onClick={() => {
             window.open(
-              "https://calendly.com/thesatishjassal/free-strategy-call-uk",
+              BOOKING_URL,
               "_blank",
             );
           }}
@@ -207,7 +208,7 @@ export default function OrderSummary({
             <p className="order-sheet__alt">
               or{" "}
               <a
-                href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+                href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
               >

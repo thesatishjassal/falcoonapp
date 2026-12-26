@@ -7,8 +7,7 @@ import { useRouter } from "next/navigation";
 import { GROUPS, ROLES, firstFor, forRole, getCalculator } from "./calculators";
 import { Picture, Scene, ToolIcon } from "./Pictures";
 import { IN, LB, equivalent, readDuration, readEntry, readPair, splitDuration, splitPair } from "./units";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+import { BOOKING_URL } from "../../lib/contact-links";
 
 /* Keeps answers while the visitor moves between calculators, so they type height and
    weight once. Results also fill in later calculators (Daily calories into Macros, Body fat
@@ -535,7 +534,7 @@ export default function Calculator({ slug }) {
         </section>
 
         <p className="clc-cta">
-          Run a fitness business? <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a free audit</a> of your website.
+          Run a fitness business? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a free audit</a> of your website.
         </p>
       </div>
 

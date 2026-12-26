@@ -3,6 +3,7 @@ import Header from "./components/header";
 import Footer from "./components/footer";
 import SupportFloat from "./components/supportfloat";
 import Script from "next/script";
+import { SALES_EMAIL, X_URL } from "./lib/contact-links";
 
 const GTM_ID = "GTM-PFP7HD7C";
 const GA_ID = "G-NJLDLXL0MM"; // GA4 web stream 16385597662
@@ -170,13 +171,13 @@ const jsonLd = {
       image: OG_IMAGE,
       description:
         "Falcoon builds landing pages, stores, booking, payment and WhatsApp follow-up systems for UK personal trainers and online fitness coaches.",
-      email: "hello@falcoon.in",
+      email: SALES_EMAIL,
       // Placeholder phone removed: an invalid number can cause rich-result errors.
       // Add `telephone` only when you have a real, monitored number.
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "Sales",
-        email: "hello@falcoon.in",
+        email: SALES_EMAIL,
         areaServed: "GB",
         availableLanguage: ["English"],
       },
@@ -191,7 +192,7 @@ const jsonLd = {
         "Lead generation",
       ],
       // Add LinkedIn / Instagram here when those profiles exist.
-      sameAs: ["https://x.com/falcoon_in"],
+      sameAs: [X_URL],
     },
     {
       "@type": "WebSite",

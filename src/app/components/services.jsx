@@ -1,5 +1,7 @@
 "use client";
 
+import { BOOKING_URL } from "../lib/contact-links";
+
 const niches = [
   {
     emoji: "🏋️",
@@ -83,7 +85,7 @@ export default function BuildFor() {
           </p>
 
           <a
-            href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+            href={BOOKING_URL}
             className="classic-buildfor-cta-btn"
           >
             Get Started →
