@@ -16,10 +16,8 @@ import "./styles/sections.css";
 import "./styles/showcase.css";
 import "./styles/integrations.css";
 
-// IMPORTANT: use the host your site redirects TO. Open falcoon.in in a browser:
-// if the address bar changes to www.falcoon.in, keep the "www" version below;
-// if it stays on falcoon.in, remove "www". Canonical URLs and social previews
-// are built from this value, so it must match the live address.
+// Use NEXT_PUBLIC_SITE_URL for the preferred canonical host. Add legacy hosts
+// to NEXT_PUBLIC_SITE_ALIASES so next.config.mjs redirects them permanently.
 const URL_BASE = siteUrl;
 const OG_IMAGE = `${URL_BASE}/assets/images/falcoon_og.png`;
 

@@ -3,14 +3,44 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "falcoon.in" }],
-        destination: "https://www.falcoon.in/:path*",
-        permanent: true,
-      },
-    ];
+    const configuredUrl =
+      process.env.NEXT_PUBLIC_SITE_URL || "https://www.falcoon.in";
+    let preferredUrl;
+    try {
+      preferredUrl = new URL(
+        /^https?:\/\//i.test(configuredUrl)
+          ? configuredUrl
+          : `https://${configuredUrl}`,
+      );
+    } catch {
+      preferredUrl = new URL("https://www.falcoon.in");
+    }
+
+    const preferredHost = preferredUrl.hostname;
+    const aliasHosts = new Set();
+
+    for (const value of (process.env.NEXT_PUBLIC_SITE_ALIASES || "").split(",")) {
+      const host = value.trim();
+      if (host) aliasHosts.add(host.replace(/^https?:\/\//i, "").replace(/\/.*$/, ""));
+    }
+
+    if (preferredHost !== "falcoon.in" && preferredHost !== "www.falcoon.in") {
+      aliasHosts.add("falcoon.in");
+      aliasHosts.add("www.falcoon.in");
+    } else if (preferredHost === "www.falcoon.in") {
+      aliasHosts.add("falcoon.in");
+    } else if (preferredHost === "falcoon.in") {
+      aliasHosts.add("www.falcoon.in");
+    }
+
+    aliasHosts.delete(preferredHost);
+
+    return [...aliasHosts].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: `${preferredUrl.protocol}//${preferredHost}/:path*`,
+      permanent: true,
+    }));
   },
   async headers() {
     return [

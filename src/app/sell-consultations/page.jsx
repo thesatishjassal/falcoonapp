@@ -8,6 +8,7 @@ import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import ConsultHero from "./ConsultHero";
 import { PhotoStory, PhotoCards } from "./ScnPhotos";
 import { dmSans, fraunces } from "./fonts";
+import { siteUrl } from "../lib/site-config";
 
 const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
 const META_DESC =
@@ -17,11 +18,11 @@ export const metadata = {
   title: { absolute: META_TITLE },
   description: META_DESC,
   keywords: null,
-  alternates: { canonical: "https://www.falcoon.in/sell-consultations" },
+  alternates: { canonical: `${siteUrl}/sell-consultations` },
   openGraph: {
     title: "Get paid before the session | Falcoon for UK therapists",
     description: META_DESC,
-    url: "https://www.falcoon.in/sell-consultations",
+    url: `${siteUrl}/sell-consultations`,
     siteName: "Falcoon",
     locale: "en_GB",
     type: "website",

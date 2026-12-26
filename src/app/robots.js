@@ -1,5 +1,7 @@
+import { siteUrl } from "./lib/site-config";
+
 export default function robots() {
-  const host = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.falcoon.in").replace(/\/$/, "");
+  const host = siteUrl;
   return {
     rules: {
       userAgent: "*",

@@ -46,6 +46,37 @@ describe("Falcoon SEO routes", () => {
     );
   });
 
+  it("supports migrating the primary host to falcoon.co.uk", async () => {
+    const previousUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const previousAliases = process.env.NEXT_PUBLIC_SITE_ALIASES;
+    process.env.NEXT_PUBLIC_SITE_URL = "https://www.falcoon.co.uk";
+    process.env.NEXT_PUBLIC_SITE_ALIASES = "falcoon.co.uk,falcoon.in,www.falcoon.in";
+
+    try {
+      const redirects = await nextConfig.redirects();
+
+      expect(redirects).toContainEqual(
+        expect.objectContaining({
+          has: [{ type: "host", value: "falcoon.co.uk" }],
+          destination: "https://www.falcoon.co.uk/:path*",
+          permanent: true,
+        }),
+      );
+      expect(redirects).toContainEqual(
+        expect.objectContaining({
+          has: [{ type: "host", value: "www.falcoon.in" }],
+          destination: "https://www.falcoon.co.uk/:path*",
+          permanent: true,
+        }),
+      );
+    } finally {
+      if (previousUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+      else process.env.NEXT_PUBLIC_SITE_URL = previousUrl;
+      if (previousAliases === undefined) delete process.env.NEXT_PUBLIC_SITE_ALIASES;
+      else process.env.NEXT_PUBLIC_SITE_ALIASES = previousAliases;
+    }
+  });
+
   it("sets baseline security headers and disables the server banner", async () => {
     const headers = await nextConfig.headers();
     const globalHeaders = headers.find((entry) => entry.source === "/(.*)");

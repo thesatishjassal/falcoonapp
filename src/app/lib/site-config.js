@@ -1,5 +1,36 @@
-export const siteUrl =
-  (process.env.NEXT_PUBLIC_SITE_URL || "https://www.falcoon.in").replace(/\/$/, "");
+export function normalizeSiteUrl(value) {
+  const withProtocol = /^https?:\/\//i.test(value || "")
+    ? value.trim()
+    : `https://${(value || "").trim()}`;
+
+  try {
+    const url = new URL(withProtocol);
+    url.hash = "";
+    url.search = "";
+    url.pathname = "";
+    return url.origin.replace(/\/$/, "");
+  } catch {
+    return "https://www.falcoon.in";
+  }
+}
+
+export const siteUrl = normalizeSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.falcoon.in",
+);
+
+export function getSiteAliases() {
+  const aliases = (process.env.NEXT_PUBLIC_SITE_ALIASES || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  const primaryHost = new URL(siteUrl).hostname;
+  if (primaryHost !== "falcoon.in" && primaryHost !== "www.falcoon.in") {
+    aliases.push("falcoon.in", "www.falcoon.in");
+  }
+
+  return [...new Set(aliases)];
+}
 
 export const calendlyUrl =
   process.env.NEXT_PUBLIC_CALENDLY_URL ||

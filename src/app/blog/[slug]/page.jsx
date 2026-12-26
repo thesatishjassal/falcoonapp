@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dmSans, fraunces } from "../fonts";
 import { POSTS, AUTHOR, getPost, formatDate } from "../../../../posts";
+import { siteUrl } from "../../lib/site-config";
 import "../blog.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
@@ -34,7 +35,7 @@ export default async function PostPage({ params }) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const url = `https://www.falcoon.in/blog/${post.slug}`;
+  const url = `${siteUrl}/blog/${post.slug}`;
   const video = post.video; // optional: { id, title, description, uploadDate, duration }
 
   const article = {
@@ -45,7 +46,7 @@ export default async function PostPage({ params }) {
     datePublished: post.date,
     inLanguage: "en-GB",
     author: { "@type": "Person", name: AUTHOR.name },
-    publisher: { "@id": "https://www.falcoon.in/#organization" },
+    publisher: { "@id": `${siteUrl}/#organization` },
     mainEntityOfPage: url,
     ...(video &&
       video.schema !== false && { video: { "@id": `${url}#video` } }),
