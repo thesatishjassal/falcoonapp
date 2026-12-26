@@ -27,7 +27,6 @@ const EMPTY = {
   firstName: "",
   lastName: "",
   email: "",
-  phone: "",
   message: "",
   services: [],
 };
@@ -75,8 +74,6 @@ export default function ContactPage() {
     if (!form.email.trim()) e.email = "Enter your email address";
     else if (!/\S+@\S+\.\S+/.test(form.email))
       e.email = "Enter a valid email address";
-    if (!form.phone.trim()) e.phone = "Enter your phone number";
-    else if (form.phone.length < 10) e.phone = "Enter a valid phone number";
     if (!form.message.trim()) e.message = "Enter a message";
     return e;
   };
@@ -187,12 +184,6 @@ export default function ContactPage() {
               <label htmlFor="cnt-email">Email</label>
               <input type="email" autoComplete="email" {...field("email")} />
               {fieldError("email")}
-            </div>
-
-            <div className="cnt-field">
-              <label htmlFor="cnt-phone">Phone number</label>
-              <input type="tel" autoComplete="tel" {...field("phone")} />
-              {fieldError("phone")}
             </div>
 
             <div className="cnt-field">

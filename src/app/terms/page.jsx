@@ -112,8 +112,8 @@ export default function TermsPage() {
                 {s.contact && (
                   <p>
                     For any questions, contact us at{" "}
-                    <a href="mailto:thesatishjassal@gmail.com">
-                      thesatishjassal@gmail.com
+                    <a href="mailto:hoshima@falcoon.in">
+                      hoshima@falcoon.in
                     </a>
                     .
                   </p>

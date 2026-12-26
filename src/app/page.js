@@ -4,30 +4,17 @@ import HvToolLogo from "./components/HvToolLogo";
 import { PhotoStory } from "./components/HomePhotos";
 import { gbp } from "./components/falcoon-pricing";
 import { calendlyUrl } from "./lib/site-config";
+import { FOUNDING_PRICE_ACTIVE, MONTHLY_PRICE, OFFER } from "./lib/offer-config";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
 const CALENDLY = calendlyUrl;
-
-/*
-  PRICES: the same as falcoon.in/sell-consultations. Change both together.
-  "later" is the price after the introductory offer for the first 5 customers.
-*/
-const SOLO = { monthly: 99, later: 149, minMonths: 3 };
-const ADS = { setup: 349, later: 499, monthly: 99 };
-const CUSTOM_FROM = 1499;
-const FIRST_CUSTOMERS = 5;
-const PRICE = `${gbp(SOLO.monthly)}/month`;
-const PLANS_URL = "/sell-consultations#pricing";
-
-/*
-  LIVE: false = main buttons say "Get early access" and open the booking calendar.
-        true  = main buttons say "Get my quotation" and open the plans.
-  Switch to true once the dashboards are ready for real clients.
-*/
-const LIVE = false;
-const START = LIVE
-  ? { label: "Get my quotation", href: PLANS_URL }
-  : { label: "Get early access", href: CALENDLY, target: "_blank", rel: "noopener noreferrer" };
+const PRICE = `${gbp(MONTHLY_PRICE)}/month`;
+const START = {
+  label: "Book a free audit",
+  href: CALENDLY,
+  target: "_blank",
+  rel: "noopener noreferrer",
+};
 
 function StartButton({ className = "", children }) {
   const { label, ...link } = START;
@@ -88,7 +75,7 @@ function Icon({ name, size = 22 }) {
 /* Content                                                            */
 /* ------------------------------------------------------------------ */
 // Keep exactly five words: the CSS animation is timed to that number.
-const ROTATE = ["sessions", "counselling", "coaching", "expertise", "advice"];
+const ROTATE = ["coaching", "fitness", "nutrition", "programmes", "sessions"];
 
 const TRUST = [
   ["card", "Paid into your own account"],
@@ -111,8 +98,6 @@ const TOOLS = [
   { name: "Gmail", slug: "gmail" },
   { name: "WhatsApp", slug: "whatsapp" },
   { name: "Instagram", slug: "instagram" },
-  { name: "Meta Ads", slug: "meta" },
-  { name: "Google Ads", slug: "googleads" },
 ];
 
 function ToolItem({ tool, hidden }) {
@@ -176,7 +161,7 @@ const VALUE = [
   ["card", "Paid before you start", "Clients pay by Stripe or PayPal when they book, so every session in your diary is already paid for.", "Money first"],
   ["calendar", "The meeting link sends itself", "A Google Meet or Zoom link is created for each booking and sent to your client.", "No copy and paste"],
   ["bell", "Fewer missed sessions", "Reminders go out before every session, without you writing a single message.", "Automatic reminders"],
-  ["megaphone", "One link for everything", "Use your page link in your Instagram bio, your ads, your stories and your DMs.", "Ready for ads"],
+  ["megaphone", "One link for everything", "Use your page link in your Instagram bio, stories and DMs.", "Easy to share"],
   ["moon", "Open 24/7", "People decide late at night. Your page lets them pick a time and pay there and then.", "Bookings while you sleep"],
   ["key", "Your money, your account", "Payments go straight into your own Stripe or PayPal account, never through us.", "Paid directly"],
 ];
@@ -185,7 +170,7 @@ const HOW = [
   ["form", "Tell us about your offer", "Fill in one form: what you offer, your price, your photos, and a video if you have one."],
   ["call", "Join one short call", "We go through your page together and agree what will help visitors book."],
   ["zap", "We build and connect it", "Landing page, both dashboards, payments and meeting links, all tested for you."],
-  ["rocket", "Share your link", "Put it on Instagram, in your ads or in a message, and start taking paid bookings."],
+  ["rocket", "Share your link", "Put it on your social profiles or send it directly to prospective clients."],
 ];
 
 
@@ -230,20 +215,19 @@ const TESTIMONIALS = [
   */
 ];
 
-const SITE_TITLE = "Fitness Website Design UK | Falcoon";
-const SITE_DESCRIPTION = `Sell more one-to-one consultations. Get a custom landing page, a coach dashboard and a client dashboard, with bookings, payments, meeting links and reminders automated. ${PRICE}, domain and hosting included.`;
+const SITE_TITLE = "Online Coach Funnels for UK Fitness & Nutrition | Falcoon";
+const SITE_DESCRIPTION = `Done-for-you booking, payment and follow-up systems for UK online fitness and nutrition coaches. ${PRICE}, with no setup fee.`;
 
 export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
-    "sell consultations online UK",
-    "landing page for coaches UK",
-    "consultation booking system",
-    "coach dashboard",
-    "client dashboard for coaches",
-    "counsellor online booking and payments",
-    "Google Meet and Zoom booking with payment",
+    "online fitness coach website UK",
+    "nutrition coach booking system",
+    "fitness coaching sales funnel",
+    "online coach booking and payments",
+    "fitness programme landing page",
+    "coach client dashboard",
   ],
   alternates: { canonical: "/" },
   openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "en_GB", type: "website", siteName: "Falcoon" },
@@ -253,31 +237,19 @@ export const metadata = {
 const FAQS = [
   {
     q: "What exactly do I get?",
-    a: "A custom landing page for your one-to-one consultation, a dashboard for you, a dashboard for your clients, and the automation that connects them: booking, payment, meeting links and reminders. Your domain and hosting are included.",
+    a: "A custom landing page, booking and payment flow, client dashboard and the reminders connected to your offer. The exact setup is agreed before work starts.",
   },
   {
     q: "How much does it cost?",
-    a: `Solo is ${gbp(SOLO.monthly)} a month with nothing to pay upfront. It has a ${SOLO.minMonths}-month minimum, then runs month to month. That covers your page, both dashboards, the automation, domain, hosting, email and 30 minutes of page edits a month. This is an introductory price for our first ${FIRST_CUSTOMERS} customers; after that it is ${gbp(SOLO.later)} a month for new customers. Prices are before VAT, and Stripe and PayPal charge their own payment fees.`,
+    a: `The current monthly price is ${gbp(MONTHLY_PRICE)} with no setup fee and a ${OFFER.minimumMonths}-month minimum, then month to month. ${FOUNDING_PRICE_ACTIVE ? `The introductory price is for the first ${OFFER.foundingCustomers} customers; new customers after that pay ${gbp(OFFER.standardMonthly)} a month.` : "The founding offer has ended; the standard monthly price applies."} Payment providers may charge their own transaction fees.`,
   },
-  {
-    q: "What do ads cost?",
-    a: `Ads are optional. Setup is ${gbp(ADS.setup)} one-time, then management is ${gbp(ADS.monthly)} a month for each platform, on top of the ${gbp(SOLO.monthly)} for your page. You pay your ad budget to Meta or Google. After our first ${FIRST_CUSTOMERS} customers, setup is ${gbp(ADS.later)}.`,
-  },
-  ...(LIVE
-    ? []
-    : [
-        {
-          q: "Can I use it today?",
-          a: "We're opening early access first. Book a free call and we'll show you what's ready and agree your start date.",
-        },
-      ]),
   {
     q: "How is this different from a booking link?",
     a: "With most booking-link tools you get a profile, or you build the page yourself. We design and build a sales page around your offer and put it on your own domain. The booking, payment and reminders are already connected behind it.",
   },
   {
     q: "Is this a full website?",
-    a: "No, and that's the point. It's one sales page with one goal: getting the visitor to book your consultation. That makes it a better place to send people from ads and Instagram than a website with lots of menus.",
+    a: "No. It is a focused sales page with one goal: helping a visitor understand your offer and take the next step. It can complement your existing website.",
   },
   {
     q: "Do I need a video?",
@@ -286,10 +258,6 @@ const FAQS = [
   {
     q: "Which payment and meeting tools does it work with?",
     a: "Stripe and PayPal for payments, and Google Meet and Zoom for sessions. We connect them for you.",
-  },
-  {
-    q: "Can I use the page for Instagram ads?",
-    a: "Yes. It's one link you can use in ads, your bio, stories and messages. You can run ads yourself, or we can set them up for you.",
   },
   {
     q: "Do you store my session notes?",
@@ -306,7 +274,7 @@ const jsonLd = {
       description: SITE_DESCRIPTION,
       areaServed: { "@type": "Country", name: "United Kingdom" },
       priceRange: PRICE,
-      serviceType: ["Custom consultation landing pages", "Booking, payment and client dashboards for coaches", "Meta and Google Ads"],
+      serviceType: ["Coaching landing pages", "Booking, payment and client dashboards for coaches"],
     },
     {
       "@type": "FAQPage",
@@ -460,9 +428,9 @@ export default function HomePage() {
       <section className="hv-hero" aria-labelledby="hv-h1">
         <div className="hv-c hv-hero-in">
           <div className="hv-hero-copy">
-            <p className="hv-eyebrow">For UK coaches, counsellors and therapists</p>
+            <p className="hv-eyebrow">For UK online fitness and nutrition coaches</p>
             <h1 id="hv-h1">
-              <span className="hv-sr">Turn your sessions into paying clients, on autopilot.</span>
+              <span className="hv-sr">Turn your coaching into paying clients, on autopilot.</span>
               <span aria-hidden="true">
                 Turn your{" "}
                 <span className="hv-rot">
@@ -558,7 +526,7 @@ export default function HomePage() {
           <div className="hv-head hv-center">
             <p className="hv-label">What you get</p>
             <h2 id="hv-svc-h">One page. Two dashboards. <em>All connected.</em></h2>
-            <p className="hv-lead">Everything you need to sell one-to-one consultations, built and set up for you.</p>
+            <p className="hv-lead">A focused way to present your coaching offer, take bookings and payments, and follow up with clients.</p>
           </div>
           <div className="hv-services">
             {INCLUDED.map((s) => (
@@ -638,35 +606,21 @@ export default function HomePage() {
         <div className="hv-c">
           <div className="hv-head hv-center">
             <p className="hv-label">Pricing</p>
-            <h2 id="hv-price-h">Nothing upfront. <em>One monthly price.</em></h2>
-            <p className="hv-lead">Start with your page and dashboards. Add ads when you want more people to see it.</p>
+            <h2 id="hv-price-h">No setup fee. <em>One monthly price.</em></h2>
+            <p className="hv-lead">A clear monthly plan for your coaching page and connected client flow.</p>
           </div>
-          <div className="hv-prices">
+          <div className="hv-prices" style={{ gridTemplateColumns: "minmax(0, 400px)", justifyContent: "center" }}>
             <article className="hv-pcard hv-pcard-pop">
               <span className="hv-pop">Start here</span>
               <span className="hv-ico"><Icon name="consult" /></span>
-              <h3>Solo</h3>
-              <p className="hv-pbig">{gbp(SOLO.monthly)}<small>/month</small></p>
-              <p>Your page, both dashboards, automation, domain, hosting and 30 minutes of page edits a month. {SOLO.minMonths}-month minimum, then month to month.</p>
+              <h3>Online coaching plan</h3>
+              <p className="hv-pbig">{PRICE}</p>
+              <p>No setup fee. {OFFER.minimumMonths}-month minimum, then month to month. {FOUNDING_PRICE_ACTIVE ? `Introductory price for the first ${OFFER.foundingCustomers} customers; then ${gbp(OFFER.standardMonthly)}/month for new customers.` : "The founding offer has ended; the standard monthly price applies."}</p>
               <StartButton />
-            </article>
-            <article className="hv-pcard">
-              <span className="hv-ico"><Icon name="megaphone" /></span>
-              <h3>Solo + Ads</h3>
-              <p className="hv-pbig">{gbp(ADS.setup)}<small> one-time</small></p>
-              <p>Then from {gbp(SOLO.monthly + ADS.monthly)} a month: {gbp(SOLO.monthly)} for your page and {gbp(ADS.monthly)} per ad platform. {SOLO.minMonths}-month minimum. Ad budget is extra.</p>
-              <Link href={PLANS_URL} className="hv-btn hv-btn-dark">Compare plans <span aria-hidden="true">→</span></Link>
-            </article>
-            <article className="hv-pcard">
-              <span className="hv-ico"><Icon name="layout" /></span>
-              <h3>Fully custom design</h3>
-              <p className="hv-pbig"><small>From </small>£{CUSTOM_FROM.toLocaleString("en-GB")}</p>
-              <p>For practices that want something designed from scratch. We agree the details and price with you on a call.</p>
-              <a href={CALENDLY} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk it through <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <p className="hc-offer">
-            Introductory prices for our first {FIRST_CUSTOMERS} customers, who keep the {gbp(SOLO.monthly)} for 12 months. After that, new customers pay {gbp(SOLO.later)} a month for Solo and {gbp(ADS.later)} for ads setup. All prices are before VAT.
+            {FOUNDING_PRICE_ACTIVE ? `Introductory price for the first ${OFFER.foundingCustomers} customers. After that, new customers pay ${gbp(OFFER.standardMonthly)} a month.` : `The founding offer has ended. New customers pay ${gbp(OFFER.standardMonthly)} a month.`}
           </p>
           <ul className="hv-promise" aria-label="Our promises">
             {SAFEGUARDS.map(([ic, t]) => <li key={t}><Icon name={ic} size={18} />{t}</li>)}
@@ -674,12 +628,12 @@ export default function HomePage() {
           <PhotoStory
             gap
             photo="call"
-            title="Not sure if it fits your practice? Let's talk."
-            text="Book a free call before you commit to anything."
+            title="Not sure if it fits your coaching business? Let's talk."
+            text="Book a free audit before you commit to anything."
             points={["See how it would work for you", "Know the price before you start", "No obligation to buy"]}
           >
             <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
-              <Icon name="call" size={17} /> Book a free call
+              <Icon name="call" size={17} /> Book a free audit
             </a>
           </PhotoStory>
         </div>
@@ -731,7 +685,7 @@ export default function HomePage() {
       {/* FINAL CTA */}
       <section className="hv-final" id="start" aria-labelledby="hv-final-h">
         <div className="hv-c hv-center">
-          <h2 id="hv-final-h">Ready to sell more <em>consultations?</em></h2>
+          <h2 id="hv-final-h">Ready to grow your <em>coaching business?</em></h2>
           <p className="hv-lead">Your own landing page, two dashboards and a system that runs itself, for {PRICE}.</p>
           <div className="hv-ctas hv-ctas-c">
             <StartButton />
@@ -742,8 +696,8 @@ export default function HomePage() {
 
       {/* Mobile sticky bar */}
       <nav className="hv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
-          <Icon name="call" size={19} /><span>Free call</span>
+        <a href={CALENDLY} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free audit">
+          <Icon name="call" size={19} /><span>Free audit</span>
         </a>
         <StartButton className="hv-mbar-buy">{START.label} · {PRICE}</StartButton>
       </nav>

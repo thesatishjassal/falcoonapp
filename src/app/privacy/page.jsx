@@ -1,7 +1,7 @@
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./privacy.css";
 
-const EMAIL = "thesatishjassal@gmail.com";
+const EMAIL = "hoshima@falcoon.in";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function HelpCenterPage() {
   return (
     <section className="falcoon-help">
@@ -19,16 +21,17 @@ export default function HelpCenterPage() {
           <div className="falcoon-help__item">
             <h4>How does Falcoon work?</h4>
             <p>
-              Falcoon helps fitness professionals create a complete system to
-              get leads, accept payments, and deliver services automatically.
+              Falcoon builds pages and connected booking, payment or follow-up
+              flows for fitness and nutrition businesses. The setup depends on
+              the service you choose and is agreed before work starts.
             </p>
           </div>
 
           <div className="falcoon-help__item">
             <h4>What do I need to begin?</h4>
             <p>
-              You only need your service or program. We handle the rest —
-              funnels, pages, payments, and automation.
+              Start with your offer and the outcome you want. Book a free audit
+              so we can confirm the right scope and what information is needed.
             </p>
           </div>
         </div>
@@ -40,8 +43,9 @@ export default function HelpCenterPage() {
           <div className="falcoon-help__item">
             <h4>Which payment gateways are supported?</h4>
             <p>
-              We support Razorpay, Stripe, and PayPal for secure and smooth
-              transactions.
+              Payment options depend on the project. Our current service pages
+              describe Stripe, PayPal and GoCardless where relevant; the exact
+              provider and setup are confirmed with you before work starts.
             </p>
           </div>
 
@@ -61,8 +65,8 @@ export default function HelpCenterPage() {
           <div className="falcoon-help__item">
             <h4>How do I get clients?</h4>
             <p>
-              We build a system using ads, landing pages, and automation that
-              brings leads and converts them into paying clients.
+              We build landing pages, booking or payment flows and follow-up
+              where they fit your offer. Ad management is not currently offered.
             </p>
           </div>
 
@@ -78,9 +82,9 @@ export default function HelpCenterPage() {
         <div className="falcoon-help__cta">
           <h3>Still need help?</h3>
           <p>Contact our team and we’ll assist you quickly.</p>
-          <button className="falcoon-btn falcoon-btn--dark">
-            Contact Support →
-          </button>
+          <a className="falcoon-btn falcoon-btn--dark" href="mailto:hoshima@falcoon.in">
+            Email support →
+          </a>
         </div>
 
       </div>

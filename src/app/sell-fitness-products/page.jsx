@@ -4,9 +4,12 @@ import "./sales.css";
 import ProductHero from "./ProductHero";
 import { PhotoStory, PhotoCards } from "./SfpPhotos";
 import SvMotion from "./SvMotion";
-import { BUY, checkoutHref } from "../checkout/plans";
+import { BUY } from "../checkout/plans";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
+import { FOUNDING_PRICE_ACTIVE, MONTHLY_PRICE, OFFER } from "../lib/offer-config";
+import { gbp } from "../components/falcoon-pricing";
+import { calendlyUrl } from "../lib/site-config";
 
 export const metadata = {
   title: "Fitness Product Sales Page | Falcoon",
@@ -31,8 +34,7 @@ export const metadata = {
 /* /checkout with this product and that plan already chosen.           */
 /* Checkout prices are set in app/api/plans.js.                   */
 /* ------------------------------------------------------------------ */
-const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const PRODUCT_ID = "products";
+const BOOK_URL = calendlyUrl;
 
 /* ------------------------------------------------------------------ */
 /* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
@@ -79,11 +81,11 @@ function Icon({ name, size = 22 }) {
 function CtaPair({ dark = false, center = false }) {
   return (
     <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
-      <a className="sp-btn sp-btn--buy" href="#pricing">
-        <Icon name="card" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
+      <a className="sp-btn sp-btn--buy" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+        <Icon name="phone" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
-      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-        <Icon name="phone" size={18} /> Book a free call
+      <a className="sp-btn sp-btn--call" href="#pricing">
+        See pricing
       </a>
     </div>
   );
@@ -161,8 +163,8 @@ const SAFEGUARDS = [
    active to false and raise the prices in PLANS (price and bill), FAQ and
    app/api/plans.js. */
 const FOUNDING = {
-  active: true,
-  text: "Introductory offer for our first 5 customers. After that, new customers pay the higher price shown. You keep your £99 page care price for 12 months.",
+  active: FOUNDING_PRICE_ACTIVE,
+  text: `Introductory price for the first ${OFFER.foundingCustomers} customers. New customers after that pay ${gbp(OFFER.standardMonthly)} a month.`,
 };
 
 /* was = price after the offer, shown struck through during the founding offer.
@@ -171,33 +173,20 @@ const FOUNDING = {
    cta: "buy" = Buy now (opens /checkout), "call" = Book a free call. */
 const PLANS = [
   {
-    id: "solo", name: "Solo", tagline: "Your product page, built and looked after.", was: "£149", price: "£99", unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
-    bill: [["Pay once", "£0"], ["Page care", "£99 a month"]],
+    id: "solo", name: "Solo", tagline: "Your product page, built and looked after.", was: FOUNDING_PRICE_ACTIVE ? gbp(OFFER.standardMonthly) : "", price: gbp(MONTHLY_PRICE), unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
+    bill: [["Pay once", gbp(OFFER.setupFee)], ["Page care", `${gbp(MONTHLY_PRICE)} a month`]],
     features: ["Sales page for your digital products", "Checkout: card, PayPal, Apple Pay, Google Pay", "Instant, secure downloads", "Order bumps and bundles", "Every order in one sheet", "Hosting, domain and email included", "Page edits every month (30 minutes)"],
-    note: "3-month minimum, then month to month.",
-  },
-  {
-    id: "ads", name: "Solo + Ads", tagline: "Your product page, plus ads to bring people to it.", was: "£499", price: "£349", unit: "one-time", monthly: "then from £198 a month", badge: "Get more buyers", popular: true, cta: "buy",
-    bill: [["Pay once: ads setup", "£349"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
-    features: ["Everything in Solo", "Facebook and Google Ads set up for you", "Ads checked and improved every month", "Monthly report on your ads and sales"],
-    note: "Ad budget is extra. 3-month minimum, then month to month.",
-  },
-  {
-    id: "complete", name: "Full Campaign", tagline: "Sell products, programmes and consultations.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £249 a month", badge: "All 3 pages", cta: "buy",
-    bill: [["Pay once: development and ads setup", "£499"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
-    features: ["Everything in Solo + Ads", "Landing page for your programme", "Booking page for your consultations", "Page care covers all 3 pages"],
-    note: "Ad budget is extra. 3-month minimum, then month to month.",
+    note: `${OFFER.minimumMonths}-month minimum, then month to month.`,
   },
 ];
 
 const PLAN_EXTRAS = [
-  ["chart", "Your ad budget is separate. You choose it and pay Facebook or Google directly."],
-  ["card", "Fixed prices in GBP, before VAT. No hidden fees."],
+  ["chart", "For a different scope, we will agree the price with you before work starts."],
+  ["card", "Pricing is in GBP. Payment providers may charge their own fees."],
 ];
 
 const DIRECT_COSTS = [
   ["Card fees", "about 1.5% + 20p", "Per standard UK card payment. About 94p on a £49 plan."],
-  ["Ad budget", "you choose", "Only on Solo + Ads and Complete. Paid straight to Facebook or Google."],
 ];
 
 const PROMISES = [
@@ -208,10 +197,8 @@ const PROMISES = [
 
 const FAQ = [
   BUY.faq,
-  ["What do I pay once, and what do I pay monthly?", "You pay once for building: £349 for ads setup, or £499 for your programme and consultation pages plus ads setup. Solo has nothing to pay upfront. You pay monthly for running it: £99 for page care, and £99 for each ad platform we manage."],
-  ["What will my first bill be?", "Solo is £99. Solo + Ads is £598: £349 setup plus your first £249 of ads management. Full Campaign is £748: £499 setup plus £249 in monthly services. Once ads are live, you pay £249 a month for one ad platform, or £348 for two platforms. Prices are before VAT, and your ad budget is separate."],
-  ["Can I stop the ads and keep my page?", "Yes. After the 3-month minimum you can stop ads management at any time and keep your page for £99 a month."],
-  ["Which plan do I need?", "Choose Solo if you already have followers who want to buy and need a page that sells and delivers. Choose Solo + Ads if you want more people to find you. Choose Complete if you also sell a programme and consultations."],
+  ["Do you offer ads management?", "Not at the moment. You can still share your product page through your own channels."],
+  ["What do I pay once, and what do I pay monthly?", `There is no setup fee. The monthly price is ${gbp(MONTHLY_PRICE)} with a ${OFFER.minimumMonths}-month minimum, then month to month. The introductory rate is for the first ${OFFER.foundingCustomers} customers; new customers after that pay ${gbp(OFFER.standardMonthly)} a month.`],
   ["Do I need Shopify?", "No. You sell through Stripe checkout, so there's no monthly store fee."],
   ["Can I sell supplements or merch?", "No. We build for digital products only, such as training plans, ebooks, meal plans and recipe books."],
   ["Do I need to be technical?", "No. We set up a new login for you and connect every tool. Your part is about 20 minutes: fill in one form and verify payments on your phone. No meetings, no passwords to hand over."],
@@ -225,7 +212,7 @@ const TESTIMONIALS = [
   // { quote: "…", name: "Jordan", role: "Online PT, Manchester" },
 ];
 
-const buyHref = (id) => checkoutHref(PRODUCT_ID, id);
+const buyHref = () => BOOK_URL;
 
 /* ------------------------------------------------------------------ */
 

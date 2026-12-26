@@ -3,12 +3,14 @@ import "./scn-visuals.css";
 import "./sales.css";
 import ScnMotion from "../components/ScnMotion";
 import SvMotion from "./SvMotion";
-import { BUY, checkoutHref } from "../checkout/plans";
+import { BUY } from "../checkout/plans";
 import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import ConsultHero from "./ConsultHero";
 import { PhotoStory, PhotoCards } from "./ScnPhotos";
 import { dmSans, fraunces } from "./fonts";
-import { siteUrl } from "../lib/site-config";
+import { calendlyUrl, siteUrl } from "../lib/site-config";
+import { FOUNDING_PRICE_ACTIVE, MONTHLY_PRICE, OFFER } from "../lib/offer-config";
+import { gbp } from "../components/falcoon-pricing";
 
 const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
 const META_DESC =
@@ -43,8 +45,7 @@ export const metadata = {
 /* /checkout with this product and that plan already chosen.           */
 /* Checkout prices are set in app/api/plans.js.                   */
 /* ------------------------------------------------------------------ */
-const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const PRODUCT_ID = "consultations";
+const BOOK_URL = calendlyUrl;
 
 /* ------------------------------------------------------------------ */
 /* Icons: one inline set, no dependency. Decorative (aria-hidden).     */
@@ -91,14 +92,14 @@ function Icon({ name, size = 22 }) {
 }
 
 /* The two buttons, used in the hero, the offer and the final section. */
-function CtaPair({ dark = false, center = false, buyHref = "#pricing", buyLabel = BUY.label }) {
+function CtaPair({ dark = false, center = false }) {
   return (
     <div className={`sp-cta${dark ? " sp-cta--dark" : ""}${center ? " sp-cta--center" : ""}`}>
-      <a className="sp-btn sp-btn--buy" href={buyHref}>
-        <Icon name="card" size={18} /> {buyLabel} <span className="sp-btn__arrow" aria-hidden="true">→</span>
+      <a className="sp-btn sp-btn--buy" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+        <Icon name="phone" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
-      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-        <Icon name="phone" size={18} /> Book a free call
+      <a className="sp-btn sp-btn--call" href="#pricing">
+        See pricing
       </a>
     </div>
   );
@@ -173,8 +174,8 @@ const TOOLS = ["Stripe", "Calendly", "Google Meet", "Zoom", "WhatsApp", "Gmail",
    active to false and raise the prices in PLANS (price and bill), FAQ and
    app/api/plans.js. */
 const FOUNDING = {
-  active: true,
-  text: "Introductory offer for our first 5 customers. After that, new customers pay the higher price shown. You keep your £99 page care price for 12 months.",
+  active: FOUNDING_PRICE_ACTIVE,
+  text: `Introductory price for the first ${OFFER.foundingCustomers} customers. New customers after that pay ${gbp(OFFER.standardMonthly)} a month.`,
 };
 
 /* Every plan includes the full funnel. Bigger plans add more on top.
@@ -184,28 +185,16 @@ const FOUNDING = {
    bill = the breakdown: what is paid once and what is paid monthly. */
 const PLANS = [
   {
-    id: "solo", name: "Solo", tagline: "Your booking page, built and looked after.", was: "£149", price: "£99", unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
-    bill: [["Pay once", "£0"], ["Page care", "£99 a month"]],
+    id: "solo", name: "Solo", tagline: "Your booking page, built and looked after.", was: FOUNDING_PRICE_ACTIVE ? gbp(OFFER.standardMonthly) : "", price: gbp(MONTHLY_PRICE), unit: "a month", monthly: "Nothing to pay upfront", badge: "Start here", cta: "buy",
+    bill: [["Pay once", gbp(OFFER.setupFee)], ["Page care", `${gbp(MONTHLY_PRICE)} a month`]],
     features: ["Booking page for your consultations", "Clients pay when they book", "Video link and reminders sent for you", "Hosting, domain and email included", "Page edits every month (30 minutes)"],
-    note: "3-month minimum, then month to month.",
-  },
-  {
-    id: "ads", name: "Solo + Ads", tagline: "Your booking page, plus ads to bring people to it.", was: "£499", price: "£349", unit: "one-time", monthly: "then from £198 a month", badge: "Get more enquiries", popular: true, cta: "buy",
-    bill: [["Pay once: ads setup", "£349"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
-    features: ["Everything in Solo", "Facebook and Google Ads set up for you", "Ads checked and improved every month", "Monthly report on your ads and bookings"],
-    note: "Ad budget is extra. 3-month minimum, then month to month.",
-  },
-  {
-    id: "complete", name: "Full Campaign", tagline: "Sell consultations, programmes and products.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £249 a month", badge: "All 3 pages", cta: "buy",
-    bill: [["Pay once: development and ads setup", "£499"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
-    features: ["Everything in Solo + Ads", "Landing page for your programme", "Landing page for your digital product", "Page care covers all 3 pages"],
-    note: "Ad budget is extra. 3-month minimum, then month to month.",
+    note: `${OFFER.minimumMonths}-month minimum, then month to month.`,
   },
 ];
 
 const PLAN_EXTRAS = [
-  ["layout", "Want a fully custom design? Custom builds start at £1,499."],
-  ["card", "Fixed prices in GBP, before VAT. No hidden fees."],
+  ["layout", "For a different scope, we will agree the price with you before work starts."],
+  ["card", "Pricing is in GBP. Payment providers may charge their own fees."],
 ];
 
 const DIRECT_COSTS = [
@@ -213,7 +202,6 @@ const DIRECT_COSTS = [
   ["Calendly", "about $12/month", "Lets clients pay when they book."],
   ["WhatsApp messages", "about $3/month", "A few pence per reminder."],
   ["Google Meet", "Free", "No time limit on one-to-one sessions."],
-  ["Ad budget", "You choose", "Only on Solo + Ads and Complete. Paid straight to Facebook and Google."],
 ];
 
 const PRIVACY = [
@@ -232,11 +220,8 @@ const PROMISES = [
 const FAQ = [
   BUY.faq,
   ["Is it okay to take payment before the session?", "Yes. Paying at booking is common in UK private practice. What matters is being clear about your fee and cancellation terms before the first session, so we show both on your booking page and in every confirmation."],
-  ["Which plan do I need?", "Choose Solo if you already get enquiries and need a page that books and takes payment. Choose Solo + Ads if you want more people to find you. Choose Complete if you also sell a programme and a digital product."],
-  ["Is the ad budget included?", "No. Ads management pays for our work. You set the ad budget and pay Facebook or Google directly. We can't promise a set number of bookings, but you'll see what your ads bring in every month."],
-  ["What do I pay once, and what do I pay monthly?", "You pay once for building: £349 for ads setup, or £499 for your programme and product pages plus ads setup. Solo has nothing to pay upfront. You pay monthly for running it: £99 for page care, and £99 for each ad platform we manage."],
-  ["What will my first bill be?", "Solo is £99. Solo + Ads is £598: £349 setup plus your first £249 of ads management. Full Campaign is £748: £499 setup plus £249 in monthly services. Once ads are live, you pay £249 a month for one ad platform, or £348 for two platforms. Prices are before VAT, and your ad budget is separate."],
-  ["Can I stop the ads and keep my page?", "Yes. After the 3-month minimum you can stop ads management at any time and keep your page for £99 a month."],
+  ["Do you offer ads management?", "Not at the moment. You can still share your booking page through your own channels."],
+  ["What do I pay once, and what do I pay monthly?", `There is no setup fee. The monthly price is ${gbp(MONTHLY_PRICE)} with a ${OFFER.minimumMonths}-month minimum, then month to month. The introductory rate is for the first ${OFFER.foundingCustomers} customers; new customers after that pay ${gbp(OFFER.standardMonthly)} a month.`],
   ["Can I change plan later?", "Yes. Tell us and we'll move you to the plan that fits. You keep your page, domain and accounts."],
   ["Do I need to be technical?", "No. We set up a practice login (like hello@yourpractice.co.uk) and connect everything. Your part is about 20 minutes: fill in one form, verify Stripe on your phone and forward one WhatsApp code."],
   ["Who owns the accounts?", "You do. Stripe, Calendly, WhatsApp, your domain and email are in your name. We only have a separate admin login."],
@@ -249,7 +234,7 @@ const TESTIMONIALS = [
   // { quote: "…", name: "Sarah", role: "Integrative counsellor, Leeds" },
 ];
 
-const buyHref = (id) => checkoutHref(PRODUCT_ID, id);
+const buyHref = () => BOOK_URL;
 
 /* ------------------------------------------------------------------ */
 

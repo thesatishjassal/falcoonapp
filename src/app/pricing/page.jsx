@@ -4,8 +4,10 @@ import "./pricing-extra.css";
 
 import { PhotoStory, ProductPhoto } from "./PricingPhotos";
 import { dmSans, fraunces } from "./fonts";
+import { calendlyUrl } from "../lib/site-config";
+import { FOUNDING_PRICE_ACTIVE, MONTHLY_PRICE, OFFER } from "../lib/offer-config";
 
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+const CALENDLY = calendlyUrl;
 
 // Products on sale now. The others show as disabled "Coming soon" cards.
 // To launch one, add its id: "products" or "programmes".
@@ -13,20 +15,16 @@ const LIVE_PRODUCTS = ["consultations"];
 const isLive = (s) => LIVE_PRODUCTS.includes(s.id);
 const CARDS = [...SERVICES.filter(isLive), ...SERVICES.filter((s) => !isLive(s))];
 
-// Same figures as /sell-consultations. Change both together.
-const INTRO = { customers: 5, laterMonthly: 149, keepMonths: 12 };
-const ADS = { setup: 349, monthly: 249 };
-
 // The one Falcoon plan. Change the price, term or features here only.
 const PLAN = {
   name: "Falcoon plan",
-  monthly: 99,
-  minMonths: 3,
-  // Paste your £99/month subscription payment link here.
+  monthly: MONTHLY_PRICE,
+  minMonths: OFFER.minimumMonths,
+  // Paste the active monthly subscription payment link here when checkout is ready.
   // While this is empty, every main button books a free call instead.
   paymentLink: "",
   features: [
-    "Landing page for your consultation, built for you",
+    "Landing page for your coaching offer, built for you",
     "Payments into your own account",
     "Automatic booking reminders",
     "Lead follow-up",
@@ -40,9 +38,9 @@ const PRICE = gbp(PLAN.monthly);
 const MIN_TOTAL = gbp(PLAN.monthly * PLAN.minMonths);
 const BUY = PLAN.paymentLink
   ? { href: PLAN.paymentLink, label: `Start for ${PRICE}/month` }
-  : { href: CALENDLY, label: "Book a free call to start" };
+  : { href: CALENDLY, label: "Book a free audit" };
 
-const DESCRIPTION = `Done-for-you consultation booking and payments for UK counsellors, therapists and coaches. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
+const DESCRIPTION = `Done-for-you booking, payments and follow-up for UK fitness and nutrition coaches. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
 
 export const metadata = {
   title: `Pricing: ${PRICE} a month | Falcoon`,
@@ -61,23 +59,21 @@ export const metadata = {
 const FAQS = [
   {
     q: `Is there anything to pay on top of ${PRICE} a month?`,
-    a: "There is no setup fee for founding clients. Later Solo plans have a £199 setup fee. Ads are optional and cost extra. Your payment provider takes its own fee on each payment you receive.",
+    a: "There is no setup fee. Your payment provider may charge its own transaction fee for payments you receive.",
   },
   {
     q: "Which products can I buy now?",
-    a: "Sell Consultations, for anyone selling paid one-to-one sessions. Sell Fitness Products and Sell Fitness Programmes are coming soon.",
+    a: "This plan is currently focused on online fitness and nutrition coaches. A separate therapist booking page is available at Sell Consultations.",
   },
   {
     q: `What does the ${PRICE} plan include?`,
-    a: "A landing page for your consultation, payments into your own account, reminders, lead follow-up, a dashboard for you and one for your clients, domain, hosting, small edits and a monthly report of leads, bookings and money taken.",
+    a: "A landing page for your coaching offer, payments into your own account, reminders, lead follow-up, a dashboard for you and one for your clients, domain, hosting, small edits and a monthly report of leads, bookings and money taken.",
   },
   {
     q: `Will the price stay at ${PRICE}?`,
-    a: `${PRICE} a month is an introductory price for our first ${INTRO.customers} customers, and you keep it for ${INTRO.keepMonths} months. After those ${INTRO.customers}, new customers pay ${gbp(INTRO.laterMonthly)} a month.`,
-  },
-  {
-    q: "What do ads cost?",
-    a: `Ads are optional. Setup is ${gbp(ADS.setup)} one-time, then management is ${gbp(ADS.monthly)} a month for each platform, on top of your ${PRICE} plan. You pay your ad budget straight to Meta or Google.`,
+    a: FOUNDING_PRICE_ACTIVE
+      ? `${PRICE} a month is the introductory price for the first ${OFFER.foundingCustomers} customers. New customers after that pay ${gbp(OFFER.standardMonthly)} a month.`
+      : `The founding offer has ended. The current price is ${PRICE} a month.`,
   },
   {
     q: "How long is the minimum term?",
@@ -99,7 +95,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Done-for-you consultation booking and payments for UK counsellors, therapists and coaches",
+      name: "Done-for-you booking, payments and follow-up for UK fitness and nutrition coaches",
       provider: { "@type": "ProfessionalService", name: "Falcoon" },
       areaServed: { "@type": "Country", name: "United Kingdom" },
       hasOfferCatalog: {
@@ -156,7 +152,7 @@ export default function PricingPage() {
             Know your cost <em>before you ask.</em>
           </h1>
           <p className="pv-lead">
-            One plan at {PRICE} a month, with no setup or service fees. {VAT_NOTE}
+            One plan at {PRICE} a month, with no setup fee. {VAT_NOTE}
           </p>
           <ol className="pv-glance">
             <li>
@@ -164,7 +160,7 @@ export default function PricingPage() {
               <div>
                 <h2>Monthly</h2>
                 <p className="pv-big">{PRICE}</p>
-                <p>One plan for selling your consultations.</p>
+                <p>One plan for your coaching offer.</p>
               </div>
             </li>
             <li>
@@ -172,7 +168,7 @@ export default function PricingPage() {
               <div>
                 <h2>Setup</h2>
                 <p className="pv-big">{gbp(0)}</p>
-                <p>No setup or service fees.</p>
+                <p>No setup fee.</p>
               </div>
             </li>
             <li>
@@ -186,7 +182,7 @@ export default function PricingPage() {
           </ol>
           <div className="pv-hero-ctas">
             <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
-            <a className="pv-btn pv-btn-ghost" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
+            <a className="pv-btn pv-btn-ghost" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free audit</a>
           </div>
         </div>
       </section>
@@ -197,8 +193,8 @@ export default function PricingPage() {
         <div className="pv-c">
           <div className="pv-head pv-center">
             <p className="pv-label">Products</p>
-            <h2 id="pv-pk-h">Sell consultations. <em>One simple price.</em></h2>
-            <p className="pv-lead">{PRICE} a month with everything included. Two more products are coming soon.</p>
+            <h2 id="pv-pk-h">Sell your coaching offer. <em>One simple price.</em></h2>
+            <p className="pv-lead">{PRICE} a month with everything included.</p>
           </div>
           <p className="pv-swipe" aria-hidden="true">Swipe to see more <span>→</span></p>
           <div className="pv-services pv-rail" tabIndex={0} role="group" aria-label="Products, scroll sideways on small screens">
@@ -237,7 +233,7 @@ export default function PricingPage() {
           <div className="pv-head pv-center">
             <p className="pv-label">What&apos;s included</p>
             <h2 id="pv-care-h">One plan. <em>Zero tech.</em></h2>
-            <p className="pv-lead">No setup fee. {PLAN.minMonths}-month minimum ({MIN_TOTAL} total), then month to month. Introductory price for our first {INTRO.customers} customers, then {gbp(INTRO.laterMonthly)} a month for new customers.</p>
+            <p className="pv-lead">No setup fee. {PLAN.minMonths}-month minimum ({MIN_TOTAL} total), then month to month. {FOUNDING_PRICE_ACTIVE ? `Introductory price for the first ${OFFER.foundingCustomers} customers, then ${gbp(OFFER.standardMonthly)} a month for new customers.` : "The founding offer has ended; the standard monthly price applies."}</p>
           </div>
           <div className="pv-cares" style={{ display: "grid", gridTemplateColumns: "minmax(0, 520px)", justifyContent: "center" }}>
             <article className="pv-care pv-care-pop" aria-labelledby="pv-plan-h">
@@ -260,7 +256,7 @@ export default function PricingPage() {
             <summary className="pvx-costs-q">
               <span>
                 <b>Are there any other costs?</b>
-                <small>Payment fees, and ads if you want them. UK rates, checked {CHECKED}.</small>
+                <small>Payment provider fees. UK rates, checked {CHECKED}.</small>
               </span>
             </summary>
             <div className="pvx-costs-body">
@@ -275,12 +271,8 @@ export default function PricingPage() {
                   ))}
                 </dl>
               </div>
-              <div>
-                <h3>Ads</h3>
-                <p>Optional. {gbp(ADS.setup)} one-time setup, then {gbp(ADS.monthly)} a month for each platform. Your ad budget is separate and goes straight to Meta or Google.</p>
-              </div>
             </div>
-            <p className="pvx-costs-note">Payment fees and ad budget are billed by those companies, never through Falcoon. Rates change, so confirm them with each provider before you set your own prices.</p>
+            <p className="pvx-costs-note">Payment fees are billed by the payment providers, not through Falcoon. Rates change, so confirm them with each provider.</p>
           </details>
         </div>
       </section>
@@ -307,14 +299,14 @@ export default function PricingPage() {
           <p>One plan, {PRICE} a month. See what you get, or book a free call and we&apos;ll answer your questions.</p>
           <div className="pvx-final-ctas">
             <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
-            <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
+            <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free audit</a>
           </div>
         </div>
       </section>
 
       {/* Mobile sticky bar */}
       <nav className="pv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free call</span></a>
+        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free audit</span></a>
         <a className="pv-btn pv-btn-gold" href="#care">What&apos;s included <span aria-hidden="true">→</span></a>
       </nav>
     </div>

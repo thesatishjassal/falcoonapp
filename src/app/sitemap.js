@@ -11,6 +11,7 @@ export default function sitemap() {
     "/calculators",
     "/faq",
     "/help",
+    "/helpcenter",
     "/integrations",
     "/pricing",
     "/privacy",

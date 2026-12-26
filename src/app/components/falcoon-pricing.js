@@ -76,7 +76,7 @@ export const SERVICES = [
   {
     id: "consultations",
     name: "Sell Consultations",
-    for: "Counsellors, therapists and coaches",
+    for: "Online fitness and nutrition coaches",
     href: "/sell-consultations",
     builds: [
       {

@@ -34,7 +34,6 @@ export async function POST(request) {
   const choice = readChoice(body);
   const quote = getQuote(choice);
   const planName = `Falcoon ${PLANS[choice.plan].name}`;
-  const adsNames = choice.ads.map((id) => PLATFORMS[id]).join(" and ");
 
   const p = new URLSearchParams({ mode: "subscription", customer_email: email });
   const addLine = (i, label, pounds, monthly) => {
@@ -49,8 +48,7 @@ export async function POST(request) {
 
   p.set(
     "custom_text[submit][message]",
-    `${MIN_MONTHS}-month minimum, then month to month.` +
-      (quote.adsMonthly ? ` Ads management (${adsNames}) adds £${quote.adsMonthly} a month once your ads are live.` : "")
+    `${MIN_MONTHS}-month minimum, then month to month.`
   );
   p.set("subscription_data[description]", `${planName}, quotation ${number}`);
 
@@ -60,8 +58,6 @@ export async function POST(request) {
     quotation: number,
     product: choice.product,
     plan: choice.plan,
-    ads: choice.ads.join(","),
-    ads_monthly_when_live: String(quote.adsMonthly),
     name,
     website,
     phone,

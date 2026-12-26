@@ -1,4 +1,6 @@
 /* ------------------------------------------------------------------ */
+import { MONTHLY_PRICE, OFFER } from "../lib/offer-config";
+
 /* PAYMENTS ON OR OFF                                                  */
 /* true  = customers can pay by card on Stripe, or get a quotation.    */
 /*         The card button only appears once STRIPE_SECRET_KEY is set. */
@@ -12,19 +14,12 @@ export const PAYMENTS_LIVE = true;
 export const CUSTOM_MIN = 1;
 export const CUSTOM_MAX = 5000;
 
-export const BUY = PAYMENTS_LIVE
-  ? {
-      label: "Get started",
-      step: ["Choose your plan or book a call", "Pay by card or get a quotation online, or talk through the right plan with us on a free call."],
-      faq: ["Pay by card, quotation or free call: which should I choose?", "If you're ready, choose your plan and pay by card. You'll see what you pay today and each month first. If you'd like the price in writing, get a quotation instead. If you're not sure, book the free call. There's no obligation."],
-      final: "Choose your plan online",
-    }
-  : {
-      label: "Get my quotation",
-      step: ["Get a quotation or book a call", "Choose your plan and get your quotation straight away, or talk it through with us on a free call."],
-      faq: ["Quotation or free call: which should I choose?", "If you know which plan suits you, get your quotation. It shows what you'd pay once and each month, and you pay nothing until you accept it. If you're not sure, book the free call. There's no obligation."],
-      final: "Get your quotation in a minute",
-    };
+export const BUY = {
+  label: "Book a free audit",
+  step: ["Book a free audit", "We'll review your offer and confirm the right scope and next steps before you commit."],
+  faq: ["How do I get started?", "Book a free audit and we'll review your offer, explain the monthly plan and confirm what is included. There is no obligation."],
+  final: "Book your free audit",
+};
 
 /* ------------------------------------------------------------------ */
 /* CHECKOUT PRICES: the only place the amounts charged are set.        */
@@ -33,20 +28,18 @@ export const BUY = PAYMENTS_LIVE
 /* and FAQ on the three product pages.                                 */
 /* Amounts are whole pounds.                                           */
 /* ------------------------------------------------------------------ */
-export const PAGE_CARE = 99; //        a month, every plan
-export const ADS_PER_PLATFORM = 99; // a month each, starts when the ads go live
-export const MIN_MONTHS = 3;
+export const PAGE_CARE = MONTHLY_PRICE;
+export const ADS_PER_PLATFORM = 0;
+export const MIN_MONTHS = OFFER.minimumMonths;
 
 export const PRODUCTS = {
   consultations: { name: "Consultations", text: "Clients book and pay you online", page: "/sell-consultations" },
-  // products: { name: "Digital products", text: "Sell plans, ebooks and recipe books", page: "/sell-fitness-products" },
-  // programmes: { name: "Programmes", text: "Sell your coaching programme", page: "/sell-fitness-programmes" },
+  products: { name: "Digital products", text: "Sell plans, ebooks and recipe books", page: "/sell-fitness-products" },
+  programmes: { name: "Programmes", text: "Sell your coaching programme", page: "/sell-fitness-programmes" },
 };
 
 export const PLANS = {
   solo: { name: "Solo", text: "Your page, built and looked after", setup: 0, ads: false },
-  ads: { name: "Solo + Ads", text: "Your page, plus ads to bring people to it", setup: 349, setupLabel: "Ads setup", ads: true },
-  complete: { name: "Full Campaign", text: "Consultations, programme and digital product pages, plus ads", setup: 499, setupLabel: "Development and ads setup", ads: true },
 };
 
 export const PLATFORMS = { facebook: "Facebook ads", google: "Google Ads" };
@@ -86,8 +79,8 @@ export function getQuote({ plan, ads }) {
     setup: p.setup,
     setupLabel: p.setupLabel,
     today: p.setup + PAGE_CARE,
-    adsMonthly: ads.length * ADS_PER_PLATFORM,
-    monthlyLater: PAGE_CARE + ads.length * ADS_PER_PLATFORM,
+    adsMonthly: 0,
+    monthlyLater: PAGE_CARE,
   };
 }
 

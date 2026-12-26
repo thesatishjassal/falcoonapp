@@ -24,13 +24,13 @@ const nextConfig = {
       if (host) aliasHosts.add(host.replace(/^https?:\/\//i, "").replace(/\/.*$/, ""));
     }
 
-    if (preferredHost !== "falcoon.in" && preferredHost !== "www.falcoon.in") {
-      aliasHosts.add("falcoon.in");
-      aliasHosts.add("www.falcoon.in");
-    } else if (preferredHost === "www.falcoon.in") {
-      aliasHosts.add("falcoon.in");
-    } else if (preferredHost === "falcoon.in") {
-      aliasHosts.add("www.falcoon.in");
+    for (const host of [
+      "falcoon.in",
+      "www.falcoon.in",
+      "falcoon.co.uk",
+      "www.falcoon.co.uk",
+    ]) {
+      if (host !== preferredHost) aliasHosts.add(host);
     }
 
     aliasHosts.delete(preferredHost);

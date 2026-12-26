@@ -3,9 +3,12 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { calendlyUrl } from "../lib/site-config";
+import { FOUNDING_PRICE_ACTIVE, MONTHLY_PRICE, OFFER } from "../lib/offer-config";
+import { gbp } from "../components/falcoon-pricing";
 import "./faq.css";
 
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+const CALENDLY = calendlyUrl;
 // Keep these in one place and make sure the displayed and dialled numbers match.
 const EMAIL = "hoshima@falcoon.in";
 
@@ -43,19 +46,21 @@ const FAQS = [
     id: "who",
     cat: "start",
     q: "Who is Falcoon for?",
-    a: "UK personal trainers, online coaches, programme creators, gym and studio owners, yoga instructors, nutritionists, and counsellors or therapists who book and take payment online. It works for online and in-person businesses.",
+    a: "Our primary focus is UK online fitness and nutrition coaches. Therapist booking is a separate market with its own service page.",
   },
   {
     id: "tech",
     cat: "start",
     q: "Do I need technical skills?",
-    a: "No. We build the pages, connect your payments, booking and WhatsApp, and test everything, so you can focus on your clients.",
+    a: "No. We agree the scope with you, then build and connect the pages, booking or payments included in your chosen service.",
   },
   {
     id: "cost",
     cat: "pay",
     q: "How much does it cost?",
-    a: "Founding consultation plans are £99 a month with no setup fee for the first five clients. Later Solo plans are £149 a month with a £199 setup fee. Ads start at £349 setup and £299 a month per platform, plus the coach's ad budget.",
+    a: FOUNDING_PRICE_ACTIVE
+      ? `The monthly plan is ${gbp(MONTHLY_PRICE)} with no setup fee and a ${OFFER.minimumMonths}-month minimum. The introductory rate is for the first ${OFFER.foundingCustomers} customers; new customers after that pay ${gbp(OFFER.standardMonthly)} a month.`
+      : `The monthly plan is ${gbp(MONTHLY_PRICE)} with no setup fee and a ${OFFER.minimumMonths}-month minimum. The founding offer has ended.`,
     link: ["See full pricing", "/pricing"],
   },
   {
@@ -68,13 +73,13 @@ const FAQS = [
     id: "contract",
     cat: "pay",
     q: "Is there a contract?",
-    a: "A one-time build has no ongoing contract. Monthly plans have a minimum term, shown with each plan's price, and then run month to month.",
+    a: `The monthly plan has a ${OFFER.minimumMonths}-month minimum and then runs month to month.`,
   },
   {
     id: "automate",
     cat: "tools",
     q: "Can I automate WhatsApp, email and reminders?",
-    a: "Yes. We can set up WhatsApp replies, qualifying questions, call booking, reminders and follow-ups for leads who go quiet. What's included depends on your plan. Some costs, such as Calendly, Shopify and WhatsApp messages, are billed to you by those companies.",
+    a: "WhatsApp replies, booking, reminders and follow-ups depend on the service and scope agreed. Third-party providers may charge separate fees.",
   },
   {
     id: "page",
@@ -86,13 +91,13 @@ const FAQS = [
     id: "leads",
     cat: "results",
     q: "How quickly can I start getting leads?",
-    a: "Once traffic is going to your funnel, enquiries can start within days. Results depend on your offer, your traffic and how you follow up, so we can't promise a number of clients.",
+    a: "There is no fixed lead timeline. Results depend on your offer, traffic and follow-up, so we cannot promise a number of clients.",
   },
   {
     id: "support",
     cat: "results",
     q: "What support do you provide?",
-    a: "Setup is done for you, including connecting your tools and testing. After launch, optional Care is from £49 a month, or £39 if you already pay for Google Workspace. It covers hosting, monitoring, fixes and 30 minutes of edits a month.",
+    a: "The monthly plan includes the ongoing support listed on the pricing page. The exact setup and handover are confirmed with you before work starts.",
   },
 ];
 
