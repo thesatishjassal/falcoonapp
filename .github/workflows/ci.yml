@@ -62,11 +62,16 @@ jobs:
           npm run build
           echo "::endgroup::"
 
+      - name: Package production build
+        run: |
+          test -d .next
+          tar -czf next-production-build.tar.gz .next package.json package-lock.json
+
       - name: Upload production build
         uses: actions/upload-artifact@v4
         with:
           name: next-production-build
-          path: .next
+          path: next-production-build.tar.gz
           if-no-files-found: error
           retention-days: 7
 
@@ -93,7 +98,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: next-production-build
-          path: .next
+          path: build-package
+
+      - name: Extract production build
+        run: |
+          test -f build-package/next-production-build.tar.gz
+          tar -xzf build-package/next-production-build.tar.gz
 
       - name: Start production server
         run: |
