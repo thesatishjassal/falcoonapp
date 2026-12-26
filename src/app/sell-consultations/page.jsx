@@ -195,7 +195,7 @@ const PLANS = [
     note: "Ad budget is extra. 3-month minimum, then month to month.",
   },
   {
-    id: "complete", name: "Complete", tagline: "Sell consultations, programmes and products.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £198 a month", badge: "All 3 pages", cta: "buy",
+    id: "complete", name: "Full Campaign", tagline: "Sell consultations, programmes and products.", was: "£799", price: "£499", unit: "one-time", monthly: "then from £249 a month", badge: "All 3 pages", cta: "buy",
     bill: [["Pay once: development and ads setup", "£499"], ["Page care", "£99 a month"], ["Ads management", "£99 a month per platform"]],
     features: ["Everything in Solo + Ads", "Landing page for your programme", "Landing page for your digital product", "Page care covers all 3 pages"],
     note: "Ad budget is extra. 3-month minimum, then month to month.",
@@ -234,7 +234,7 @@ const FAQ = [
   ["Which plan do I need?", "Choose Solo if you already get enquiries and need a page that books and takes payment. Choose Solo + Ads if you want more people to find you. Choose Complete if you also sell a programme and a digital product."],
   ["Is the ad budget included?", "No. Ads management pays for our work. You set the ad budget and pay Facebook or Google directly. We can't promise a set number of bookings, but you'll see what your ads bring in every month."],
   ["What do I pay once, and what do I pay monthly?", "You pay once for building: £349 for ads setup, or £499 for your programme and product pages plus ads setup. Solo has nothing to pay upfront. You pay monthly for running it: £99 for page care, and £99 for each ad platform we manage."],
-  ["What will my first bill be?", "Solo is £99. Solo + Ads is £448: £349 setup plus your first £99 of page care. Complete is £598: £499 plus £99. Once your ads are live, you pay £198 a month with one ad platform, or £297 with both Facebook and Google. Prices are before VAT, and your ad budget is separate."],
+  ["What will my first bill be?", "Solo is £99. Solo + Ads is £598: £349 setup plus your first £249 of ads management. Full Campaign is £748: £499 setup plus £249 in monthly services. Once ads are live, you pay £249 a month for one ad platform, or £348 for two platforms. Prices are before VAT, and your ad budget is separate."],
   ["Can I stop the ads and keep my page?", "Yes. After the 3-month minimum you can stop ads management at any time and keep your page for £99 a month."],
   ["Can I change plan later?", "Yes. Tell us and we'll move you to the plan that fits. You keep your page, domain and accounts."],
   ["Do I need to be technical?", "No. We set up a practice login (like hello@yourpractice.co.uk) and connect everything. Your part is about 20 minutes: fill in one form, verify Stripe on your phone and forward one WhatsApp code."],

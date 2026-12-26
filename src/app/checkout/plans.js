@@ -46,7 +46,7 @@ export const PRODUCTS = {
 export const PLANS = {
   solo: { name: "Solo", text: "Your page, built and looked after", setup: 0, ads: false },
   ads: { name: "Solo + Ads", text: "Your page, plus ads to bring people to it", setup: 349, setupLabel: "Ads setup", ads: true },
-  complete: { name: "Complete", text: "All 3 pages, plus ads", setup: 499, setupLabel: "Development and ads setup", ads: true },
+  complete: { name: "Full Campaign", text: "Consultations, programme and digital product pages, plus ads", setup: 499, setupLabel: "Development and ads setup", ads: true },
 };
 
 export const PLATFORMS = { facebook: "Facebook ads", google: "Google Ads" };

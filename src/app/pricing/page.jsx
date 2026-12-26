@@ -15,7 +15,7 @@ const CARDS = [...SERVICES.filter(isLive), ...SERVICES.filter((s) => !isLive(s))
 
 // Same figures as /sell-consultations. Change both together.
 const INTRO = { customers: 5, laterMonthly: 149, keepMonths: 12 };
-const ADS = { setup: 349, monthly: 99 };
+const ADS = { setup: 349, monthly: 249 };
 
 // The one Falcoon plan. Change the price, term or features here only.
 const PLAN = {
@@ -61,7 +61,7 @@ export const metadata = {
 const FAQS = [
   {
     q: `Is there anything to pay on top of ${PRICE} a month?`,
-    a: "There are no setup or service fees from Falcoon. Your payment provider takes its own fee on each payment you receive. Ads are optional and cost extra.",
+    a: "There is no setup fee for founding clients. Later Solo plans have a £199 setup fee. Ads are optional and cost extra. Your payment provider takes its own fee on each payment you receive.",
   },
   {
     q: "Which products can I buy now?",
@@ -223,7 +223,7 @@ export default function PricingPage() {
                     </div>
                   </>
                 ) : (
-                  <button type="button" className="pvs-btn" disabled>Coming soon</button>
+                  <a href={CALENDLY} className="pvs-btn" target="_blank" rel="noopener noreferrer">Join the waiting list</a>
                 )}
               </article>
             ))}

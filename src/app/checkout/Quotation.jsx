@@ -2,7 +2,6 @@
 
 import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "./plans";
 
-const WHATSAPP = "917888467258";
 const EMAIL = "hello@falcoon.in";
 const VALID_DAYS = 14;
 
@@ -41,12 +40,9 @@ export default function Quotation({ data, onEdit }) {
             ? `Thank you, ${name}. Your payment is in, and we'll email your setup form next. Save a copy of your quotation below.`
             : sent
             ? "We've received your request and will reply by email. Save a copy below."
-            : "One more step: send it to us on WhatsApp or by email so we can get started."}
+            : "One more step: send it to us by email so we can get started."}
         </p>
         <div className="co-quote__btns">
-          <a className="co-btn co-btn--main" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
-            {paid ? "Message us on WhatsApp" : sent ? "Accept on WhatsApp" : "Send on WhatsApp"}
-          </a>
           {!paid && <a className="co-btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Quotation ${number}`)}&body=${encodeURIComponent(message)}`}>
             {sent ? "Accept by email" : "Send by email"}
           </a>}

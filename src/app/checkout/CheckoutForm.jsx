@@ -169,7 +169,7 @@ export default function CheckoutForm({ initial, cancelled, canPay, publishableKe
               <Choice key={id} name="product" checked={product === id} onChange={() => setProduct(id)} title={p.name} text={p.text} />
             ))}
           </div>
-          {plan === "complete" && <p className="co__hint">Complete includes all 3 pages. We'll build this one first.</p>}
+          {plan === "complete" && <p className="co__hint">The Full Campaign includes the consultation page, programme page and digital product page. We build the consultation page first.</p>}
         </fieldset>}
 
         <fieldset className="co-set">

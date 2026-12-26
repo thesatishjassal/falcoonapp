@@ -2,7 +2,6 @@
 // Stripe sends the buyer here after payment. We check with Stripe that it was paid.
 
 import Stripe from "stripe";
-import { WHATSAPP_LINK } from "../[product]/products";
 import "../[product]/checkout.css";
 export const metadata = { title: "Thank you", robots: { index: false } };
 
@@ -34,7 +33,7 @@ export default async function ThankYouPage({ searchParams }) {
         </div>
       </header>
       <div className="sco-body">
-        <a className="sco-button" href={WHATSAPP_LINK}>Message us on WhatsApp</a>
+        <a className="sco-button" href="mailto:hello@falcoon.in">Email Falcoon</a>
       </div>
     </main>
   );

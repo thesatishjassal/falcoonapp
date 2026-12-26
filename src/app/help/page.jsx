@@ -50,51 +50,14 @@ const Icon = ({ children }) => (
 
 const CHANNELS = [
   {
-    title: "WhatsApp",
-    text: "Speak to our team instantly",
-    cta: "Message now",
-    href: "https://wa.me/447888467258",
-    external: true,
-    icon: (
-      <Icon>
-        <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z" />
-        <path d="M9 8.5c.3 2.6 2.9 5.2 5.5 5.5l1.3-1.4-2-1-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-1-2L9 8.5Z" />
-      </Icon>
-    ),
-  },
-  {
     title: "Email",
     text: "Send us your query anytime",
     cta: "Send email",
-    href: "mailto:hello@falcoon.co.uk",
+    href: "mailto:hello@falcoon.in",
     icon: (
       <Icon>
         <rect x="3" y="5" width="18" height="14" rx="1" />
         <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Call",
-    text: "Talk directly with our team",
-    cta: "Call now",
-    href: "tel:+447888467258",
-    icon: (
-      <Icon>
-        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Location",
-    text: "London, United Kingdom",
-    cta: "View map",
-    href: "https://maps.app.goo.gl/d56MWasrmE1ChWZDA",
-    external: true,
-    icon: (
-      <Icon>
-        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
-        <circle cx="12" cy="10" r="2.5" />
       </Icon>
     ),
   },

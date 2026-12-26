@@ -1,7 +1,6 @@
 const CALENDLY_URL =
   "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
-const WHATSAPP_URL = "https://wa.me/917888467258";
 
 const LOGO_URL =
   "https://d3v0px0pttie1i.cloudfront.net/uploads/branding/logo/8969127b-f40f-4ec1-beef-4e20cdc207b4/d189eed8.png";
@@ -571,23 +570,6 @@ export function getProposalCustomerTemplate({
                   "
                 >
                   Book a free call
-                </a>
-
-                <a
-                  href="${WHATSAPP_URL}"
-                  style="
-                    display:inline-block;
-                    padding:13px 22px;
-                    background:#c39a56;
-                    color:#ffffff;
-                    border-radius:999px;
-                    text-decoration:none;
-                    font-family:Arial,Helvetica,sans-serif;
-                    font-size:14px;
-                    font-weight:700;
-                  "
-                >
-                  Message us
                 </a>
 
               </td>

@@ -211,7 +211,7 @@ function SoonItem({ product, drawer }) {
       </span>
       <span className="hdr__item-copy">
         <strong className="hdr__item-title">{product.title}</strong>
-        <span className="hdr__soon">Coming soon</span>
+        <span className="hdr__soon">Waiting list</span>
       </span>
     </div>
   );

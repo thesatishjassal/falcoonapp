@@ -7,9 +7,6 @@ import "./faq.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 // Keep these in one place and make sure the displayed and dialled numbers match.
-const PHONE_DISPLAY = "+91 7888 467258";
-const PHONE_TEL = "+917888467258";
-const WHATSAPP = "917888467258";
 const EMAIL = "hello@falcoon.in";
 
 const dmSans = DM_Sans({
@@ -58,7 +55,7 @@ const FAQS = [
     id: "cost",
     cat: "pay",
     q: "How much does it cost?",
-    a: "Builds are a one-time £499 or £699, depending on the plan. Consultation funnels can also be paid at £99 a month with nothing upfront. Optional monthly Care starts from £49 and covers hosting, domain renewal, email, automations and fixes.",
+    a: "Founding consultation plans are £99 a month with no setup fee for the first five clients. Later Solo plans are £149 a month with a £199 setup fee. Ads start at £349 setup and £299 a month per platform, plus the coach's ad budget.",
     link: ["See full pricing", "/pricing"],
   },
   {
@@ -250,22 +247,6 @@ export default function FAQPage() {
             <p className="fq-micro">Free audit. No payment needed.</p>
 
             <ul className="fq-contact">
-              <li>
-                <a
-                  href={`https://wa.me/${WHATSAPP}`}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <small>WhatsApp</small>
-                  <span>{PHONE_DISPLAY}</span>
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${PHONE_TEL}`}>
-                  <small>Call</small>
-                  <span>{PHONE_DISPLAY}</span>
-                </a>
-              </li>
               <li>
                 <a href={`mailto:${EMAIL}`}>
                   <small>Email</small>
