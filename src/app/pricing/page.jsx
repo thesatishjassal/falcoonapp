@@ -5,6 +5,7 @@ import "./pricing-extra.css";
 import { PhotoStory, ProductPhoto } from "./PricingPhotos";
 import { dmSans, fraunces } from "./fonts";
 import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
 
 // Products on sale now. The others show as disabled "Coming soon" cards.
@@ -45,13 +46,14 @@ const BUY = PLAN.paymentLink
 const DESCRIPTION = `Done-for-you consultation booking and payments for UK counsellors, therapists and coaches. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
 
 export const metadata = {
-  title: `Pricing: ${PRICE} a month | Falcoon`,
+  title: `Pricing: ${PRICE} a month`,
   description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
   openGraph: {
     title: `Falcoon Pricing: ${PRICE} a Month, No Setup Fee`,
     description: DESCRIPTION,
-    url: "/pricing",
+    url: absoluteUrl("/pricing"),
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",

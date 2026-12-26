@@ -8,11 +8,23 @@ import { BUY, checkoutHref } from "../checkout/plans";
 import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
 import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
 export const metadata = {
-  title: "Sell Digital Fitness Products Online | Falcoon",
+  title: "Sell Digital Fitness Products Online",
   description:
     "Sell training plans, ebooks and recipe books 24/7. Falcoon builds your sales page, checkout and instant delivery for UK fitness coaches. From £99 a month.",
+  alternates: { canonical: "/sell-fitness-products" },
+  openGraph: {
+    title: "Sell Digital Fitness Products Online",
+    description:
+      "Sell training plans, ebooks and recipe books 24/7. Falcoon builds your sales page, checkout and instant delivery for UK fitness coaches. From £99 a month.",
+    url: absoluteUrl("/sell-fitness-products"),
+    type: "website",
+    locale: "en_GB",
+    siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
+  },
 };
 
 /* ------------------------------------------------------------------ */

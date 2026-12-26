@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
 import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./about.css";
 import AboutPhoto from "./AboutPhoto";
 
@@ -8,15 +9,17 @@ const DESCRIPTION =
   "Falcoon builds done-for-you funnels for UK fitness coaches, programme creators and counsellors, with fixed pricing and no hidden fees.";
 
 export const metadata = {
-  title: "About Falcoon | Funnels for UK Fitness Coaches",
+  title: "About Falcoon: Funnels for UK Fitness Coaches",
   description: DESCRIPTION,
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Falcoon | Funnels for UK Fitness Coaches",
     description: DESCRIPTION,
+    url: absoluteUrl("/about"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
   },
 };
 

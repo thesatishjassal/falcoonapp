@@ -1,7 +1,7 @@
 import "../checkout.css";
 import PayForm from "./PayForm";
 import { PAYMENTS_LIVE, readPence } from "../../checkout/plans";
-// import { dmSans, fraunces } from "../checkout/fonts";
+import { dmSans, fraunces } from "../fonts";
 
 export const metadata = {
   title: { absolute: "Make a payment | Falcoon" },

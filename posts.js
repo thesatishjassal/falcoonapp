@@ -158,6 +158,110 @@ export const POSTS = [
       },
     ],
   },
+  {
+    slug: "local-seo-for-uk-personal-trainers",
+    title: "Local SEO for UK personal trainers: get found where you work",
+    excerpt:
+      "A practical local-search plan for personal trainers and fitness coaches, without publishing thin pages for every town.",
+    category: "Getting clients",
+    date: "2026-12-26",
+    readTime: 7,
+    sections: [
+      {
+        h: "Start with the places you genuinely serve",
+        p: [
+          "Write down your actual base and the areas you can realistically reach. A trainer who works from one gym, visits clients at home and coaches people online has three different service contexts; explain which applies instead of implying you have a studio in every nearby town.",
+          "The UK has countries, regions, counties, cities and local areas, not US-style states. You do not need a page for every place name. Make a location page only when you can give that area useful, specific information: where sessions happen, travel limits, the service offered and how someone can book.",
+        ],
+      },
+      {
+        h: "Set up your Google Business Profile accurately",
+        p: [
+          "If you meet Google's eligibility rules, use one profile for the real business, the fewest accurate categories and a precise service area. Follow Google's address-display rules if you travel to clients and do not receive them at your address. Do not use a virtual office or create extra profiles to target nearby towns.",
+          "Keep your business name, phone number, website and opening information consistent with how clients can actually reach you. Add current photos of your real training space or sessions, with permission from anyone identifiable.",
+        ],
+      },
+      {
+        h: "Make the website answer a local client's questions",
+        p: [
+          "Use one clear page for each real service, such as in-person personal training, online coaching or small-group strength sessions. State who it suits, where it takes place, what a first session involves, how much travel you cover and what the next step is.",
+          "A useful city page is not a town name swapped into a template. Include details that are true for that place, such as the venue, transport or parking information, the days you work there and the service options available. If you have nothing distinct to say, link to your main service-area page instead.",
+        ],
+      },
+      {
+        h: "Build trust and measure enquiries",
+        p: [
+          "Show your real qualifications and the services they support. Ask clients for honest reviews without offering rewards, and get permission before publishing testimonials, photos or progress stories. Avoid promises of guaranteed weight loss, pain relief or other outcomes.",
+          "Use Google Search Console to see which queries and pages earn impressions and clicks. Track enquiries and booked consultations too: a ranking is useful only when the page helps the right person take the next step. Search visibility takes time and no page or tactic can guarantee a first-page position.",
+        ],
+      },
+      {
+        h: "A simple first-month plan",
+        p: [
+          "Week 1: check your site, contact details, service descriptions and Google Business Profile against what you currently offer. Week 2: improve your strongest service page and add a clear booking action. Week 3: request honest reviews from clients who choose to leave one. Week 4: review Search Console and enquiry data, then improve the page people actually visit.",
+        ],
+      },
+    ],
+    references: [
+      {
+        name: "Google Business Profile: Guidelines for representing your business",
+        url: "https://support.google.com/business/answer/3038177",
+      },
+      {
+        name: "Google Search Central: Spam policies for Google web search",
+        url: "https://developers.google.com/search/docs/essentials/spam-policies",
+      },
+    ],
+  },
+  {
+    slug: "fitness-coach-website-checklist-uk",
+    title: "A practical website checklist for UK fitness professionals",
+    excerpt:
+      "What personal trainers, online coaches, nutrition professionals, yoga teachers and strength coaches should make clear before asking someone to book.",
+    category: "Getting started",
+    date: "2026-12-26",
+    readTime: 6,
+    sections: [
+      {
+        h: "Write for one real client and one service",
+        p: [
+          "Choose the service this page is about: one-to-one personal training, remote coaching, strength programming, running coaching, yoga classes or nutrition support. Say who it is for, how it works and what a new client should do next. A focused page is easier to understand than a list of every service and audience.",
+          "Be precise about professional qualifications and the boundaries of your service. Do not imply medical expertise you do not have or promise a health outcome you cannot substantiate.",
+        ],
+      },
+      {
+        h: "Answer the questions people need before booking",
+        p: [
+          "Explain whether sessions are online, in a gym, outdoors or at the client's home; how long they last; what is included; what equipment is needed; and which locations you cover. For online coaching, explain the check-in rhythm and how clients contact you between sessions.",
+          "Show the price or explain how a quote is worked out. Set expectations for payment timing, cancellations, rescheduling and any minimum commitment before a person reaches checkout.",
+        ],
+      },
+      {
+        h: "Make the next step simple",
+        p: [
+          "Use one prominent action such as book an assessment, request a consultation or buy a programme. Ask only for information you need at that point. A short form with a clear confirmation is usually a better start than a long questionnaire before someone understands the offer.",
+          "If a client must pay before a session, make the amount, what the payment covers and the cancellation terms visible before they pay. Test the complete journey on a phone, including confirmation emails and calendar details.",
+        ],
+      },
+      {
+        h: "Use proof responsibly and keep improving",
+        p: [
+          "Use genuine testimonials with permission, identify the context and avoid presenting an exceptional result as typical. Keep images, prices, qualifications, links and availability current. Make sure text is readable on a phone and that buttons and forms can be used with a keyboard.",
+          "Measure completed enquiries and bookings, not just page views. If visitors reach the page but do not enquire, check whether the audience, offer, evidence, price and booking steps are clear before adding more tools or advertising.",
+        ],
+      },
+    ],
+    references: [
+      {
+        name: "Advertising Standards Authority: Health, beauty and slimming claims",
+        url: "https://www.asa.org.uk/advice-online/health-beauty-and-slimming-claims.html",
+      },
+      {
+        name: "Google Search Central: Creating helpful, reliable, people-first content",
+        url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug) => POSTS.find((p) => p.slug === slug);

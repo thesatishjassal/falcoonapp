@@ -19,8 +19,7 @@ export default function ThankYouPage() {
         <div className="thankyou__actions">
           <a
             href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+             rel="noopener noreferrer"
           >
             Book Strategy Call
           </a>

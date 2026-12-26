@@ -2,6 +2,7 @@ import Link from "next/link";
 import { dmSans, fraunces } from "./fonts";
 import { POSTS, formatDate } from "../../../posts";
 import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./blog.css";
 
 const DESCRIPTION =
@@ -14,6 +15,7 @@ export const metadata = {
   openGraph: {
     title: "Blog | Falcoon",
     description: DESCRIPTION,
+    url: absoluteUrl("/blog"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",

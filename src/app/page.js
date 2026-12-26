@@ -4,6 +4,7 @@ import HvToolLogo from "./components/HvToolLogo";
 import { PhotoStory } from "./components/HomePhotos";
 import { gbp } from "./components/falcoon-pricing";
 import { BOOKING_URL } from "./lib/contact-links";
+import { absoluteUrl } from "./lib/site";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
 const GOOGLE_FONTS_URL =
@@ -246,8 +247,8 @@ export const metadata = {
     "counsellor online booking and payments",
     "Google Meet and Zoom booking with payment",
   ],
-  alternates: { canonical: "/" },
-  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "en_GB", type: "website", siteName: "Falcoon" },
+  alternates: { canonical: absoluteUrl("/") },
+  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, url: absoluteUrl("/"), locale: "en_GB", type: "website", siteName: "Falcoon" },
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 

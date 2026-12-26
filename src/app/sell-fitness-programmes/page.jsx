@@ -6,11 +6,23 @@ import SvMotion from "./SvMotion";
 import { BUY, checkoutHref } from "../checkout/plans";
 import { dmSans, fraunces } from "./fonts";
 import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
 export const metadata = {
-  title: "Sell Fitness Programmes Online | Falcoon",
+  title: "Sell Fitness Programmes Online",
   description:
     "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
+  alternates: { canonical: "/sell-fitness-programmes" },
+  openGraph: {
+    title: "Sell Fitness Programmes Online",
+    description:
+      "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
+    url: absoluteUrl("/sell-fitness-programmes"),
+    type: "website",
+    locale: "en_GB",
+    siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
+  },
 };
 
 /* ------------------------------------------------------------------ */

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { BOOKING_URL, SALES_EMAIL, SALES_EMAIL_LINK, X_URL } from "../lib/contact-links";
+import { SITE_URL } from "../lib/site";
 import "./footer.css";
 
-const SITE = "https://falcoon.in";
+const SITE = SITE_URL;
 
 const dmSans = DM_Sans({
   subsets: ["latin"],

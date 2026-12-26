@@ -1,5 +1,6 @@
 import { DM_Sans, Fraunces } from "next/font/google";
 import { LEGAL_EMAIL, LEGAL_EMAIL_LINK } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./privacy.css";
 
 const dmSans = DM_Sans({
@@ -21,15 +22,17 @@ const DESCRIPTION =
   "How Falcoon collects, uses and protects your personal data, and the rights you have under UK data protection law.";
 
 export const metadata = {
-  title: "Privacy Policy | Falcoon",
+  title: "Privacy Policy",
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy Policy | Falcoon",
+    title: "Privacy Policy",
     description: DESCRIPTION,
+    url: absoluteUrl("/privacy"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
   },
 };
 

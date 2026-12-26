@@ -242,6 +242,23 @@
 .bl-prose section p + p {
   margin-top: 16px;
 }
+.bl-prose ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 0 20px;
+  padding: 0;
+  list-style: disc;
+}
+.bl-prose li {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.bl-prose li a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .bl-cta {
   padding: 110px 0;

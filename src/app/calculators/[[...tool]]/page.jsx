@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const { tool } = await params;
   const calc = getCalculator(tool?.[0] ?? "calories");
   return {
-    title: `${calc.name} calculator | Falcoon`,
+    title: `${calc.name} calculator`,
     description: `${calc.intro} Free and easy to use.`,
     alternates: { canonical: `/calculators/${calc.slug}` },
   };

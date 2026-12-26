@@ -1,21 +1,24 @@
 // Fonts are stored in components/fonts, so the build never contacts Google.
 import { dmSans, fraunces } from "../components/fonts/falcoon-fonts";
 import { LEGAL_EMAIL, LEGAL_EMAIL_LINK } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./terms.css";
 
 const DESCRIPTION =
   "The terms that apply when you use Falcoon's website and funnel-building services.";
 
 export const metadata = {
-  title: "Terms & Conditions | Falcoon",
+  title: "Terms & Conditions",
   description: DESCRIPTION,
   alternates: { canonical: "/terms" },
   openGraph: {
-    title: "Terms & Conditions | Falcoon",
+    title: "Terms & Conditions",
     description: DESCRIPTION,
+    url: absoluteUrl("/terms"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
   },
 };
 

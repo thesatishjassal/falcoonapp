@@ -4,6 +4,7 @@ import Footer from "./components/footer";
 import SupportFloat from "./components/supportfloat";
 import Script from "next/script";
 import { SALES_EMAIL, X_URL } from "./lib/contact-links";
+import { absoluteUrl, SITE_URL } from "./lib/site";
 
 const GTM_ID = "GTM-PFP7HD7C";
 const GA_ID = "G-NJLDLXL0MM"; // GA4 web stream 16385597662
@@ -20,8 +21,7 @@ import "./styles/integrations.css";
 // if the address bar changes to www.falcoon.in, keep the "www" version below;
 // if it stays on falcoon.in, remove "www". Canonical URLs and social previews
 // are built from this value, so it must match the live address.
-const URL_BASE = "https://www.falcoon.in";
-const OG_IMAGE = `${URL_BASE}/assets/images/falcoon_og.png`;
+const OG_IMAGE = absoluteUrl("/assets/images/falcoon_hero-image-v2.png");
 
 // Title <= 60 chars, description <= 155 chars so Google doesn't truncate.
 // Homepage wording is broad because the homepage covers all three products.
@@ -30,7 +30,7 @@ const DESCRIPTION =
   "Done-for-you landing pages, stores and booking for UK personal trainers and online coaches. Get clients booked and paid. Fixed prices, no hidden fees.";
 
 export const metadata = {
-  metadataBase: new URL(URL_BASE),
+  metadataBase: new URL(SITE_URL),
 
   // `default` is for the homepage only; inner pages use the template, so
   // inner page titles must NOT include "| Falcoon" themselves.
@@ -40,45 +40,17 @@ export const metadata = {
   // Google ignores the keywords tag. Kept for Bing/other crawlers and as a
   // single source of truth. The real work is in page copy.
   keywords: [
-    // Solution-aware (core money terms)
+    // Keep these relevant to the services and audiences covered by the site.
     "personal trainer website UK",
-    "website for personal trainers UK",
     "online coaching website UK",
-    "fitness coach website design UK",
-    "fitness website agency UK",
-    "fitness funnel agency UK",
-    "fitness landing page UK",
-    "done for you fitness funnel",
-    // Problem-aware (what they type when stuck)
-    "how to get more personal training clients online UK",
-    "get personal training clients without Instagram",
-    "how to start an online coaching business UK",
-    "how to sell online fitness programmes UK",
-    "sell workout plans online UK",
-    // Booking, payments, no-shows
     "booking system for personal trainers UK",
-    "take payments online personal trainer UK",
-    "get paid before session personal trainer",
-    "reduce client no-shows personal trainer",
-    "Direct Debit for personal trainers UK",
-    "GoCardless for fitness coaches",
-    "Stripe checkout fitness coach UK",
-    // Commercial / price anxiety
-    "personal trainer website cost UK",
-    "fixed price fitness website UK",
-    "affordable website for online coach UK",
-    // Comparison / alternatives
-    "best website builder for personal trainers UK",
-    "Trainerize alternative UK",
-    "Wix vs custom website personal trainer",
-    "ClickFunnels alternative UK",
-    // Adjacent audiences
-    "nutrition coach website UK",
-    "gym studio owner website UK",
+    "sell fitness programmes online UK",
+    "fitness coach website UK",
+    "online booking and payments for UK therapists",
     "Falcoon",
   ],
 
-  authors: [{ name: "Falcoon", url: URL_BASE }],
+  authors: [{ name: "Falcoon", url: SITE_URL }],
   creator: "Falcoon",
   publisher: "Falcoon",
   category: "Business & Marketing Services",
@@ -122,7 +94,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: URL_BASE,
+    url: SITE_URL,
     siteName: "Falcoon",
     title: TITLE,
     description: DESCRIPTION,
@@ -164,10 +136,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": ["Organization", "ProfessionalService"],
-      "@id": `${URL_BASE}/#organization`,
+      "@id": `${SITE_URL}/#organization`,
       name: "Falcoon",
-      url: URL_BASE,
-      logo: `${URL_BASE}/assets/images/falcoon_logo.png`,
+      url: SITE_URL,
+      logo: absoluteUrl("/assets/images/falcoon_logo.png"),
       image: OG_IMAGE,
       description:
         "Falcoon builds landing pages, stores, booking, payment and WhatsApp follow-up systems for UK personal trainers and online fitness coaches.",
@@ -196,17 +168,17 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${URL_BASE}/#website`,
-      url: URL_BASE,
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "Falcoon",
-      publisher: { "@id": `${URL_BASE}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-GB",
     },
     {
       "@type": "Service",
-      "@id": `${URL_BASE}/#service`,
+      "@id": `${SITE_URL}/#service`,
       serviceType: "Fitness website and client system development",
-      provider: { "@id": `${URL_BASE}/#organization` },
+      provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: { "@type": "Country", name: "United Kingdom" },
       audience: {
         "@type": "Audience",
@@ -224,7 +196,7 @@ const jsonLd = {
             itemOffered: {
               "@type": "Service",
               name: "Sell fitness programmes: client system",
-              url: `${URL_BASE}/sell-fitness-programmes`,
+              url: absoluteUrl("/sell-fitness-programmes"),
             },
           },
           {
@@ -232,7 +204,7 @@ const jsonLd = {
             itemOffered: {
               "@type": "Service",
               name: "Sell fitness products: online store",
-              url: `${URL_BASE}/sell-fitness-products`,
+              url: absoluteUrl("/sell-fitness-products"),
             },
           },
           {
@@ -240,7 +212,7 @@ const jsonLd = {
             itemOffered: {
               "@type": "Service",
               name: "Sell consultations: booking and payment",
-              url: `${URL_BASE}/sell-consultations`,
+              url: absoluteUrl("/sell-consultations"),
             },
           },
         ],
