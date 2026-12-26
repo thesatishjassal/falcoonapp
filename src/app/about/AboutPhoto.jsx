@@ -9,6 +9,11 @@ import "./about-photos.css";
   `focus` is the part of the photo to keep in view: "left right" then "top bottom", in %.
 */
 const PHOTOS = {
+  founder: {
+    src: "/assets/images/Satish Jassal.jpg",
+    alt: "Satish Jassal, Falcoon founder and Strategy Engineer",
+    focus: "50% 50%",
+  },
   // London. Joaquin Carfagna, pexels.com/photo/18111270
   story: { src: pexels(18111270), alt: "Tower Bridge over the River Thames in London", focus: "50% 50%", wide: true },
   // Liverpool. Mulberry Digital, unsplash.com/photos/JJAP7m5pU3M

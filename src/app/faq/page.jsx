@@ -39,14 +39,14 @@ const FAQS = [
   {
     id: "help",
     cat: "start",
-    q: "How will Falcoon help me get more fitness clients?",
-    a: "We build a client system around your offer: landing pages, booking flows, follow-ups and automation. That means fewer leads slipping through and a clearer path from follower to paying client.",
+    q: "How does Falcoon help me get clients booked and paid?",
+    a: "We build a consultation booking system around your service: a landing page, online payment, appointment booking, reminders and follow-up, so clients can move from learning about your offer to booking a session.",
   },
   {
     id: "who",
     cat: "start",
     q: "Who is Falcoon for?",
-    a: "UK personal trainers, online coaches, programme creators, gym and studio owners, yoga instructors, nutritionists, and counsellors or therapists who book and take payment online. It works for online and in-person businesses.",
+    a: "Falcoon's current live plan is for UK counsellors, therapists and independent coaches who sell one-to-one consultations. Other fitness product and programme pages are shown separately; check Pricing for current availability.",
   },
   {
     id: "tech",
@@ -58,7 +58,7 @@ const FAQS = [
     id: "cost",
     cat: "pay",
     q: "How much does it cost?",
-    a: "Builds are a one-time £499 or £699, depending on the plan. Consultation funnels can also be paid at £99 a month with nothing upfront. Optional monthly Care starts from £49 and covers hosting, domain renewal, email, automations and fixes.",
+    a: "The current Sell Consultations plan is £99 a month with no setup fee and a three-month minimum. Optional ads cost extra: £349 one-time setup and £99 per platform each month, plus your ad budget. See Pricing for the current plan details.",
     link: ["See full pricing", "/pricing"],
   },
   {
@@ -71,7 +71,7 @@ const FAQS = [
     id: "contract",
     cat: "pay",
     q: "Is there a contract?",
-    a: "A one-time build has no ongoing contract. Monthly plans have a minimum term, shown with each plan's price, and then run month to month.",
+    a: "The current consultation plan has a three-month minimum, then continues month to month. Any optional work or advertising is priced separately before you agree to it.",
   },
   {
     id: "automate",
@@ -95,7 +95,7 @@ const FAQS = [
     id: "support",
     cat: "results",
     q: "What support do you provide?",
-    a: "Setup is done for you, including connecting your tools and testing. After launch, optional Care is from £49 a month, or £39 if you already pay for Google Workspace. It covers hosting, monitoring, fixes and 30 minutes of edits a month.",
+    a: "The £99 monthly consultation plan includes hosting, a domain, booking reminders, lead follow-up, small edits and a monthly performance report. Optional advertising is priced separately; see Pricing for the current inclusions.",
   },
 ];
 

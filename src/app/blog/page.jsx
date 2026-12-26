@@ -19,6 +19,7 @@ export const metadata = {
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
   },
 };
 

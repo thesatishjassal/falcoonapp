@@ -48,7 +48,7 @@ const jsonLd = {
   url: SITE,
   email: SALES_EMAIL,
   description:
-    "Websites, funnels and automation systems built for UK fitness professionals.",
+    "Consultation booking and payment systems for UK coaches, counsellors and therapists.",
   areaServed: { "@type": "Country", name: "United Kingdom" },
   sameAs: [X_URL],
   contactPoint: {
@@ -57,7 +57,7 @@ const jsonLd = {
     email: SALES_EMAIL,
     areaServed: "GB",
     availableLanguage: "English",
-    url: `${SITE}/contact`,
+    url: `${SITE}/help`,
   },
 };
 
@@ -173,13 +173,13 @@ export default function Footer() {
             </Link>
 
             <p className="ftr-desc">
-              Websites, funnels and automation systems built for UK fitness
-              professionals. We build the funnel, you keep coaching.
+              Booking and payment systems for UK coaches, counsellors and
+              therapists. We build the system; you focus on your clients.
             </p>
 
             <span className="ftr-location">
               <Pin />
-              Serving fitness professionals across the UK
+              Serving coaches, counsellors and therapists across the UK
             </span>
           </div>
 
@@ -210,7 +210,7 @@ export default function Footer() {
         {/* BOTTOM */}
         <div className="ftr-bottom">
           <p>© {new Date().getFullYear()} Falcoon. All rights reserved.</p>
-          <p className="ftr-market">Built for UK fitness professionals</p>
+          <p className="ftr-market">Built for UK coaches and practitioners</p>
           <div className="ftr-legal">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

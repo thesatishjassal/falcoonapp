@@ -1,9 +1,9 @@
 import { createPageMetadata } from "../lib/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "FAQs for UK Fitness Coaches",
+  title: "FAQs for UK Coaches, Counsellors and Therapists",
   description:
-    "Answers about Falcoon's websites, booking, payments, automation, pricing and support for UK fitness professionals.",
+    "Answers about Falcoon's consultation booking, online payments, reminders, pricing and support for UK counsellors, therapists and coaches.",
   path: "/faq",
 });
 

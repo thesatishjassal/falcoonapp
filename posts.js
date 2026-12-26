@@ -262,6 +262,57 @@ export const POSTS = [
       },
     ],
   },
+  {
+    slug: "how-to-take-payment-before-counselling-session-uk",
+    title: "How to take payment before a counselling session in the UK",
+    excerpt:
+      "A practical booking-flow checklist for counsellors and therapists who want clients to pay before their appointment.",
+    category: "Booking and payments",
+    date: "2026-12-26",
+    readTime: 6,
+    sections: [
+      {
+        h: "Explain the session before asking for payment",
+        p: [
+          "State who the session is for, whether it is online or in person, how long it lasts, the total price and what happens after someone books. Make your cancellation, rescheduling and refund terms easy to find before checkout.",
+          "Be clear about your professional role and the support you offer. A booking page should not promise a particular therapeutic or health outcome.",
+        ],
+      },
+      {
+        h: "Keep the booking steps predictable",
+        p: [
+          "Show available times in the client's local time zone, let them choose a slot, then take payment through your payment provider. Confirm the appointment only after the provider reports that payment succeeded; if it fails or the client closes checkout, explain how to try again.",
+          "Send a confirmation with the appointment time, format, joining or arrival instructions, receipt and a way to ask for help. Keep reminder messages brief and avoid putting private session details in calendar titles or message previews.",
+        ],
+      },
+      {
+        h: "Collect only what you need at this stage",
+        p: [
+          "A booking form usually needs contact details and information required to arrange the appointment. Do not invite people to put a detailed account of their circumstances into a general enquiry form. Decide how any more sensitive information will be collected, protected, accessed and retained before asking for it.",
+          "Review the Information Commissioner's Office guidance and get appropriate advice for your practice. A website form or payment provider does not by itself make a practice compliant with data-protection requirements.",
+        ],
+      },
+      {
+        h: "Test the complete journey on a phone",
+        p: [
+          "Make a test booking from the first page through payment, confirmation, reminder and rescheduling. Check what happens when a slot is no longer available, payment is declined, the client uses the back button or an email address is mistyped.",
+          "Ask a person unfamiliar with your process to try it. If they cannot tell what they are paying for, when the appointment is, or how to contact you, make those details clearer before adding more tools.",
+        ],
+      },
+      {
+        h: "A short launch checklist",
+        p: [
+          "Before sharing the link, verify your prices and session length, time zone, payment account, cancellation wording, confirmation emails, privacy notice, accessibility on mobile and the route for clients who need help. Recheck the page whenever your fees or practice arrangements change.",
+        ],
+      },
+    ],
+    references: [
+      {
+        name: "Information Commissioner's Office: UK GDPR guidance and resources",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug) => POSTS.find((p) => p.slug === slug);

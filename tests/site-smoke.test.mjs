@@ -181,6 +181,33 @@ test("production routes and SEO output", async (t) => {
     );
   }
 
+  const { body: faqPage } = await readResponse(baseUrl, "/faq");
+  assert.match(faqPage, /£99 a month with no setup fee/i);
+  assert.doesNotMatch(faqPage, /£699|£49 a month/);
+  assert.match(
+    getMetaContent(faqPage, "name", "description") ?? "",
+    /counsellors, therapists and coaches/i,
+  );
+  assert.doesNotMatch(faqPage, /\/faqpage/);
+
+  const { body: bmiPage } = await readResponse(baseUrl, "/calculators/bmi");
+  const bmiTitle = bmiPage.match(/<title>(.*?)<\/title>/i)?.[1] ?? "";
+  assert.equal(bmiTitle, "BMI calculator | Falcoon");
+  assert.doesNotMatch(bmiTitle, /\|\s*Falcoon\s*\|\s*Falcoon/i);
+
+  const { body: consultationPage } = await readResponse(
+    baseUrl,
+    "/sell-consultations",
+  );
+  assert.match(consultationPage, /og:image/);
+
+  const { body: aboutPage } = await readResponse(baseUrl, "/about");
+  assert.match(aboutPage, /Satish Jassal/);
+  const founderImage = await fetch(
+    `${baseUrl}/assets/images/Satish%20Jassal.jpg`,
+  );
+  assert.equal(founderImage.status, 200, "Founder image should exist");
+
   for (const path of [
     "/bmi",
     "/careers",

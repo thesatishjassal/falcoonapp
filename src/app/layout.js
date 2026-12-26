@@ -25,9 +25,9 @@ const OG_IMAGE = absoluteUrl("/assets/images/falcoon_hero-image-v2.png");
 
 // Title <= 60 chars, description <= 155 chars so Google doesn't truncate.
 // Homepage wording is broad because the homepage covers all three products.
-const TITLE = "Client Systems for UK Fitness Coaches | Falcoon";
+const TITLE = "Booking Systems for UK Therapists & Coaches | Falcoon";
 const DESCRIPTION =
-  "Done-for-you landing pages, stores and booking for UK personal trainers and online coaches. Get clients booked and paid. Fixed prices, no hidden fees.";
+  "Done-for-you booking pages, payments and reminders for UK counsellors, therapists and coaches. Clients book and pay online. Fixed monthly pricing, no setup fee.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,12 +41,11 @@ export const metadata = {
   // single source of truth. The real work is in page copy.
   keywords: [
     // Keep these relevant to the services and audiences covered by the site.
-    "personal trainer website UK",
+    "booking system for UK therapists",
+    "online booking and payments for counsellors UK",
+    "consultation booking system UK",
     "online coaching website UK",
-    "booking system for personal trainers UK",
-    "sell fitness programmes online UK",
-    "fitness coach website UK",
-    "online booking and payments for UK therapists",
+    "personal trainer website UK",
     "Falcoon",
   ],
 
@@ -142,7 +141,7 @@ const jsonLd = {
       logo: absoluteUrl("/assets/images/falcoon_logo.png"),
       image: OG_IMAGE,
       description:
-        "Falcoon builds landing pages, stores, booking, payment and WhatsApp follow-up systems for UK personal trainers and online fitness coaches.",
+        "Falcoon builds consultation booking, payment and follow-up systems for UK counsellors, therapists and coaches.",
       email: SALES_EMAIL,
       // Placeholder phone removed: an invalid number can cause rich-result errors.
       // Add `telephone` only when you have a real, monitored number.
@@ -155,13 +154,11 @@ const jsonLd = {
       },
       areaServed: { "@type": "Country", name: "United Kingdom" },
       knowsAbout: [
-        "Personal trainer websites",
-        "Online coaching funnels",
-        "Landing pages",
-        "Booking systems",
-        "Online payments and Direct Debit",
-        "Fitness business automation",
-        "Lead generation",
+        "Consultation booking systems",
+        "Online booking and payments",
+        "Counsellor and therapist websites",
+        "Coach appointment reminders",
+        "Client follow-up automation",
       ],
       // Add LinkedIn / Instagram here when those profiles exist.
       sameAs: [X_URL],
@@ -183,10 +180,10 @@ const jsonLd = {
       audience: {
         "@type": "Audience",
         audienceType:
-          "Personal trainers, online fitness coaches, nutrition coaches",
+          "UK counsellors, therapists and independent coaches",
       },
       description:
-        "Done-for-you client systems, stores and booking for UK fitness coaches, with fixed pricing and no hidden fees.",
+        "Done-for-you consultation booking, payment and follow-up for UK counsellors, therapists and coaches, with clear monthly pricing.",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Falcoon client systems",

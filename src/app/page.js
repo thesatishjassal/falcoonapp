@@ -232,24 +232,38 @@ const TESTIMONIALS = [
   */
 ];
 
-const SITE_TITLE = "Falcoon | Custom Landing Page and Booking System for UK Coaches";
-const SITE_DESCRIPTION = `Sell more one-to-one consultations. Get a custom landing page, a coach dashboard and a client dashboard, with bookings, payments, meeting links and reminders automated. ${PRICE}, domain and hosting included.`;
+const SITE_TITLE = "Booking Systems for UK Therapists & Coaches | Falcoon";
+const SITE_DESCRIPTION = `Help clients book and pay for one-to-one consultations online. Falcoon builds your landing page, client dashboards, meeting links and reminders. ${PRICE}, domain and hosting included.`;
 
 export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
+    "online booking for therapists UK",
+    "online payments for counsellors UK",
     "sell consultations online UK",
-    "landing page for coaches UK",
-    "consultation booking system",
+    "consultation booking system UK",
     "coach dashboard",
     "client dashboard for coaches",
-    "counsellor online booking and payments",
+    "counsellor online booking and payments UK",
     "Google Meet and Zoom booking with payment",
   ],
   alternates: { canonical: absoluteUrl("/") },
-  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, url: absoluteUrl("/"), locale: "en_GB", type: "website", siteName: "Falcoon" },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl("/"),
+    locale: "en_GB",
+    type: "website",
+    siteName: "Falcoon",
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
+  },
 };
 
 const FAQS = [

@@ -6,14 +6,14 @@ import "./about.css";
 import AboutPhoto from "./AboutPhoto";
 
 const DESCRIPTION =
-  "Falcoon builds done-for-you funnels for UK fitness coaches, programme creators and counsellors, with fixed pricing and no hidden fees.";
+  "Meet the people behind Falcoon, building clear-priced consultation booking and payment systems for UK counsellors, therapists and coaches.";
 
 export const metadata = {
-  title: "About Falcoon: Funnels for UK Fitness Coaches",
+  title: "About Falcoon: Booking Systems for UK Coaches",
   description: DESCRIPTION,
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Falcoon | Funnels for UK Fitness Coaches",
+    title: "About Falcoon | Booking Systems for UK Coaches",
     description: DESCRIPTION,
     url: absoluteUrl("/about"),
     locale: "en_GB",
@@ -131,15 +131,15 @@ export default function AboutUs() {
         <div className="abt-c abt-hero-in abt-solo">
           <div>
             <div className="abt-eyebrow">
-              Built for UK fitness &amp; wellbeing professionals
+              Built for UK coaches, counsellors &amp; therapists
             </div>
             <h1 className="abt-h1">
               <span className="abt-sr">About Falcoon. </span>
               We build the funnel. You keep <em>coaching.</em>
             </h1>
             <p>
-              We build the funnel that lets UK fitness professionals sell their
-              coaching, programmes, products and consultations online, with{" "}
+              We build the booking system that helps UK counsellors, therapists
+              and coaches sell one-to-one consultations online, with{" "}
               <span className="abt-ul abt-green">
                 fixed pricing and no hidden fees.
               </span>
@@ -188,9 +188,9 @@ export default function AboutUs() {
           </div>
           <div>
             <p className="abt-lead">
-              We created Falcoon to help fitness and wellbeing professionals
-              across the UK turn their expertise into online businesses. Great
-              coaching gets lost behind{" "}
+              We created Falcoon to help independent practitioners across the
+              UK turn their expertise into online consultations. Great work
+              gets lost behind{" "}
               <span className="abt-ul abt-red">bad funnels</span>, so we{" "}
               <span className="abt-ul abt-green">build the funnel</span> and you
               keep coaching. Falcoon is new, so every early client gets our full
@@ -202,8 +202,8 @@ export default function AboutUs() {
                 <Ico>{ICONS.target}</Ico>
                 <h3>Mission</h3>
                 <p>
-                  Make it simple and easy for every UK fitness professional to
-                  sell and launch online.
+                  Make it simple for UK practitioners to explain, book and
+                  deliver their services online.
                 </p>
               </div>
               <div>
@@ -215,6 +215,25 @@ export default function AboutUs() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="abt-sec" aria-labelledby="abt-founder-h">
+        <div className="abt-c abt-two">
+          <AboutPhoto name="founder" />
+          <div>
+            <h2 id="abt-founder-h">
+              Meet the <em>founder.</em>
+            </h2>
+            <p className="abt-lead">
+              Satish Jassal is Falcoon&apos;s Founder and Strategy Engineer. He
+              starts with the practitioner&apos;s service, audience and booking
+              journey, then shapes the page and follow-up around them.
+            </p>
+            <Link href="/team" className="abt-more">
+              Meet the team →
+            </Link>
           </div>
         </div>
       </section>
