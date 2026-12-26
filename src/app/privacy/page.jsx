@@ -1,7 +1,7 @@
 import { DM_Sans, Fraunces } from "next/font/google";
+import { LEGAL_EMAIL, LEGAL_EMAIL_LINK } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./privacy.css";
-
-const EMAIL = "thesatishjassal@gmail.com";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -22,15 +22,17 @@ const DESCRIPTION =
   "How Falcoon collects, uses and protects your personal data, and the rights you have under UK data protection law.";
 
 export const metadata = {
-  title: "Privacy Policy | Falcoon",
+  title: "Privacy Policy",
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy Policy | Falcoon",
+    title: "Privacy Policy",
     description: DESCRIPTION,
+    url: absoluteUrl("/privacy"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
   },
 };
 
@@ -181,7 +183,7 @@ export default function PrivacyPage() {
                   <>
                     <p>
                       To use your rights or ask a question about this policy,
-                      email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                      email <a href={LEGAL_EMAIL_LINK}>{LEGAL_EMAIL}</a>.
                     </p>
                     <p>
                       If you are unhappy with how we handle your data, you can

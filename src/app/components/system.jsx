@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { BOOKING_URL } from "../lib/contact-links";
 
 export default function System() {
   return (
@@ -39,7 +40,7 @@ export default function System() {
             Falcoon gives you a complete system.
           </h3> */}
           <a
-            href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+            href={BOOKING_URL}
             className="falcoon-header__btn"
           >
             Book Free Website Audit

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dmSans, fraunces } from "../fonts";
 import { POSTS, AUTHOR, getPost, formatDate } from "../../../../posts";
+import { BOOKING_URL } from "../../lib/contact-links";
+import { absoluteUrl, SITE_URL } from "../../lib/site";
 import "../blog.css";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -21,10 +21,12 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: absoluteUrl(`/blog/${post.slug}`),
       type: "article",
       locale: "en_GB",
       publishedTime: post.date,
       siteName: "Falcoon",
+      images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
     },
   };
 }
@@ -34,7 +36,7 @@ export default async function PostPage({ params }) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const url = `https://falcoon.in/blog/${post.slug}`;
+  const url = absoluteUrl(`/blog/${post.slug}`);
   const video = post.video; // optional: { id, title, description, uploadDate, duration }
 
   const article = {
@@ -45,7 +47,7 @@ export default async function PostPage({ params }) {
     datePublished: post.date,
     inLanguage: "en-GB",
     author: { "@type": "Person", name: AUTHOR.name },
-    publisher: { "@id": "https://falcoon.in/#organization" },
+    publisher: { "@id": `${SITE_URL}/#organization` },
     mainEntityOfPage: url,
     ...(video &&
       video.schema !== false && { video: { "@id": `${url}#video` } }),
@@ -128,6 +130,24 @@ export default async function PostPage({ params }) {
                   ))}
                 </section>
               ))}
+              {post.references?.length > 0 && (
+                <section aria-labelledby="bl-sources">
+                  <h2 id="bl-sources">Official guidance</h2>
+                  <ul>
+                    {post.references.map((reference) => (
+                      <li key={reference.url}>
+                        <a
+                          href={reference.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {reference.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </div>
           </div>
         </div>
@@ -140,7 +160,7 @@ export default async function PostPage({ params }) {
           </h2>
           <p>Fixed pricing, no hidden fees, no obligation.</p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="bl-btn"
             target="_blank"
             rel="noopener noreferrer"

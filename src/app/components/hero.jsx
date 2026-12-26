@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BOOKING_URL } from "../lib/contact-links";
 import "./hero.css";
 
 export default function Hero({ onOpenModal }) {
@@ -85,7 +86,7 @@ export default function Hero({ onOpenModal }) {
 
           <div className="classic-hero-actions">
             <a
-              href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+              href={BOOKING_URL}
               className="classic-btn classic-btn--primary"
             >
               Book Free Website Audit

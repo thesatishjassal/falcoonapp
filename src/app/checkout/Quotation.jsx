@@ -1,9 +1,8 @@
 "use client";
 
 import { MIN_MONTHS, PAGE_CARE, PLANS, PLATFORMS, PRODUCTS, getQuote } from "./plans";
+import { SALES_EMAIL, WHATSAPP_URL } from "../lib/contact-links";
 
-const WHATSAPP = "917888467258";
-const EMAIL = "hello@falcoon.in";
 const VALID_DAYS = 14;
 
 const day = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -44,10 +43,10 @@ export default function Quotation({ data, onEdit }) {
             : "One more step: send it to us on WhatsApp or by email so we can get started."}
         </p>
         <div className="co-quote__btns">
-          <a className="co-btn co-btn--main" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
+          <a className="co-btn co-btn--main" href={`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
             {paid ? "Message us on WhatsApp" : sent ? "Accept on WhatsApp" : "Send on WhatsApp"}
           </a>
-          {!paid && <a className="co-btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Quotation ${number}`)}&body=${encodeURIComponent(message)}`}>
+          {!paid && <a className="co-btn" href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`Quotation ${number}`)}&body=${encodeURIComponent(message)}`}>
             {sent ? "Accept by email" : "Send by email"}
           </a>}
           <button className="co-btn" type="button" onClick={() => window.print()}>Save as PDF</button>
@@ -57,7 +56,7 @@ export default function Quotation({ data, onEdit }) {
 
       <article className="co-quote" aria-label={`Quotation ${number}`}>
         <header className="co-quote__head">
-          <div><strong className="co-quote__brand">Falcoon</strong><span>falcoon.in</span><span>{EMAIL}</span></div>
+          <div><strong className="co-quote__brand">Falcoon</strong><span>falcoon.in</span><span>{SALES_EMAIL}</span></div>
           <div className="co-quote__meta"><strong>Quotation</strong><span>{number}</span><span>Date: {day(made)}</span>{paid ? <span className="co-paid">Paid by card</span> : <span>Valid until: {day(until)}</span>}</div>
         </header>
 

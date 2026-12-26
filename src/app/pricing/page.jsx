@@ -4,8 +4,9 @@ import "./pricing-extra.css";
 
 import { PhotoStory, ProductPhoto } from "./PricingPhotos";
 import { dmSans, fraunces } from "./fonts";
+import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 // Products on sale now. The others show as disabled "Coming soon" cards.
 // To launch one, add its id: "products" or "programmes".
@@ -40,18 +41,19 @@ const PRICE = gbp(PLAN.monthly);
 const MIN_TOTAL = gbp(PLAN.monthly * PLAN.minMonths);
 const BUY = PLAN.paymentLink
   ? { href: PLAN.paymentLink, label: `Start for ${PRICE}/month` }
-  : { href: CALENDLY, label: "Book a free call to start" };
+  : { href: BOOKING_URL, label: "Book a free call to start" };
 
 const DESCRIPTION = `Done-for-you consultation booking and payments for UK counsellors, therapists and coaches. One plan at ${PRICE} a month, no setup fee, ${PLAN.minMonths}-month minimum.`;
 
 export const metadata = {
-  title: `Pricing: ${PRICE} a month | Falcoon`,
+  title: `Pricing: ${PRICE} a month`,
   description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
   openGraph: {
     title: `Falcoon Pricing: ${PRICE} a Month, No Setup Fee`,
     description: DESCRIPTION,
-    url: "/pricing",
+    url: absoluteUrl("/pricing"),
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
@@ -186,7 +188,7 @@ export default function PricingPage() {
           </ol>
           <div className="pv-hero-ctas">
             <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
-            <a className="pv-btn pv-btn-ghost" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
+            <a className="pv-btn pv-btn-ghost" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
           </div>
         </div>
       </section>
@@ -307,14 +309,14 @@ export default function PricingPage() {
           <p>One plan, {PRICE} a month. See what you get, or book a free call and we&apos;ll answer your questions.</p>
           <div className="pvx-final-ctas">
             <a className="pv-btn pv-btn-gold" href="#care">See what&apos;s included <span aria-hidden="true">→</span></a>
-            <a className="pvx-call" href={CALENDLY} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
+            <a className="pvx-call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"><Phone /> Book a free call</a>
           </div>
         </div>
       </section>
 
       {/* Mobile sticky bar */}
       <nav className="pv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free call</span></a>
+        <a href={BOOKING_URL} className="pv-mbar-price" target="_blank" rel="noopener noreferrer"><b>{PRICE}/month</b><span>Book a free call</span></a>
         <a className="pv-btn pv-btn-gold" href="#care">What&apos;s included <span aria-hidden="true">→</span></a>
       </nav>
     </div>

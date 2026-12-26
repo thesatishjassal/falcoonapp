@@ -6,6 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 import ApplyModal from "../components/applymodal";
+import { BOOKING_URL, CAREERS_EMAIL_LINK } from "../lib/contact-links";
 
 const ROLES = [
   {
@@ -243,7 +244,7 @@ export default function CareersPage() {
                         Apply Now →
                       </button>
                       <a
-                        href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+                        href={BOOKING_URL}
                         className="careers__chat-btn"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -284,7 +285,7 @@ export default function CareersPage() {
               and we'll reach out when the right opportunity opens up.
             </p>
             <a
-              href="mailto:thesatishjassal@gmail.com?subject=General Application"
+              href={`${CAREERS_EMAIL_LINK}?subject=General%20Application`}
               className="careers__cta-btn"
             >
               Send a General Application ✉️

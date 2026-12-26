@@ -1,5 +1,6 @@
-export const BOOKING_URL =
-  "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+import { BOOKING_URL } from "../contact-links";
+
+export { BOOKING_URL };
 
 export const SITE = {
   name: "Falcoon",

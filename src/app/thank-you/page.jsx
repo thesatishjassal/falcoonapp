@@ -1,5 +1,7 @@
 "use client";
 
+import { BOOKING_URL } from "../lib/contact-links";
+
 export default function ThankYouPage() {
   return (
     <div className="thankyou">
@@ -16,8 +18,8 @@ export default function ThankYouPage() {
 
         <div className="thankyou__actions">
           <a
-            href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
-            target="_blank"
+            href={BOOKING_URL}
+             rel="noopener noreferrer"
           >
             Book Strategy Call
           </a>

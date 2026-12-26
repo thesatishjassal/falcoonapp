@@ -5,11 +5,24 @@ import { PhotoStory, PhotoCards } from "./PrgPhotos";
 import SvMotion from "./SvMotion";
 import { BUY, checkoutHref } from "../checkout/plans";
 import { dmSans, fraunces } from "./fonts";
+import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
 export const metadata = {
-  title: "Sell Fitness Programmes Online | Falcoon",
+  title: "Sell Fitness Programmes Online",
   description:
     "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
+  alternates: { canonical: "/sell-fitness-programmes" },
+  openGraph: {
+    title: "Sell Fitness Programmes Online",
+    description:
+      "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
+    url: absoluteUrl("/sell-fitness-programmes"),
+    type: "website",
+    locale: "en_GB",
+    siteName: "Falcoon",
+    images: ["/assets/images/falcoon_hero-image-v2.png"],
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -19,7 +32,6 @@ export const metadata = {
 /* /checkout with this product and that plan already chosen.           */
 /* Checkout prices are set in app/api/plans.js.                   */
 /* ------------------------------------------------------------------ */
-const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const PRODUCT_ID = "programmes";
 
 /* ------------------------------------------------------------------ */
@@ -75,7 +87,7 @@ function CtaPair({ dark = false, center = false }) {
       <a className="sp-btn sp-btn--buy" href="#pricing">
         <Icon name="card" size={18} /> {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
-      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+      <a className="sp-btn sp-btn--call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
         <Icon name="phone" size={18} /> Book a free call
       </a>
     </div>
@@ -563,10 +575,10 @@ export default function SellFitnessProgrammesPage() {
                       <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}>
                         {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
                       </a>
-                      <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                      <a className="sp-plan__call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
                     </>
                   ) : (
-                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                       Book a free call <span className="sp-btn__arrow" aria-hidden="true">→</span>
                     </a>
                   )}
@@ -647,7 +659,7 @@ export default function SellFitnessProgrammesPage() {
 
       {/* ============ STICKY MOBILE BAR ============ */}
       <nav className="sp-mbar" aria-label="Quick actions">
-        <a className="sp-mbar__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+        <a className="sp-mbar__call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
           <Icon name="phone" size={20} /><span>Free call</span>
         </a>
         <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">

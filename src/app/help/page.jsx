@@ -2,9 +2,14 @@
 import { useState } from "react";
 import axios from "axios";
 import { DM_Sans, Fraunces } from "next/font/google";
+import {
+  BOOKING_URL,
+  HELP_PHONE_URL,
+  HELP_WHATSAPP_URL,
+  LOCATION_MAP_URL,
+  SUPPORT_EMAIL_LINK,
+} from "../lib/contact-links";
 import "./contact.css";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -53,7 +58,7 @@ const CHANNELS = [
     title: "WhatsApp",
     text: "Speak to our team instantly",
     cta: "Message now",
-    href: "https://wa.me/447888467258",
+    href: HELP_WHATSAPP_URL,
     external: true,
     icon: (
       <Icon>
@@ -66,7 +71,7 @@ const CHANNELS = [
     title: "Email",
     text: "Send us your query anytime",
     cta: "Send email",
-    href: "mailto:hello@falcoon.co.uk",
+    href: SUPPORT_EMAIL_LINK,
     icon: (
       <Icon>
         <rect x="3" y="5" width="18" height="14" rx="1" />
@@ -78,7 +83,7 @@ const CHANNELS = [
     title: "Call",
     text: "Talk directly with our team",
     cta: "Call now",
-    href: "tel:+447888467258",
+    href: HELP_PHONE_URL,
     icon: (
       <Icon>
         <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
@@ -89,7 +94,7 @@ const CHANNELS = [
     title: "Location",
     text: "London, United Kingdom",
     cta: "View map",
-    href: "https://maps.app.goo.gl/d56MWasrmE1ChWZDA",
+    href: LOCATION_MAP_URL,
     external: true,
     icon: (
       <Icon>
@@ -270,7 +275,7 @@ export default function ContactPage() {
 
             <p className="cnt-fine">
               Prefer to talk it through?{" "}
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a free strategy call
               </a>
             </p>
@@ -311,7 +316,7 @@ export default function ContactPage() {
           </h2>
           <p>Fixed pricing, no hidden fees, no obligation.</p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="cnt-btn cnt-d"
             target="_blank"
             rel="noopener noreferrer"

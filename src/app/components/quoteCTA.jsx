@@ -1,5 +1,7 @@
 "use client";
 
+import { BOOKING_URL } from "../lib/contact-links";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -80,7 +82,7 @@ export default function QuoteSelector() {
 
           {/* SECONDARY CTA */}
           <a
-            href="https://calendly.com/thesatishjassal/free-strategy-call-uk"
+            href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="falcoon-btn falcoon-btn--outline"

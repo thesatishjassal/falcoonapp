@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { BOOKING_URL } from "../lib/contact-links";
 import "./header.css";
 
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -424,14 +423,14 @@ export default function Header() {
             </Dropdown>
           </nav>
 
-          <a href={CALENDLY} className="hdr__btn" target="_blank" rel="noopener noreferrer">
+          <a href={BOOKING_URL} className="hdr__btn" target="_blank" rel="noopener noreferrer">
             <Icon name="calendar" size={15} />
             {CTA}
           </a>
         </div>
 
         {/* Mobile: small booking button + menu toggle */}
-        <a href={CALENDLY} className="hdr__btn hdr__btn--mini" target="_blank" rel="noopener noreferrer">
+        <a href={BOOKING_URL} className="hdr__btn hdr__btn--mini" target="_blank" rel="noopener noreferrer">
           {CTA}
         </a>
         <button
@@ -522,7 +521,7 @@ export default function Header() {
           </div>
         </nav>
 
-        <a href={CALENDLY} className="hdr__btn hdr__btn--block" onClick={closeMenu} target="_blank" rel="noopener noreferrer">
+        <a href={BOOKING_URL} className="hdr__btn hdr__btn--block" onClick={closeMenu} target="_blank" rel="noopener noreferrer">
           <Icon name="calendar" size={16} />
           {CTA}
         </a>

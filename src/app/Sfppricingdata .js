@@ -1,6 +1,7 @@
 // Prices mirror falcoon.in/pricing → "Fitness products". Edit here only.
-export const CALENDLY =
-  "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+import { BOOKING_URL } from "./lib/contact-links";
+
+export const CALENDLY = BOOKING_URL;
 export const CORE_PRICE = 499;
 export const SUPPORT_FROM = 39;
 

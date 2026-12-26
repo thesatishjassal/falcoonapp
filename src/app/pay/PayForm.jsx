@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import PayModal from "../checkout/PayModal";
 import { CUSTOM_MAX, CUSTOM_MIN, readPence } from "../checkout/plans";
+import { SALES_EMAIL } from "../lib/contact-links";
 
 const money = (pence) => `£${(pence / 100).toLocaleString("en-GB", { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
@@ -61,7 +62,7 @@ export default function PayForm({ amount: startAmount, reference, cancelled, can
           <div><dt>For</dt><dd>{paid.reference}</dd></div>
           <div><dt>Date</dt><dd>{new Date(paid.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</dd></div>
         </dl>
-        <p className="co__hint">Questions? Email <a href="mailto:hello@falcoon.in">hello@falcoon.in</a>.</p>
+        <p className="co__hint">Questions? Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a>.</p>
       </div>
     );
   }
@@ -105,7 +106,7 @@ export default function PayForm({ amount: startAmount, reference, cancelled, can
           <p className="co-sum__small co-sum__center">Secure card payment by Stripe. We never see your card number.</p>
         </div>
       ) : (
-        <p className="co__info">Card payments aren't open yet. Email <a href="mailto:hello@falcoon.in">hello@falcoon.in</a> and we'll send you another way to pay.</p>
+        <p className="co__info">Card payments aren't open yet. Email <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a> and we'll send you another way to pay.</p>
       )}
     </form>
     </>

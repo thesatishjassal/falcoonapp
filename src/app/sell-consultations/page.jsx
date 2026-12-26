@@ -8,6 +8,8 @@ import { BeforeAfter, ClientScreens } from "./ScnVisuals";
 import ConsultHero from "./ConsultHero";
 import { PhotoStory, PhotoCards } from "./ScnPhotos";
 import { dmSans, fraunces } from "./fonts";
+import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 
 const META_TITLE = "Online Booking & Payments for UK Therapists | Falcoon";
 const META_DESC =
@@ -17,21 +19,28 @@ export const metadata = {
   title: { absolute: META_TITLE },
   description: META_DESC,
   keywords: null,
-  alternates: { canonical: "https://www.falcoon.in/sell-consultations" },
+  alternates: { canonical: "/sell-consultations" },
   openGraph: {
     title: "Get paid before the session | Falcoon for UK therapists",
     description: META_DESC,
-    url: "https://www.falcoon.in/sell-consultations",
+    url: absoluteUrl("/sell-consultations"),
     siteName: "Falcoon",
     locale: "en_GB",
     type: "website",
-    // Next.js replaces the whole openGraph object, so add your og:image here:
-    // images: [{ url: "/og/sell-consultations.png", width: 1200, height: 630 }],
+    images: [
+      {
+        url: absoluteUrl("/assets/images/falcoon_hero-image-v2.png"),
+        width: 1200,
+        height: 630,
+        alt: "Falcoon consultation booking and payment system for UK therapists",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Get paid before the session | Falcoon for UK therapists",
     description: META_DESC,
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
   },
 };
 
@@ -42,7 +51,6 @@ export const metadata = {
 /* /checkout with this product and that plan already chosen.           */
 /* Checkout prices are set in app/api/plans.js.                   */
 /* ------------------------------------------------------------------ */
-const BOOK_URL = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const PRODUCT_ID = "consultations";
 
 /* ------------------------------------------------------------------ */
@@ -96,7 +104,7 @@ function CtaPair({ dark = false, center = false, buyHref = "#pricing", buyLabel 
       <a className="sp-btn sp-btn--buy" href={buyHref}>
         <Icon name="card" size={18} /> {buyLabel} <span className="sp-btn__arrow" aria-hidden="true">→</span>
       </a>
-      <a className="sp-btn sp-btn--call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+      <a className="sp-btn sp-btn--call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
         <Icon name="phone" size={18} /> Book a free call
       </a>
     </div>
@@ -500,10 +508,10 @@ export default function SellConsultationsPage() {
                       <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={buyHref(p.id)}>
                         {BUY.label} <span className="sp-btn__arrow" aria-hidden="true">→</span>
                       </a>
-                      <a className="sp-plan__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
+                      <a className="sp-plan__call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">or book a free call first</a>
                     </>
                   ) : (
-                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+                    <a className={`sp-btn sp-btn--block ${p.popular ? "sp-btn--gold" : "sp-btn--buy"}`} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                       Book a free call <span className="sp-btn__arrow" aria-hidden="true">→</span>
                     </a>
                   )}
@@ -583,7 +591,7 @@ export default function SellConsultationsPage() {
 
       {/* ============ STICKY MOBILE BAR ============ */}
       <nav className="sp-mbar" aria-label="Quick actions">
-        <a className="sp-mbar__call" href={BOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+        <a className="sp-mbar__call" href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
           <Icon name="phone" size={20} /><span>Free call</span>
         </a>
         <a className="sp-btn sp-btn--gold sp-mbar__buy" href="#pricing">

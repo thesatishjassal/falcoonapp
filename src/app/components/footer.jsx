@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { BOOKING_URL, SALES_EMAIL, SALES_EMAIL_LINK, X_URL } from "../lib/contact-links";
+import { SITE_URL } from "../lib/site";
 import "./footer.css";
 
-const SITE = "https://falcoon.in";
-const EMAIL = "hello@falcoon.in";
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const X_URL = "https://x.com/falcoon_in";
+const SITE = SITE_URL;
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -47,18 +46,18 @@ const jsonLd = {
   "@id": `${SITE}/#organization`,
   name: "Falcoon",
   url: SITE,
-  email: EMAIL,
+  email: SALES_EMAIL,
   description:
-    "Websites, funnels and automation systems built for UK fitness professionals.",
+    "Consultation booking and payment systems for UK coaches, counsellors and therapists.",
   areaServed: { "@type": "Country", name: "United Kingdom" },
   sameAs: [X_URL],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: EMAIL,
+    email: SALES_EMAIL,
     areaServed: "GB",
     availableLanguage: "English",
-    url: `${SITE}/contact`,
+    url: `${SITE}/help`,
   },
 };
 
@@ -174,13 +173,13 @@ export default function Footer() {
             </Link>
 
             <p className="ftr-desc">
-              Websites, funnels and automation systems built for UK fitness
-              professionals. We build the funnel, you keep coaching.
+              Booking and payment systems for UK coaches, counsellors and
+              therapists. We build the system; you focus on your clients.
             </p>
 
             <span className="ftr-location">
               <Pin />
-              Serving fitness professionals across the UK
+              Serving coaches, counsellors and therapists across the UK
             </span>
           </div>
 
@@ -192,12 +191,12 @@ export default function Footer() {
           {/* CONTACT */}
           <div className="ftr-contact">
             <h2 className="ftr-heading">Get in touch</h2>
-            <a href={`mailto:${EMAIL}`} className="ftr-mail">
+            <a href={SALES_EMAIL_LINK} className="ftr-mail">
               <Mail />
-              {EMAIL}
+              {SALES_EMAIL}
             </a>
             <a
-              href={CALENDLY}
+              href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="ftr-btn"
@@ -211,7 +210,7 @@ export default function Footer() {
         {/* BOTTOM */}
         <div className="ftr-bottom">
           <p>© {new Date().getFullYear()} Falcoon. All rights reserved.</p>
-          <p className="ftr-market">Built for UK fitness professionals</p>
+          <p className="ftr-market">Built for UK coaches and practitioners</p>
           <div className="ftr-legal">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { BOOKING_URL } from "../lib/contact-links";
 
 const faqs = [
   {
@@ -45,7 +46,7 @@ export default function FAQ() {
           <button
             onClick={() => {
               window.open(
-                "https://calendly.com/thesatishjassal/free-strategy-call-uk",
+                BOOKING_URL,
                 "_blank",
               );
             }}

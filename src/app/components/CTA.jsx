@@ -1,9 +1,11 @@
 "use client";
 
+import { BOOKING_URL } from "../lib/contact-links";
+
 export default function CtaBanner() {
   const onOpenModal = () => {
     window.open(
-      "https://calendly.com/thesatishjassal/free-strategy-call-uk",
+      BOOKING_URL,
       "_blank"
     );
   };

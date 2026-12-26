@@ -6,6 +6,7 @@
 import { DM_Sans, Fraunces } from "next/font/google";
 import { CALCULATORS, getCalculator } from "./calculators";
 import Calculator from "./Calculator";
+import { absoluteUrl } from "../../lib/site";
 import "./calculators.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
@@ -20,10 +21,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { tool } = await params;
   const calc = getCalculator(tool?.[0] ?? "calories");
+  const path = `/calculators/${calc.slug}`;
+  const title = `${calc.name} calculator`;
+  const description = `${calc.intro} Free and easy to use.`;
   return {
-    title: `${calc.name} calculator | Falcoon`,
-    description: `${calc.intro} Free and easy to use.`,
-    alternates: { canonical: `/calculators/${calc.slug}` },
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: absoluteUrl(path),
+      type: "website",
+      locale: "en_GB",
+      siteName: "Falcoon",
+      images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
+    },
   };
 }
 

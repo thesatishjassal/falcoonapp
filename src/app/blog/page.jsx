@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { dmSans, fraunces } from "./fonts";
 import { POSTS, formatDate } from "../../../posts";
+import { BOOKING_URL } from "../lib/contact-links";
+import { absoluteUrl } from "../lib/site";
 import "./blog.css";
 
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const DESCRIPTION =
   "Practical guides for UK personal trainers and online coaches: website costs, payments, getting clients and booking.";
 
@@ -14,9 +15,11 @@ export const metadata = {
   openGraph: {
     title: "Blog | Falcoon",
     description: DESCRIPTION,
+    url: absoluteUrl("/blog"),
     locale: "en_GB",
     type: "website",
     siteName: "Falcoon",
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
   },
 };
 
@@ -75,7 +78,7 @@ export default function BlogPage() {
           </h2>
           <p>Fixed pricing, no hidden fees, no obligation.</p>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="bl-btn"
             target="_blank"
             rel="noopener noreferrer"

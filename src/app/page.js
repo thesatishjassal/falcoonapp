@@ -3,12 +3,12 @@ import "./home-v2.css";
 import HvToolLogo from "./components/HvToolLogo";
 import { PhotoStory } from "./components/HomePhotos";
 import { gbp } from "./components/falcoon-pricing";
+import { BOOKING_URL } from "./lib/contact-links";
+import { absoluteUrl } from "./lib/site";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 
 /*
   PRICES: the same as falcoon.in/sell-consultations. Change both together.
@@ -29,7 +29,7 @@ const PLANS_URL = "/sell-consultations#pricing";
 const LIVE = false;
 const START = LIVE
   ? { label: "Get my quotation", href: PLANS_URL }
-  : { label: "Get early access", href: CALENDLY, target: "_blank", rel: "noopener noreferrer" };
+  : { label: "Get early access", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer" };
 
 function StartButton({ className = "", children }) {
   const { label, ...link } = START;
@@ -232,24 +232,38 @@ const TESTIMONIALS = [
   */
 ];
 
-const SITE_TITLE = "Falcoon | Custom Landing Page and Booking System for UK Coaches";
-const SITE_DESCRIPTION = `Sell more one-to-one consultations. Get a custom landing page, a coach dashboard and a client dashboard, with bookings, payments, meeting links and reminders automated. ${PRICE}, domain and hosting included.`;
+const SITE_TITLE = "Booking Systems for UK Therapists & Coaches | Falcoon";
+const SITE_DESCRIPTION = `Help clients book and pay for one-to-one consultations online. Falcoon builds your landing page, client dashboards, meeting links and reminders. ${PRICE}, domain and hosting included.`;
 
 export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
+    "online booking for therapists UK",
+    "online payments for counsellors UK",
     "sell consultations online UK",
-    "landing page for coaches UK",
-    "consultation booking system",
+    "consultation booking system UK",
     "coach dashboard",
     "client dashboard for coaches",
-    "counsellor online booking and payments",
+    "counsellor online booking and payments UK",
     "Google Meet and Zoom booking with payment",
   ],
-  alternates: { canonical: "/" },
-  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "en_GB", type: "website", siteName: "Falcoon" },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  alternates: { canonical: absoluteUrl("/") },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl("/"),
+    locale: "en_GB",
+    type: "website",
+    siteName: "Falcoon",
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [absoluteUrl("/assets/images/falcoon_hero-image-v2.png")],
+  },
 };
 
 const FAQS = [
@@ -667,7 +681,7 @@ export default function HomePage() {
               <h3>Fully custom design</h3>
               <p className="hv-pbig"><small>From </small>£{CUSTOM_FROM.toLocaleString("en-GB")}</p>
               <p>For practices that want something designed from scratch. We agree the details and price with you on a call.</p>
-              <a href={CALENDLY} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk it through <span aria-hidden="true">→</span></a>
+              <a href={BOOKING_URL} className="hv-btn hv-btn-dark" target="_blank" rel="noopener noreferrer">Talk it through <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <p className="hc-offer">
@@ -683,7 +697,7 @@ export default function HomePage() {
             text="Book a free call before you commit to anything."
             points={["See how it would work for you", "Know the price before you start", "No obligation to buy"]}
           >
-            <a href={CALENDLY} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
+            <a href={BOOKING_URL} className="hv-btn hv-btn-gold" target="_blank" rel="noopener noreferrer">
               <Icon name="call" size={17} /> Book a free call
             </a>
           </PhotoStory>
@@ -747,7 +761,7 @@ export default function HomePage() {
 
       {/* Mobile sticky bar */}
       <nav className="hv-mbar" aria-label="Quick actions">
-        <a href={CALENDLY} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+        <a href={BOOKING_URL} className="hv-mbar-call" target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
           <Icon name="call" size={19} /><span>Free call</span>
         </a>
         <StartButton className="hv-mbar-buy">{START.label} · {PRICE}</StartButton>

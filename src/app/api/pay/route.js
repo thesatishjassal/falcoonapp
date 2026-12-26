@@ -1,5 +1,6 @@
 import { CUSTOM_MAX, CUSTOM_MIN, PAYMENTS_LIVE, readPence } from "../../checkout/plans";
 import { startPayment, stripeReady } from "../../checkout/stripe";
+import { SALES_EMAIL } from "../../lib/contact-links";
 
 /* One-time payment for an agreed amount. The customer types the amount, so
    always compare it with the quotation or invoice before you start work. */
@@ -7,7 +8,7 @@ const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim()
 const fail = (error, status) => Response.json({ error }, { status });
 
 export async function POST(request) {
-  if (!PAYMENTS_LIVE || !stripeReady()) return fail("Card payments aren't open yet. Please email hello@falcoon.in.", 503);
+  if (!PAYMENTS_LIVE || !stripeReady()) return fail(`Card payments aren't open yet. Please email ${SALES_EMAIL}.`, 503);
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return fail("Something went wrong. Please refresh the page and try again.", 400);

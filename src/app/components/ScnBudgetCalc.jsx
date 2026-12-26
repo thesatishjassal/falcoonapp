@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
+import { BOOKING_URL } from "../lib/contact-links";
 
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const CORE = 499; // one-time funnel price, matches your Pricing page
 const WEEKS = 4.33;
 const gbp = (n) => "£" + Math.round(n).toLocaleString("en-GB");
@@ -15,7 +15,7 @@ export function ScnCtaPair({ dark = false, secondary = "pricing" }) {
       : { href: "#pricing", label: "See pricing and get a quote" };
   return (
     <div className={"scb-pair" + (dark ? " dk" : "")}>
-      <a href={CALENDLY} className="scn-btn" target="_blank" rel="noopener">
+      <a href={BOOKING_URL} className="scn-btn" target="_blank" rel="noopener">
         Book free website audit <span>→</span>
       </a>
       <a href={s.href} className="scb-ghost">
@@ -121,7 +121,7 @@ export default function ScnBudgetCalc() {
             Build my quote from this
           </a>
           <a
-            href={CALENDLY}
+            href={BOOKING_URL}
             className="scb-link"
             target="_blank"
             rel="noopener"
