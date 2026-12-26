@@ -6,7 +6,8 @@ import "../[product]/checkout.css";
 export const metadata = { title: "Thank you", robots: { index: false } };
 
 async function isPaid(sessionId) {
-  if (typeof sessionId !== "string" || !process.env.STRIPE_SECRET_KEY) return false;
+  if (typeof sessionId !== "string" || !process.env.STRIPE_SECRET_KEY)
+    return false;
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     const session = await stripe.checkout.sessions.retrieve(sessionId);
@@ -24,7 +25,9 @@ export default async function ThankYouPage({ searchParams }) {
     <main className="sco">
       <header className="sco-top">
         <div className="sco-top__inner">
-          <h1 className="sco-top__title">{paid ? "Payment received" : "Payment not confirmed"}</h1>
+          <h1 className="sco-top__title">
+            {paid ? "Payment received" : "Payment not confirmed"}
+          </h1>
           <p className="sco-top__summary">
             {paid
               ? "Thank you. Next, we will send you one short form about your business, then start your build."
@@ -33,7 +36,9 @@ export default async function ThankYouPage({ searchParams }) {
         </div>
       </header>
       <div className="sco-body">
-        <a className="sco-button" href="mailto:hello@falcoon.in">Email Falcoon</a>
+        <a className="sco-button" href="mailto:hoshima@falcoon.in">
+          Email Falcoon
+        </a>
       </div>
     </main>
   );

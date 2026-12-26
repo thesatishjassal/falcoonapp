@@ -108,7 +108,7 @@ export default function ScnPricing() {
       setDone(true);
     } catch {
       setErr(
-        "We couldn't send that. Try again, or email hello@falcoon.in with your details.",
+        "We couldn't send that. Try again, or email hoshima@falcoon.in with your details.",
       );
     }
     setBusy(false);

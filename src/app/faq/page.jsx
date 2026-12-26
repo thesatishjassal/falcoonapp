@@ -7,7 +7,7 @@ import "./faq.css";
 
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 // Keep these in one place and make sure the displayed and dialled numbers match.
-const EMAIL = "hello@falcoon.in";
+const EMAIL = "hoshima@falcoon.in";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],

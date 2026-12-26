@@ -14,7 +14,10 @@ function loadStripe() {
   loading ??= new Promise((resolve, reject) => {
     const s = document.createElement("script");
     s.src = STRIPE_JS;
-    s.onload = () => (window.Stripe ? resolve(window.Stripe) : reject(new Error("Stripe did not load")));
+    s.onload = () =>
+      window.Stripe
+        ? resolve(window.Stripe)
+        : reject(new Error("Stripe did not load"));
     s.onerror = () => {
       loading = undefined; /* so "try again" really tries again */
       s.remove();
@@ -47,24 +50,50 @@ const CARD_LOOK = {
   },
   rules: {
     ".Label": { fontSize: "14px", fontWeight: "500", marginBottom: "6px" },
-    ".Input": { border: "1px solid #9a8f82", boxShadow: "none", padding: "11px 12px", lineHeight: "20px" },
-    ".Input:focus": { border: "1px solid #96702f", boxShadow: "0 0 0 3px rgba(150, 112, 47, .22)", outline: "none" },
+    ".Input": {
+      border: "1px solid #9a8f82",
+      boxShadow: "none",
+      padding: "11px 12px",
+      lineHeight: "20px",
+    },
+    ".Input:focus": {
+      border: "1px solid #96702f",
+      boxShadow: "0 0 0 3px rgba(150, 112, 47, .22)",
+      outline: "none",
+    },
     ".Input--invalid": { border: "1px solid #8a1c14", boxShadow: "none" },
   },
 };
-const CARD_FONTS = [{ cssSrc: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" }];
+const CARD_FONTS = [
+  {
+    cssSrc:
+      "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap",
+  },
+];
 
 /* Small card form (email, card, name), then thank you, in one modal.
    payment = { id, clientSecret, note } from the server; note is optional small print
    onClose = closed without paying
    onDone  = paid, and the thank-you has been shown */
-export default function PayModal({ payment, publishableKey, title, thanks, nextLabel, onClose, onDone }) {
-  const [stage, setStage] = useState("loading"); /* loading, card, checking, thanks, unsure, failed */
+export default function PayModal({
+  payment,
+  publishableKey,
+  title,
+  thanks,
+  nextLabel,
+  onClose,
+  onDone,
+}) {
+  const [stage, setStage] =
+    useState("loading"); /* loading, card, checking, thanks, unsure, failed */
   const [left, setLeft] = useState(SECONDS);
-  const [look, setLook] = useState(null); /* fonts and colours of the page behind */
+  const [look, setLook] =
+    useState(null); /* fonts and colours of the page behind */
   const [email, setEmail] = useState("");
-  const [locked, setLocked] = useState(false); /* email already set by the server */
-  const [bill, setBill] = useState(null); /* { today, monthly } as Stripe will charge it */
+  const [locked, setLocked] =
+    useState(false); /* email already set by the server */
+  const [bill, setBill] =
+    useState(null); /* { today, monthly } as Stripe will charge it */
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState("");
   const actions = useRef(null); /* Stripe's confirm() lives here */
@@ -99,14 +128,21 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
     const read = (session) => {
       setBill({
         today: session.total.total.amount,
-        monthly: session.recurring?.interval === "month" ? session.recurring.dueNext?.total?.amount : null,
+        monthly:
+          session.recurring?.interval === "month"
+            ? session.recurring.dueNext?.total?.amount
+            : null,
       });
     };
 
     finish.current = async () => {
       setStage("checking");
       for (let i = 0; i < 5 && !gone; i++) {
-        const answer = await fetch(`/api/checkout/status?session_id=${payment.id}`).then((r) => r.json()).catch(() => null);
+        const answer = await fetch(
+          `/api/checkout/status?session_id=${payment.id}`,
+        )
+          .then((r) => r.json())
+          .catch(() => null);
         if (gone) return;
         if (answer?.paid) return setStage("thanks");
         await wait(1200);
@@ -123,17 +159,30 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
           elementsOptions: {
             appearance: CARD_LOOK,
             fonts: CARD_FONTS,
-            savedPaymentMethod: { enableSave: "never", enableRedisplay: "never" },
+            savedPaymentMethod: {
+              enableSave: "never",
+              enableRedisplay: "never",
+            },
           },
         });
         checkout.on("change", (session) => !gone && read(session));
 
         card = checkout.createPaymentElement({
           layout: "tabs",
-          fields: { billingDetails: { name: "always", email: "never", phone: "never", address: "if_required" } },
+          fields: {
+            billingDetails: {
+              name: "always",
+              email: "never",
+              phone: "never",
+              address: "if_required",
+            },
+          },
           wallets: { link: "never", applePay: "never", googlePay: "never" },
         });
-        card.on("ready", () => !gone && setStage((s) => (s === "loading" ? "card" : s)));
+        card.on(
+          "ready",
+          () => !gone && setStage((s) => (s === "loading" ? "card" : s)),
+        );
         card.on("loaderror", ({ error: err }) => {
           console.error("Payment form:", err);
           if (!gone) setStage("failed");
@@ -170,14 +219,16 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
     setError("");
     try {
       const result = await actions.current.confirm({
-        redirect: "if_required", /* stay in this modal */
+        redirect: "if_required" /* stay in this modal */,
         ...(locked ? {} : { email: email.trim() }),
       });
       if (result.type === "error") setError(result.error.message);
       else await finish.current();
     } catch (err) {
       console.error("Payment:", err);
-      setError("Something went wrong. Please check your details and try again.");
+      setError(
+        "Something went wrong. Please check your details and try again.",
+      );
     }
     setPaying(false);
   }
@@ -198,31 +249,69 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
   if (!look) return null;
 
   return createPortal(
-    <div className={`${look} co-modal`} onKeyDown={(e) => e.key === "Escape" && canClose && onClose()}>
-      <div className="co-modal__panel" role="dialog" aria-modal="true" aria-labelledby="co-modal-title" tabIndex={-1} ref={panel}>
+    <div
+      className={`${look} co-modal`}
+      onKeyDown={(e) => e.key === "Escape" && canClose && onClose()}
+    >
+      <div
+        className="co-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="co-modal-title"
+        tabIndex={-1}
+        ref={panel}
+      >
         {stage !== "thanks" && (
           <header className="co-modal__head">
             <h2 id="co-modal-title">{title}</h2>
-            {canClose && <button type="button" className="co-modal__x" onClick={onClose} aria-label="Close payment">×</button>}
+            {canClose && (
+              <button
+                type="button"
+                className="co-modal__x"
+                onClick={onClose}
+                aria-label="Close payment"
+              >
+                ×
+              </button>
+            )}
           </header>
         )}
 
         {showForm && (
           <form className="co-pm" onSubmit={pay}>
-            {bill?.monthly && <p className="co-pm__then">{bill.today} today, then {bill.monthly} a month</p>}
+            {bill?.monthly && (
+              <p className="co-pm__then">
+                {bill.today} today, then {bill.monthly} a month
+              </p>
+            )}
 
             <label className="co-pm__field">
               Email
-              <input type="email" name="email" autoComplete="email" required value={email}
-                readOnly={paying || locked} onChange={(e) => setEmail(e.target.value)} />
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={email}
+                readOnly={paying || locked}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </label>
 
             {/* Stripe puts card number, expiry, CVC and name in here */}
             <div className="co-pm__card" ref={box} />
 
-            {error && <p className="co-pm__error" role="alert">{error}</p>}
+            {error && (
+              <p className="co-pm__error" role="alert">
+                {error}
+              </p>
+            )}
 
-            <button type="submit" className="co-pay" disabled={stage === "loading" || !bill || paying}>
+            <button
+              type="submit"
+              className="co-pay"
+              disabled={stage === "loading" || !bill || paying}
+            >
               {paying ? "Paying…" : bill ? `Pay ${bill.today}` : "Loading…"}
             </button>
             {payment.note && <p className="co-pm__note">{payment.note}</p>}
@@ -245,26 +334,41 @@ export default function PayModal({ payment, publishableKey, title, thanks, nextL
             </svg>
             <h2 id="co-modal-title">Thank you!</h2>
             <p>{thanks}</p>
-            <button type="button" className="co-pay" onClick={onDone}>{nextLabel}</button>
-            <p className="co-sum__small" aria-hidden="true">Opening by itself in {left}…</p>
+            <button type="button" className="co-pay" onClick={onDone}>
+              {nextLabel}
+            </button>
+            <p className="co-sum__small" aria-hidden="true">
+              Opening by itself in {left}…
+            </p>
           </div>
         )}
 
         {stage === "unsure" && (
           <div className="co-modal__msg co-modal__msg--text" role="alert">
-            <p><b>Your payment is still being confirmed.</b></p>
-            <p>Please don't pay again. Email <a href="mailto:hello@falcoon.in">hello@falcoon.in</a> and we'll check it for you.</p>
+            <p>
+              <b>Your payment is still being confirmed.</b>
+            </p>
+            <p>
+              Please don't pay again. Email{" "}
+              <a href="mailto:hoshima@falcoon.in">hoshima@falcoon.in</a> and
+              we'll check it for you.
+            </p>
           </div>
         )}
 
         {stage === "failed" && (
           <div className="co-modal__msg co-modal__msg--text" role="alert">
-            <p><b>The card form didn't open.</b></p>
-            <p>You haven't been charged. Turn off any ad blocker for this page, then close this and try again.</p>
+            <p>
+              <b>The card form didn't open.</b>
+            </p>
+            <p>
+              You haven't been charged. Turn off any ad blocker for this page,
+              then close this and try again.
+            </p>
           </div>
         )}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

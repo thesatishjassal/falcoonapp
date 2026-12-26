@@ -3,7 +3,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import "./footer.css";
 
 const SITE = "https://falcoon.in";
-const EMAIL = "hello@falcoon.in";
+const EMAIL = "hoshima@falcoon.in";
 const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
 const X_URL = "https://x.com/falcoon_in";
 

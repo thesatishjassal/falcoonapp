@@ -53,7 +53,7 @@ const CHANNELS = [
     title: "Email",
     text: "Send us your query anytime",
     cta: "Send email",
-    href: "mailto:hello@falcoon.in",
+    href: "mailto:hoshima@falcoon.in",
     icon: (
       <Icon>
         <rect x="3" y="5" width="18" height="14" rx="1" />

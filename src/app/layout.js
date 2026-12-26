@@ -170,13 +170,13 @@ const jsonLd = {
       image: OG_IMAGE,
       description:
         "Falcoon builds landing pages, stores, booking, payment and WhatsApp follow-up systems for UK personal trainers and online fitness coaches.",
-      email: "hello@falcoon.in",
+      email: "hoshima@falcoon.in",
       // Placeholder phone removed: an invalid number can cause rich-result errors.
       // Add `telephone` only when you have a real, monitored number.
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "Sales",
-        email: "hello@falcoon.in",
+        email: "hoshima@falcoon.in",
         areaServed: "GB",
         availableLanguage: ["English"],
       },
