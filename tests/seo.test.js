@@ -87,6 +87,16 @@ describe("Falcoon SEO routes", () => {
     expect(values["X-Frame-Options"]).toBe("DENY");
     expect(values["Strict-Transport-Security"]).toContain("includeSubDomains");
     expect(values["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
+    expect(values["Content-Security-Policy"]).toContain("https://images.unsplash.com");
+  });
+
+  it("serves a valid public web manifest", () => {
+    const manifestPath = new URL("../public/site.webmanifest", import.meta.url);
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+
+    expect(manifest.name).toBe("Falcoon");
+    expect(manifest.start_url).toBe("/");
+    expect(manifest.icons.length).toBeGreaterThan(0);
   });
 
   it("does not contain a hardcoded WATI credential", () => {

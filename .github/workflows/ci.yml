@@ -13,16 +13,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-and-build:
-    name: Test and production build
+  quality:
+    name: 1. Quality checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js and npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          echo "::group::Installing locked dependencies"
+          npm ci
+          echo "::endgroup::"
+
+      - name: Run tests
+        run: npm test
+
+  build:
+    name: 2. Production build
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and npm cache
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,11 +56,44 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test
+      - name: Build application
+        run: |
+          echo "::group::Building optimized Next.js application"
+          npm run build
+          echo "::endgroup::"
 
-      - name: Production build
-        run: npm run build
+      - name: Upload production build
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-production-build
+          path: .next
+          if-no-files-found: error
+          retention-days: 7
+
+  smoke:
+    name: 3. Production smoke tests
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download production build
+        uses: actions/download-artifact@v4
+        with:
+          name: next-production-build
+          path: .next
 
       - name: Start production server
         run: |
@@ -57,3 +115,14 @@ jobs:
           curl --fail --silent --show-error http://localhost:3000/ | grep -F 'rel="canonical"'
           curl --fail --silent --show-error http://localhost:3000/sitemap.xml | grep -F 'https://www.falcoon.in'
           curl --fail --silent --show-error http://localhost:3000/robots.txt | grep -F 'Sitemap: https://www.falcoon.in/sitemap.xml'
+
+      - name: Pipeline summary
+        if: success()
+        run: |
+          echo "## CI pipeline passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Stage | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| 1. Quality checks | Passed |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| 2. Production build | Passed |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| 3. SEO smoke tests | Passed |" >> "$GITHUB_STEP_SUMMARY"
