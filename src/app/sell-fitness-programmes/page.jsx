@@ -7,9 +7,19 @@ import { BUY, checkoutHref } from "../checkout/plans";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {
-  title: "Sell Fitness Programmes Online | Falcoon",
+  title: "Fitness Programme Funnel UK | Falcoon",
   description:
     "Landing pages, offer positioning and WhatsApp automation that turn followers into booked calls and paying clients. For UK fitness coaches. From £99 a month.",
+  alternates: { canonical: "/sell-fitness-programmes" },
+  openGraph: {
+    title: "Fitness Programme Funnel UK | Falcoon",
+    description:
+      "A done-for-you fitness programme funnel with landing pages, booking and WhatsApp automation.",
+    url: "/sell-fitness-programmes",
+    locale: "en_GB",
+    type: "website",
+    siteName: "Falcoon",
+  },
 };
 
 /* ------------------------------------------------------------------ */

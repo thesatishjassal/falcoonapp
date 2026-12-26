@@ -34,7 +34,7 @@ export default async function PostPage({ params }) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const url = `https://falcoon.in/blog/${post.slug}`;
+  const url = `https://www.falcoon.in/blog/${post.slug}`;
   const video = post.video; // optional: { id, title, description, uploadDate, duration }
 
   const article = {
@@ -45,7 +45,7 @@ export default async function PostPage({ params }) {
     datePublished: post.date,
     inLanguage: "en-GB",
     author: { "@type": "Person", name: AUTHOR.name },
-    publisher: { "@id": "https://falcoon.in/#organization" },
+    publisher: { "@id": "https://www.falcoon.in/#organization" },
     mainEntityOfPage: url,
     ...(video &&
       video.schema !== false && { video: { "@id": `${url}#video` } }),

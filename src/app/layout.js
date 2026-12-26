@@ -3,9 +3,10 @@ import Header from "./components/header";
 import Footer from "./components/footer";
 import SupportFloat from "./components/supportfloat";
 import Script from "next/script";
+import { siteUrl, xUrl } from "./lib/site-config";
 
-const GTM_ID = "GTM-PFP7HD7C";
-const GA_ID = "G-NJLDLXL0MM"; // GA4 web stream 16385597662
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-PFP7HD7C";
+const GA_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-NJLDLXL0MM";
 
 import "./styles/base.css";
 import "./styles/components.css";
@@ -19,7 +20,7 @@ import "./styles/integrations.css";
 // if the address bar changes to www.falcoon.in, keep the "www" version below;
 // if it stays on falcoon.in, remove "www". Canonical URLs and social previews
 // are built from this value, so it must match the live address.
-const URL_BASE = "https://www.falcoon.in";
+const URL_BASE = siteUrl;
 const OG_IMAGE = `${URL_BASE}/assets/images/falcoon_og.png`;
 
 // Title <= 60 chars, description <= 155 chars so Google doesn't truncate.
@@ -191,7 +192,7 @@ const jsonLd = {
         "Lead generation",
       ],
       // Add LinkedIn / Instagram here when those profiles exist.
-      sameAs: ["https://x.com/falcoon_in"],
+      sameAs: [xUrl],
     },
     {
       "@type": "WebSite",
@@ -257,20 +258,6 @@ export default function RootLayout({ children }) {
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
           crossOrigin="anonymous"
           referrerPolicy="no-referrer"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Karla:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
         />
         <script
           type="application/ld+json"

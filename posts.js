@@ -28,7 +28,7 @@ export const POSTS = [
         h: "Questions to ask every provider",
         p: [
           "Ask what is included in the quote, which fees are monthly, who owns the site, and what each extra costs. A good provider answers in writing before you pay.",
-          "At Falcoon, a funnel build is a fixed £249 with no hidden fees, so you know the total before we start.",
+          "At Falcoon, the current introductory Solo plan is £99 a month with a three-month minimum and no setup fee. Confirm the exact current price and included features before choosing any provider.",
         ],
       },
     ],

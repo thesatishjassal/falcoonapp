@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Start production server
+        run: |
+          npm start &
+          echo $! > .server.pid
+
+      - name: Wait for server
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent --show-error http://localhost:3000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Smoke test public SEO routes
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/ | grep -F 'rel="canonical"'
+          curl --fail --silent --show-error http://localhost:3000/sitemap.xml | grep -F 'https://www.falcoon.in'
+          curl --fail --silent --show-error http://localhost:3000/robots.txt | grep -F 'Sitemap: https://www.falcoon.in/sitemap.xml'

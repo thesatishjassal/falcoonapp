@@ -1,4 +1,5 @@
 import { randomInt } from "node:crypto";
+import { resendApiUrl } from "../../lib/site-config";
 import {
   PLANS,
   PLATFORMS,
@@ -99,7 +100,7 @@ export async function POST(request) {
   ].join("\n");
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch(resendApiUrl, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${key}`,

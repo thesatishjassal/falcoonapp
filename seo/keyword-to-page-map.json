@@ -1,0 +1,37 @@
+{
+  "domain": "https://www.falcoon.in",
+  "market": "United Kingdom",
+  "status": "Hypotheses requiring validation in Google Keyword Planner, Search Console and a reputable SEO tool",
+  "pages": [
+    {
+      "url": "/",
+      "primary": "fitness website design UK",
+      "secondary": ["fitness website agency UK", "fitness marketing website", "UK fitness professionals"]
+    },
+    {
+      "url": "/sell-fitness-programmes",
+      "primary": "fitness programme sales funnel",
+      "secondary": ["sell fitness programmes online UK", "fitness sales funnel agency"]
+    },
+    {
+      "url": "/sell-fitness-products",
+      "primary": "fitness product sales page",
+      "secondary": ["sell digital fitness products UK", "fitness ecommerce website"]
+    },
+    {
+      "url": "/sell-consultations",
+      "primary": "online booking for personal trainers UK",
+      "secondary": ["personal trainer website design", "consultation booking system", "fitness coach booking"]
+    },
+    {
+      "url": "/pricing",
+      "primary": "personal trainer website cost UK",
+      "secondary": ["fitness website pricing UK", "fixed price fitness website"]
+    },
+    {
+      "url": "/blog",
+      "primary": "UK fitness business guides",
+      "secondary": ["fitness marketing for personal trainers", "fitness coaching lead generation"]
+    }
+  ]
+}

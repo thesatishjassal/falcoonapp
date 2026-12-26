@@ -3,12 +3,10 @@ import "./home-v2.css";
 import HvToolLogo from "./components/HvToolLogo";
 import { PhotoStory } from "./components/HomePhotos";
 import { gbp } from "./components/falcoon-pricing";
+import { calendlyUrl } from "./lib/site-config";
 
 // Fonts load in the browser (no next/font), so the build never has to reach Google.
-const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap";
-
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
+const CALENDLY = calendlyUrl;
 
 /*
   PRICES: the same as falcoon.in/sell-consultations. Change both together.
@@ -232,7 +230,7 @@ const TESTIMONIALS = [
   */
 ];
 
-const SITE_TITLE = "Falcoon | Custom Landing Page and Booking System for UK Coaches";
+const SITE_TITLE = "Fitness Website Design UK | Falcoon";
 const SITE_DESCRIPTION = `Sell more one-to-one consultations. Get a custom landing page, a coach dashboard and a client dashboard, with bookings, payments, meeting links and reminders automated. ${PRICE}, domain and hosting included.`;
 
 export const metadata = {
@@ -456,9 +454,6 @@ export default function HomePage() {
   return (
     <div className="hv">
       {/* Fonts load in the browser, so the build never has to reach Google */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="stylesheet" href={GOOGLE_FONTS_URL} precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* HERO */}

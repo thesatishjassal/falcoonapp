@@ -13,10 +13,12 @@
 /* Fixed on purpose: Stripe renames things between versions. If you change it,
    change the script address in PayModal.jsx to the same release name. */
 const VERSION = "2026-03-25.dahlia";
-const API = "https://api.stripe.com/v1/checkout/sessions";
+import { stripeApiUrl, siteUrl } from "../lib/site-config";
+
+const API = stripeApiUrl;
 const DEV = process.env.NODE_ENV !== "production";
 
-export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.falcoon.in").replace(/\/$/, "");
+export const SITE = siteUrl;
 const secretKey = () => (process.env.STRIPE_SECRET_KEY || "").trim();
 export const publishableKey = () => (process.env.STRIPE_PUBLISHABLE_KEY || "").trim();
 export const stripeReady = () => Boolean(secretKey());

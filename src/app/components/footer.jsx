@@ -1,23 +1,23 @@
 import Link from "next/link";
-import { DM_Sans, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
+import { calendlyUrl, siteUrl, xUrl } from "../lib/site-config";
 import "./footer.css";
 
-const SITE = "https://falcoon.in";
+const SITE = siteUrl;
 const EMAIL = "hoshima@falcoon.in";
-const CALENDLY = "https://calendly.com/thesatishjassal/free-strategy-call-uk";
-const X_URL = "https://x.com/falcoon_in";
+const CALENDLY = calendlyUrl;
+const X_URL = xUrl;
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const dmSans = localFont({
+  src: "./fonts/DMSans.woff2",
+  weight: "100 900",
   variable: "--font-dm-sans",
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal", "italic"],
+const fraunces = localFont({
+  src: "./fonts/Fraunces.woff2",
+  weight: "600",
   variable: "--font-fraunces",
   display: "swap",
 });

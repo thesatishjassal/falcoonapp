@@ -9,9 +9,19 @@ import { BeforeAfter, BuyerScreens } from "./SfpVisuals";
 import { dmSans, fraunces } from "./fonts";
 
 export const metadata = {
-  title: "Sell Digital Fitness Products Online | Falcoon",
+  title: "Fitness Product Sales Page | Falcoon",
   description:
     "Sell training plans, ebooks and recipe books 24/7. Falcoon builds your sales page, checkout and instant delivery for UK fitness coaches. From £99 a month.",
+  alternates: { canonical: "/sell-fitness-products" },
+  openGraph: {
+    title: "Fitness Product Sales Page | Falcoon",
+    description:
+      "Sell training plans, ebooks and recipe books 24/7 with a done-for-you checkout and instant delivery.",
+    url: "/sell-fitness-products",
+    locale: "en_GB",
+    type: "website",
+    siteName: "Falcoon",
+  },
 };
 
 /* ------------------------------------------------------------------ */
