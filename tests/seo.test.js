@@ -93,10 +93,16 @@ describe("Falcoon SEO routes", () => {
   it("serves a valid public web manifest", () => {
     const manifestPath = new URL("../public/site.webmanifest", import.meta.url);
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const faviconPath = new URL("../public/favicon.svg", import.meta.url);
 
     expect(manifest.name).toBe("Falcoon");
     expect(manifest.start_url).toBe("/");
     expect(manifest.icons.length).toBeGreaterThan(0);
+    expect(manifest.icons.every((icon) =>
+      fs.existsSync(new URL(`../public${icon.src}`, import.meta.url)),
+    )).toBe(true);
+    expect(fs.readFileSync(faviconPath, "utf8")).toContain('fill="#96702f"');
+    expect(fs.readFileSync(faviconPath, "utf8")).toContain("M17.17 25.28");
   });
 
   it("does not contain a hardcoded WATI credential", () => {
