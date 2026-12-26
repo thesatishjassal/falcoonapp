@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -41,6 +42,22 @@ async function readResponse(baseUrl, path) {
 }
 
 test("production routes and SEO output", async (t) => {
+  const [contactLinks, envExample] = await Promise.all([
+    readFile(resolve(ROOT, "src/app/lib/contact-links.js"), "utf8"),
+    readFile(resolve(ROOT, ".env.example"), "utf8"),
+  ]);
+  const requiredKeys = [
+    ...contactLinks.matchAll(/required\(\s*"(NEXT_PUBLIC_[A-Z0-9_]+)"/g),
+  ].map(([, key]) => key);
+  assert.ok(requiredKeys.length, "Contact environment keys should be defined");
+  for (const key of requiredKeys) {
+    assert.match(
+      envExample,
+      new RegExp(`^${key}=.+$`, "m"),
+      `.env.example should define ${key}`,
+    );
+  }
+
   const port = await getAvailablePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const server = spawn(

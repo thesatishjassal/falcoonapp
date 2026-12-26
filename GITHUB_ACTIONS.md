@@ -16,4 +16,4 @@ The workflow in `.github/workflows/ci.yml` runs for every push and pull request.
 3. Wait for the **Build and smoke-test Falcoon** job. Open the failed step's log if it turns red; fix the reported issue and push again.
 4. To require the check before merging, open **Settings → Branches** (or **Rules → Rulesets**), add a rule for the default branch, enable required status checks, and select **Build and smoke-test Falcoon**.
 
-The example `.env` is used only in the CI runner. Configure production contact values and payment credentials separately in the deployment platform; never put private credentials in `.env.example` or workflow files.
+The GitHub runner copies `.env.example` before testing. Vercel uses the same public defaults through `vercel.json`; Vercel project environment variables override those defaults, so set them there if production destinations differ. Never put private credentials in `.env.example` or workflow files.
